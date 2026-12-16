@@ -3,9 +3,36 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>M3 QR Studio — Expressive Material You QR Generator</title>
+  <title>M3 QR Studio — Free Material You QR Code Customizer &amp; Generator</title>
+  <meta name="description" content="Free, open-source Material 3 Expressive QR code generator. Customize 35 funky shapes, 8 pattern layouts, alignment dots, Material You color wheel palettes, Light/Dark dual QR modes, and masked logos in your browser.">
+  <meta name="keywords" content="free QR code customization, Material You QR code generator, custom QR code maker free, expressive QR shapes, SVG QR code generator, open source QR maker, Material 3 QR Studio">
+  <meta name="author" content="Anis Mondal">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://qrcode-maker.vercel.app/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="M3 QR Studio">
+  <meta property="og:url" content="https://qrcode-maker.vercel.app/">
+  <meta property="og:title" content="M3 QR Studio — Free Material You QR Code Customizer">
+  <meta property="og:description" content="Free &amp; open-source Material 3 Expressive QR generator with 35 funky shapes, 8 layouts, dynamic color themes, and 4K PNG/SVG export.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="M3 QR Studio — Free Material You QR Code Customizer">
+  <meta name="twitter:description" content="Customize QR codes free with 35 Material You shapes, dynamic palettes, Light/Dark dual export &amp; custom masked logos.">
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#fff7fa" id="meta-theme">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "M3 QR Studio",
+    "url": "https://qrcode-maker.vercel.app/",
+    "applicationCategory": "DesignApplication",
+    "operatingSystem": "Any",
+    "description": "Free, open-source Material 3 Expressive QR code customizer and generator with 35 funky shapes, 8 layouts, dynamic Material You color styles, Light/Dark dual QR export, and custom masked logos.",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "author": { "@type": "Person", "name": "Anis Mondal", "url": "https://anis-mondal.vercel.app/" }
+  }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,slnt,wdth,wght,GRAD,ROND@6..144,-10..0,25..151,1..1000,0..100,0..100&display=swap">
@@ -896,6 +923,150 @@
       transition: transform 0.36s cubic-bezier(0.34, 1.45, 0.45, 1), opacity 0.25s ease;
     }
     .toast.show { transform: translate(-50%, 0); opacity: 1; }
+
+    /* Compact SEO Intro Block above URL Pill */
+    .seo-intro {
+      padding: 2px 6px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .seo-intro h1 {
+      margin: 0;
+      font-size: clamp(1.38rem, 3.6vw, 1.72rem);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      font-variation-settings: "wght" 780, "ROND" 100;
+    }
+    .seo-intro h1 .hl { color: var(--pri); }
+    .seo-intro p {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+      line-height: 1.44;
+    }
+
+    /* 3-Pill Segmented Corner Target Bar (Outer Box | Inner Eye | Align Box) */
+    .corner-seg-bar {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 5px;
+      background: var(--surf-high);
+      padding: 5px;
+      border-radius: 999px;
+      width: 100%;
+    }
+    .corner-seg-bar .seg-btn {
+      min-height: 40px;
+      padding: 7px 8px;
+      font-size: 0.80rem;
+      border-radius: 20px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .corner-subpanel { display: none; flex-direction: column; gap: 13px; }
+    .corner-subpanel.is-active { display: flex; animation: panelIn 0.24s cubic-bezier(0.34, 1.32, 0.42, 1); }
+
+    /* 6 Material You Dynamic Color Style Cards */
+    .cstyle-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 7px;
+      width: 100%;
+    }
+    @media (max-width: 400px) { .cstyle-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .cstyle-card {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 5px;
+      padding: 10px 11px;
+      border-radius: 20px;
+      background: var(--surf-high);
+      color: var(--ink);
+      border: 2px solid transparent;
+      text-align: left;
+      min-width: 0;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
+      cursor: pointer;
+    }
+    .cstyle-dots { display: flex; align-items: center; gap: 4px; }
+    .cstyle-dots i { width: 13px; height: 13px; border-radius: 50%; display: block; border: 1px solid rgba(128,128,128,0.22); }
+    .cstyle-card strong { font-size: 0.78rem; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+    .cstyle-card small { font-size: 0.65rem; color: var(--ink-muted); line-height: 1.1; }
+    .cstyle-card.is-active { background: var(--pri-c); color: var(--on-pri-c); border-color: var(--pri); }
+    .cstyle-card.is-active small { color: var(--on-pri-c); opacity: 0.85; }
+
+    /* Bottom Expressive Community Card (Matched to FlexType Studio) */
+    .community-card {
+      background: var(--pri-c);
+      color: var(--on-pri-c);
+      border-radius: 36px;
+      padding: clamp(22px, 4vw, 32px);
+      margin-top: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .comm-head {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .comm-blob {
+      position: relative;
+      width: 54px;
+      height: 54px;
+      flex: none;
+      display: grid;
+      place-items: center;
+    }
+    .comm-blob svg.comm-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      fill: var(--pri);
+      animation: slowSpin 26s linear infinite;
+    }
+    .comm-blob svg.comm-ic {
+      position: relative;
+      width: 24px;
+      height: 24px;
+      fill: var(--on-pri);
+    }
+    .comm-head h2 {
+      margin: 0;
+      font-size: clamp(1.26rem, 3vw, 1.6rem);
+      line-height: 1.15;
+      font-variation-settings: "wght" 780, "ROND" 100;
+    }
+    .comm-desc {
+      margin: 6px 0 0;
+      font-size: 0.92rem;
+      opacity: 0.92;
+      line-height: 1.48;
+    }
+    .comm-box {
+      background: var(--bg);
+      color: var(--ink);
+      border-radius: 28px;
+      padding: 16px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    .comm-box .btn {
+      width: 100%;
+      min-height: 50px;
+      text-decoration: none;
+    }
+    @media (min-width: 720px) {
+      .comm-box { grid-template-columns: 1fr 1fr; }
+    }
+
   </style>
 </head>
 <body>
@@ -911,7 +1082,18 @@
     <header class="topbar">
       <div class="brand">
         <span class="brand-dot">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h6v6H4V4zm2 2v2h2V6H6zm8-2h6v6h-6V4zm2 2v2h2V6h-2zM4 14h6v6H4v-6zm2 2v2h2v-2H6zm10 0h2v2h-2v-2zm2-2h2v2h-2v-2zm-4 4h2v2h-2v-2zm4 0h2v2h-2v-2zm-4-4h2v2h-2v-2z"/></svg>
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="2.3" stroke="currentColor" stroke-width="2.2"/>
+            <circle cx="6.5" cy="6.5" r="1.4" fill="currentColor"/>
+            <rect x="14" y="3" width="7" height="7" rx="2.3" stroke="currentColor" stroke-width="2.2"/>
+            <circle cx="17.5" cy="6.5" r="1.4" fill="currentColor"/>
+            <rect x="3" y="14" width="7" height="7" rx="2.3" stroke="currentColor" stroke-width="2.2"/>
+            <circle cx="6.5" cy="17.5" r="1.4" fill="currentColor"/>
+            <rect x="13.5" y="13.5" width="3.4" height="3.4" rx="1.2" fill="currentColor"/>
+            <circle cx="19.6" cy="15.2" r="1.7" fill="currentColor"/>
+            <circle cx="15.2" cy="19.6" r="1.7" fill="currentColor"/>
+            <rect x="17.9" y="17.9" width="3.4" height="3.4" rx="1.2" fill="currentColor"/>
+          </svg>
         </span>
         <span>M3 QR Studio</span>
         <span class="brand-sub">Material 3 Expressive</span>
@@ -942,9 +1124,14 @@
     <div class="studio-grid">
       <!-- LEFT COLUMN (Sticky on Desktop): Link Input + Live QR Preview + Exports -->
       <div class="studio-left">
+        <div class="seo-intro">
+          <h1>Free <span class="hl">Material You</span> QR Customizer</h1>
+          <p>Free &amp; open-source QR code studio with 35 expressive shapes, 8 layouts, dynamic color styles, Light/Dark export &amp; masked logos — 100% in your browser.</p>
+        </div>
+
         <div class="link-pill-box">
           <svg class="lead-ic" viewBox="0 0 24 24" fill="currentColor"><path d="M10.6 13.4a1 1 0 0 1 0-1.4l2-2a1 1 0 1 1 1.4 1.4l-2 2a1 1 0 0 1-1.4 0Zm-4.9 4.9a4.5 4.5 0 0 1 0-6.4l2.1-2.1a4.5 4.5 0 0 1 6.4 0 1 1 0 1 1-1.4 1.4 2.5 2.5 0 0 0-3.5 0l-2.1 2.1a2.5 2.5 0 0 0 3.5 3.5l1-1a1 1 0 1 1 1.4 1.4l-1 1a4.5 4.5 0 0 1-6.4 0Zm6.5-12.6 1-1a4.5 4.5 0 0 1 6.4 6.4l-2.1 2.1a4.5 4.5 0 0 1-6.4 0 1 1 0 1 1 1.4-1.4 2.5 2.5 0 0 0 3.5 0l2.1-2.1a2.5 2.5 0 1 0-3.5-3.5l-1 1a1 1 0 0 1-1.4-1.4Z"/></svg>
-          <input id="qr-input" type="text" value="https://anis-mondal.vercel.app" placeholder="Paste any link or text..." autocomplete="off" spellcheck="false">
+          <input id="qr-input" type="text" value="https://qrcode-maker.vercel.app" placeholder="Paste any link or text..." autocomplete="off" spellcheck="false">
           <button class="pill-mini-btn ghost" id="btn-clear" type="button" title="Clear" aria-label="Clear link">✕</button>
           <button class="pill-mini-btn" id="btn-paste" type="button">Paste</button>
         </div>
@@ -1057,51 +1244,99 @@
             </div>
           </div>
 
-          <!-- TAB 2: CORNERS (35 OUTLINE SHAPES + 35 INNER EYES) & OUTER BORDER -->
+          <!-- TAB 2: COMPACT 3-PILL CORNERS & ALIGNMENT SWITCHER + OUTER BORDER -->
           <div class="tab-panel" id="panel-corners">
             <div class="sec-title">
-              <span>Corner Outer Box (35 Outline Shapes)</span>
-              <span class="badge" id="couter-label">Slider Rounded</span>
-            </div>
-            <div class="sub-pills" id="couter-mode-pills">
-              <button class="sub-pill is-active" data-comode="slider" type="button">Custom Rounded Box</button>
-              <button class="sub-pill" data-comode="shape" type="button">35 Expressive Outlines</button>
+              <span>Corner &amp; Alignment Shapes</span>
+              <span class="badge" id="align-count-badge">v2+ Ready</span>
             </div>
 
-            <div class="ctl-row" id="couter-radius-row">
-              <div class="ctl-label"><span>Outer Box Corner Radius (Square → Circle)</span><b id="val-couter-radius">55%</b></div>
-              <div class="m3-slider"><div class="m3-track-active"></div><div class="m3-track-inactive"></div><div class="m3-thumb"></div>
-                <input id="rng-couter-radius" type="range" min="0" max="100" value="55">
+            <!-- 3 Side-by-Side Pill Toggle Buttons -->
+            <div class="corner-seg-bar" id="corner-seg-bar" role="tablist" aria-label="Corner and Alignment Shape Target">
+              <button class="seg-btn" data-csub="outer" type="button" aria-pressed="true">Outer Box</button>
+              <button class="seg-btn" data-csub="inner" type="button" aria-pressed="false">Inner Eye</button>
+              <button class="seg-btn" data-csub="align" type="button" aria-pressed="false">Align Box</button>
+            </div>
+
+            <!-- SUB 1: BIG CORNER OUTER BOX -->
+            <div class="corner-subpanel is-active" id="csub-outer">
+              <div class="sec-title">
+                <span>Big Corner Outline (3 Corners)</span>
+                <span class="badge" id="couter-label">Slider Rounded</span>
               </div>
-            </div>
-
-            <div id="couter-shapes-wrap" style="display:none;flex-direction:column;gap:12px">
-              <div class="shape-grid" id="corner-outer-grid"></div>
-              <div class="ctl-row">
-                <div class="ctl-label"><span>Outer Box Rotation Angle</span><b id="val-couter-rot">0°</b></div>
+              <div class="sub-pills" id="couter-mode-pills">
+                <button class="sub-pill is-active" data-comode="slider" type="button">Custom Rounded Box</button>
+                <button class="sub-pill" data-comode="shape" type="button">35 Expressive Outlines</button>
+              </div>
+              <div class="ctl-row" id="couter-radius-row">
+                <div class="ctl-label"><span>Outer Box Corner Radius (Square → Circle)</span><b id="val-couter-radius">55%</b></div>
                 <div class="m3-slider"><div class="m3-track-active"></div><div class="m3-track-inactive"></div><div class="m3-thumb"></div>
-                  <input id="rng-couter-rot" type="range" min="0" max="360" value="0">
+                  <input id="rng-couter-radius" type="range" min="0" max="100" value="55">
+                </div>
+              </div>
+              <div id="couter-shapes-wrap" style="display:none;flex-direction:column;gap:12px">
+                <div class="shape-grid" id="corner-outer-grid"></div>
+                <div class="ctl-row">
+                  <div class="ctl-label"><span>Outer Box Rotation Angle</span><b id="val-couter-rot">0°</b></div>
+                  <div class="m3-slider"><div class="m3-track-active"></div><div class="m3-track-inactive"></div><div class="m3-thumb"></div>
+                    <input id="rng-couter-rot" type="range" min="0" max="360" value="0">
+                  </div>
                 </div>
               </div>
             </div>
 
-            <div class="sec-title" style="margin-top:4px">
-              <span>Corner Inner Eye (35 Expressive Shapes)</span>
-              <span class="badge" id="cinner-label">Square</span>
-            </div>
-            <div class="shape-grid" id="corner-inner-grid"></div>
-
-            <div class="ctl-row">
-              <div class="ctl-label"><span>Inner Eye Roundness (When Square Selected)</span><b id="val-cinner-radius">60%</b></div>
-              <div class="m3-slider"><div class="m3-track-active"></div><div class="m3-track-inactive"></div><div class="m3-thumb"></div>
-                <input id="rng-cinner-radius" type="range" min="0" max="100" value="60">
+            <!-- SUB 2: BIG CORNER INNER EYE -->
+            <div class="corner-subpanel" id="csub-inner">
+              <div class="sec-title">
+                <span>Corner Inner Eye (35 Shapes)</span>
+                <span class="badge" id="cinner-label">Square</span>
+              </div>
+              <div class="shape-grid" id="corner-inner-grid"></div>
+              <div class="ctl-row">
+                <div class="ctl-label"><span>Inner Eye Roundness (When Square Selected)</span><b id="val-cinner-radius">60%</b></div>
+                <div class="m3-slider"><div class="m3-track-active"></div><div class="m3-track-inactive"></div><div class="m3-thumb"></div>
+                  <input id="rng-cinner-radius" type="range" min="0" max="100" value="60">
+                </div>
+              </div>
+              <div class="ctl-row">
+                <div class="ctl-label"><span>Inner Eye Rotation Angle</span><b id="val-cinner-rot">0°</b></div>
+                <div class="m3-slider"><div class="m3-track-active"></div><div class="m3-track-inactive"></div><div class="m3-thumb"></div>
+                  <input id="rng-cinner-rot" type="range" min="0" max="360" value="0">
+                </div>
               </div>
             </div>
 
-            <div class="ctl-row">
-              <div class="ctl-label"><span>Inner Eye Rotation Angle</span><b id="val-cinner-rot">0°</b></div>
-              <div class="m3-slider"><div class="m3-track-active"></div><div class="m3-track-inactive"></div><div class="m3-thumb"></div>
-                <input id="rng-cinner-rot" type="range" min="0" max="360" value="0">
+            <!-- SUB 3: SMALL ALIGNMENT BOX & CENTER DOT (BOTTOM-RIGHT) -->
+            <div class="corner-subpanel" id="csub-align">
+              <div class="sec-title">
+                <span>Alignment Box &amp; Inner Dot (35 Shapes)</span>
+                <span class="badge" id="align-dot-label">4-sided cookie</span>
+              </div>
+              <div class="ctl-row inline">
+                <span style="font-size:0.84rem">Customize Alignment Box &amp; Dot</span>
+                <button class="m3-switch" id="sw-align-custom" type="button" role="switch" aria-checked="true"></button>
+              </div>
+              <div class="sub-pills" id="align-frame-pills">
+                <button class="sub-pill is-active" data-aframe="rounded" type="button">Rounded Box</button>
+                <button class="sub-pill" data-aframe="match" type="button">Match Corner Outline</button>
+                <button class="sub-pill" data-aframe="circle" type="button">Circle Ring</button>
+              </div>
+              <div class="ctl-row" id="align-radius-row">
+                <div class="ctl-label"><span>Alignment Box Corner Radius</span><b id="val-align-radius">55%</b></div>
+                <div class="m3-slider"><div class="m3-track-active"></div><div class="m3-track-inactive"></div><div class="m3-thumb"></div>
+                  <input id="rng-align-radius" type="range" min="0" max="100" value="55">
+                </div>
+              </div>
+              <div class="sec-title">
+                <span>Alignment Center Dot (35 Expressive Shapes)</span>
+                <span class="badge">Funky Dot</span>
+              </div>
+              <div class="shape-grid" id="align-dot-grid"></div>
+              <div class="ctl-row">
+                <div class="ctl-label"><span>Alignment Dot Rotation Angle</span><b id="val-align-rot">0°</b></div>
+                <div class="m3-slider"><div class="m3-track-active"></div><div class="m3-track-inactive"></div><div class="m3-thumb"></div>
+                  <input id="rng-align-rot" type="range" min="0" max="360" value="0">
+                </div>
               </div>
             </div>
 
@@ -1234,6 +1469,12 @@
             </div>
 
             <div class="sec-title" style="margin-top:2px">
+              <span>Material You QR Color Style</span>
+              <span class="badge" id="color-style-badge">Classic Blend</span>
+            </div>
+            <div class="cstyle-grid" id="color-style-grid"></div>
+
+            <div class="sec-title" style="margin-top:2px">
               <span>Tap Any Element to Pick Custom Color</span>
               <span class="badge">Color Wheel</span>
             </div>
@@ -1325,6 +1566,39 @@
         </section>
       </div>
     </div>
+
+    <!-- Bottom Material 3 Expressive Community & Support Card -->
+    <section class="community-card" id="community-card" aria-label="Support and Share M3 QR Studio">
+      <div class="comm-head">
+        <span class="comm-blob" aria-hidden="true">
+          <svg class="comm-bg" viewBox="-1.05 -1.05 2.1 2.1"><path id="comm-star-blob"></path></svg>
+          <svg class="comm-ic" viewBox="0 0 24 24"><path d="M12 2.4c.5 0 .95.28 1.17.73l2.48 5.02 5.54.81c.5.07.91.42 1.06.9.16.48.03 1.01-.33 1.36l-4.01 3.91.95 5.52c.08.5-.12 1-.53 1.29a1.3 1.3 0 0 1-1.39.1L12 19.44l-4.95 2.6a1.3 1.3 0 0 1-1.39-.1c-.41-.29-.61-.79-.53-1.29l.95-5.52-4.01-3.91a1.3 1.3 0 0 1-.33-1.36c.15-.48.56-.83 1.06-.9l5.54-.81 2.48-5.02c.22-.45.67-.73 1.18-.73Z"/></svg>
+        </span>
+        <div>
+          <h2>Enjoying M3 QR Studio?</h2>
+          <p class="comm-desc">If you like this website, give the repository a star on GitHub, share it with your friends, or check out my other projects.</p>
+        </div>
+      </div>
+
+      <div class="comm-box">
+        <a class="btn btn-fill" href="https://github.com/anis-mondal/QRcode-maker" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M12 2.4c.5 0 .95.28 1.17.73l2.48 5.02 5.54.81c.5.07.91.42 1.06.9.16.48.03 1.01-.33 1.36l-4.01 3.91.95 5.52c.08.5-.12 1-.53 1.29a1.3 1.3 0 0 1-1.39.1L12 19.44l-4.95 2.6a1.3 1.3 0 0 1-1.39-.1c-.41-.29-.61-.79-.53-1.29l.95-5.52-4.01-3.91a1.3 1.3 0 0 1-.33-1.36c.15-.48.56-.83 1.06-.9l5.54-.81 2.48-5.02c.22-.45.67-.73 1.18-.73Z"/></svg>
+          <span>Star Repo on GitHub</span>
+        </a>
+        <button class="btn btn-tonal" id="share-site-btn" type="button">
+          <svg viewBox="0 0 24 24"><path d="M18 15.5a3.5 3.5 0 0 0-2.66 1.23l-6.12-3.4a3.54 3.54 0 0 0 0-2.66l6.12-3.4A3.5 3.5 0 1 0 14.5 5a3.5 3.5 0 0 0 .14.97l-6.12 3.4a3.5 3.5 0 1 0 0 5.26l6.12 3.4A3.5 3.5 0 1 0 18 15.5Z"/></svg>
+          <span>Share Website</span>
+        </button>
+        <a class="btn btn-tonal" href="https://github.com/anis-mondal" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M12 .3C5.37.3 0 5.67 0 12.3c0 5.3 3.44 9.8 8.2 11.38.6.11.82-.26.82-.58v-2.04c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22v3.29c0 .31.21.69.83.57C20.56 22.09 24 17.59 24 12.3 24 5.67 18.63.3 12 .3Z"/></svg>
+          <span>GitHub Profile</span>
+        </a>
+        <a class="btn btn-ter" href="https://anis-mondal.vercel.app/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.93 6h-3.1a14.4 14.4 0 0 0-1.45-3.65A8.03 8.03 0 0 1 18.93 8ZM12 4.04c.86 1.15 1.54 2.5 1.96 3.96h-3.92c.42-1.46 1.1-2.81 1.96-3.96ZM9.62 4.35A14.4 14.4 0 0 0 8.17 8h-3.1a8.03 8.03 0 0 1 4.55-3.65ZM4.26 10h3.52a16.8 16.8 0 0 0 0 4H4.26a8.04 8.04 0 0 1 0-4Zm.81 6h3.1c.34 1.32.83 2.56 1.45 3.65A8.03 8.03 0 0 1 5.07 16Zm4.97 0h3.92c-.42 1.46-1.1 2.81-1.96 3.96-.86-1.15-1.54-2.5-1.96-3.96Zm4.26-2H9.7a14.8 14.8 0 0 1 0-4h4.6a14.8 14.8 0 0 1 0 4Zm.08 5.65c.62-1.09 1.11-2.33 1.45-3.65h3.1a8.03 8.03 0 0 1-4.55 3.65ZM16.22 14a16.8 16.8 0 0 0 0-4h3.52a8.04 8.04 0 0 1 0 4h-3.52Z"/></svg>
+          <span>Visit My Portfolio</span>
+        </a>
+      </div>
+    </section>
   </div>
 
   <!-- BOUNCY COLOR WHEEL POPUP DIALOG -->
@@ -1383,7 +1657,7 @@
          ===================================================================== */
       const PILL_SEL = '.btn:not(.sq), .tab-pill, .sub-pill, .pill-mini-btn:not(.ghost), .seg-btn, .color-chip, .upload-drop';
       const CIRCLE_SEL = '.ic-btn, .btn.sq, .pill-mini-btn.ghost, .dlg-close';
-      const CARD_SEL = '.shape-item, .icon-card, .layout-card';
+      const CARD_SEL = '.shape-item, .icon-card, .layout-card, .cstyle-card';
       const SPRING_SEL = `${PILL_SEL}, ${CIRCLE_SEL}, ${CARD_SEL}`;
       const springMap = new WeakMap();
       let sizeEpoch = 0;
@@ -1718,7 +1992,9 @@
         { id: 'fluid',      name: 'Fluid',       sub: 'Organic Liquid',    icon: '<path d="M7 4a3 3 0 0 0-3 3v3a3 3 0 0 0 3 3h3v4a3 3 0 0 0 3 3h4a3 3 0 0 0 3-3v-4a3 3 0 0 0-3-3h-3V7a3 3 0 0 0-3-3H7z"/>' },
         { id: 'bars-h',     name: 'H-Pills',     sub: 'Horizontal Bars',   icon: '<rect x="3" y="4" width="12" height="4.2" rx="2.1"/><rect x="17" y="4" width="4" height="4.2" rx="2.1"/><rect x="3" y="10" width="6" height="4.2" rx="2.1"/><rect x="11" y="10" width="10" height="4.2" rx="2.1"/><rect x="3" y="16" width="18" height="4.2" rx="2.1"/>' },
         { id: 'bars-v',     name: 'V-Pills',     sub: 'Vertical Bars',     icon: '<rect x="4" y="3" width="4.2" height="12" rx="2.1"/><rect x="4" y="17" width="4.2" height="4" rx="2.1"/><rect x="10" y="3" width="4.2" height="6" rx="2.1"/><rect x="10" y="11" width="4.2" height="10" rx="2.1"/><rect x="16" y="3" width="4.2" height="18" rx="2.1"/>' },
-        { id: 'classy',     name: 'Classy',      sub: 'Leaf Diagonals',    icon: '<path d="M4 4h4a2 2 0 0 1 2 2v4H6a2 2 0 0 1-2-2V4zm10 0h4a2 2 0 0 1 2 2v4h-4a2 2 0 0 1-2-2V4zM4 14h4a2 2 0 0 1 2 2v4H6a2 2 0 0 1-2-2v-4zm10 0h4a2 2 0 0 1 2 2v4h-4a2 2 0 0 1-2-2v-4z"/>' }
+        { id: 'classy',     name: 'Classy',      sub: 'Leaf Diagonals',    icon: '<path d="M4 4h4a2 2 0 0 1 2 2v4H6a2 2 0 0 1-2-2V4zm10 0h4a2 2 0 0 1 2 2v4h-4a2 2 0 0 1-2-2V4zM4 14h4a2 2 0 0 1 2 2v4H6a2 2 0 0 1-2-2v-4zm10 0h4a2 2 0 0 1 2 2v4h-4a2 2 0 0 1-2-2v-4z"/>' },
+        { id: 'rails',      name: 'Rail Grid',   sub: 'Sleek Pill Tracks', icon: '<rect x="3" y="5" width="18" height="3.2" rx="1.6"/><rect x="5" y="3" width="3.2" height="18" rx="1.6"/><rect x="15.8" y="3" width="3.2" height="12" rx="1.6"/><rect x="11" y="15.8" width="10" height="3.2" rx="1.6"/>' },
+        { id: 'mosaic',     name: 'Soft Mosaic', sub: 'Merged 2x2 Tiles',  icon: '<rect x="3" y="3" width="10" height="10" rx="3.4"/><circle cx="18" cy="6" r="2.8"/><circle cx="18" cy="12" r="2.8"/><rect x="11" y="14" width="10" height="7" rx="3.2"/><circle cx="6" cy="18" r="2.8"/>' }
       ];
 
       /* =====================================================================
@@ -1795,34 +2071,85 @@
       /* =====================================================================
          7. DUAL LIGHT / DARK QR STATE
          ===================================================================== */
-      function buildQrPalette(seedHex, mode) {
-        const t = generateMaterialYouTokens(seedHex, mode === 'dark');
-        return mode === 'light'
-          ? { fg1: t.pri, fg2: t.qrAccent2, cornerOuterColor: t.pri, cornerInnerColor: t.onPriC, borderColor: t.pri, bg: '#ffffff', iconFg: t.onPriC, iconBg: t.priC }
-          : { fg1: t.pri, fg2: t.qrAccent2, cornerOuterColor: t.pri, cornerInnerColor: t.onPriC, borderColor: t.pri, bg: t.bg, iconFg: t.onPriC, iconBg: t.priC };
+      const COLOR_STYLES = [
+        { id: 'blend',      name: 'Classic Blend', sub: 'Soft M3 Gradient',   gradient: true  },
+        { id: 'flat',       name: 'Flat Solid',    sub: 'Pure Unmixed M3',    gradient: false },
+        { id: 'expressive', name: 'Expressive',    sub: 'Multi-Role Tones',   gradient: false },
+        { id: 'vibrant',    name: 'Vibrant Pop',   sub: 'High-Chroma M3',     gradient: true  },
+        { id: 'swap',       name: 'Tonal Swap',    sub: 'Inverted Roles',     gradient: false },
+        { id: 'neutral',    name: 'Neutral Mono',  sub: 'Tinted Minimal',     gradient: false }
+      ];
+
+      function buildQrPalette(seedHex, mode, styleId = 'blend') {
+        const isDark = mode === 'dark';
+        const [h, rawS] = hexToHsl(seedHex);
+        const s = Math.max(24, Math.min(76, rawS));
+        const t = generateMaterialYouTokens(seedHex, isDark);
+        const terH = (h + 54) % 360;
+        const compH = (h + 150) % 360;
+
+        if (styleId === 'flat') {
+          return isDark
+            ? { fg1: t.pri, fg2: t.pri, cornerOuterColor: t.onPriC, cornerInnerColor: t.terC, borderColor: t.pri, bg: t.bg, iconFg: t.onPri, iconBg: t.pri }
+            : { fg1: t.pri, fg2: t.pri, cornerOuterColor: t.onPriC, cornerInnerColor: hslToHex(terH, s, 38), borderColor: t.pri, bg: '#ffffff', iconFg: t.onPriC, iconBg: t.priC };
+        }
+        if (styleId === 'expressive') {
+          const terPri = isDark ? hslToHex(terH, Math.min(82, s * 1.1), 78) : hslToHex(terH, Math.min(78, s), 38);
+          const secPri = isDark ? hslToHex((h + 26) % 360, s * 0.72, 74) : hslToHex((h + 26) % 360, s * 0.65, 34);
+          return isDark
+            ? { fg1: t.pri, fg2: terPri, cornerOuterColor: terPri, cornerInnerColor: t.onPriC, borderColor: secPri, bg: t.bg, iconFg: t.onTerC, iconBg: t.terC }
+            : { fg1: t.pri, fg2: terPri, cornerOuterColor: terPri, cornerInnerColor: t.onPriC, borderColor: secPri, bg: t.bg, iconFg: t.onTerC, iconBg: t.terC };
+        }
+        if (styleId === 'vibrant') {
+          const v1 = isDark ? hslToHex(h, 92, 74) : hslToHex(h, 86, 42);
+          const v2 = isDark ? hslToHex((h + 48) % 360, 90, 72) : hslToHex((h + 48) % 360, 84, 44);
+          const v3 = isDark ? hslToHex(compH, 82, 76) : hslToHex(compH, 76, 36);
+          return isDark
+            ? { fg1: v1, fg2: v2, cornerOuterColor: v2, cornerInnerColor: v3, borderColor: v1, bg: hslToHex(h, 24, 8), iconFg: '#141016', iconBg: v1 }
+            : { fg1: v1, fg2: v2, cornerOuterColor: v2, cornerInnerColor: v3, borderColor: v1, bg: '#ffffff', iconFg: '#ffffff', iconBg: v1 };
+        }
+        if (styleId === 'swap') {
+          const sw1 = isDark ? hslToHex(terH, Math.min(76, s), 78) : hslToHex(terH, Math.min(72, s), 40);
+          const sw2 = isDark ? t.pri : t.onPriC;
+          return isDark
+            ? { fg1: sw1, fg2: sw2, cornerOuterColor: t.pri, cornerInnerColor: sw1, borderColor: t.priC, bg: t.surfLow, iconFg: t.onPri, iconBg: t.pri }
+            : { fg1: sw1, fg2: sw2, cornerOuterColor: t.pri, cornerInnerColor: sw1, borderColor: t.pri, bg: t.surfLow, iconFg: t.onPri, iconBg: t.pri };
+        }
+        if (styleId === 'neutral') {
+          const n1 = isDark ? hslToHex(h, 12, 86) : hslToHex(h, 12, 20);
+          const n2 = isDark ? hslToHex(h, 10, 68) : hslToHex(h, 10, 38);
+          return isDark
+            ? { fg1: n1, fg2: n2, cornerOuterColor: n1, cornerInnerColor: t.pri, borderColor: n2, bg: hslToHex(h, 8, 9), iconFg: hslToHex(h, 10, 12), iconBg: n1 }
+            : { fg1: n1, fg2: n2, cornerOuterColor: n1, cornerInnerColor: t.pri, borderColor: n2, bg: '#ffffff', iconFg: '#ffffff', iconBg: n1 };
+        }
+        return isDark
+          ? { fg1: t.pri, fg2: t.qrAccent2, cornerOuterColor: t.pri, cornerInnerColor: t.onPriC, borderColor: t.pri, bg: t.bg, iconFg: t.onPriC, iconBg: t.priC }
+          : { fg1: t.pri, fg2: t.qrAccent2, cornerOuterColor: t.pri, cornerInnerColor: t.onPriC, borderColor: t.pri, bg: '#ffffff', iconFg: t.onPriC, iconBg: t.priC };
       }
 
       const savedPrefs = (() => { try { return JSON.parse(localStorage.getItem('m3-qr-studio-v4') || '{}'); } catch { return {}; } })();
       const initialSeed = savedPrefs.seedColor || '#78527c';
+      const initialColorStyle = savedPrefs.colorStyle || 'blend';
 
       const state = {
         theme: root.getAttribute('data-theme') || 'light',
         seedColor: initialSeed,
+        colorStyle: initialColorStyle,
         qrMode: 'light',
         palettes: {
-          light: buildQrPalette(initialSeed, 'light'),
-          dark:  buildQrPalette(initialSeed, 'dark')
+          light: buildQrPalette(initialSeed, 'light', initialColorStyle),
+          dark:  buildQrPalette(initialSeed, 'dark', initialColorStyle)
         },
-        text: 'https://anis-mondal.vercel.app',
+        text: 'https://qrcode-maker.vercel.app',
 
         // Dot Layout & Shapes
-        dotLayout: 'shapes', // shapes | connected | fluid | bars-h | bars-v | classy
+        dotLayout: 'shapes', // shapes | connected | fluid | bars-h | bars-v | classy | rails | mosaic
         dotShape: 'square',
         dotRadiusPct: 36,    // 0..50
         dotRot: 0,
         dotScale: 0.92,
 
-        // Corners (Outer Box + Inner Eye)
+        // Corners (Outer Box + Inner Eye) & Alignment Pattern
         cornerOuterMode: 'slider', // 'slider' | 'shape'
         cornerOuterShape: 'cookie-4',
         cornerOuterRadiusPct: 55,
@@ -1831,6 +2158,13 @@
         cornerInnerRadiusPct: 60,
         cornerInnerRot: 0,
         useCornerColor: true,
+
+        // Small Bottom-Right Alignment Pattern (5x5 Box + Center Dot)
+        alignCustom: true,
+        alignFrameStyle: 'rounded', // 'rounded' | 'match' | 'circle'
+        alignRadiusPct: 55,
+        alignDotShape: 'cookie-4',
+        alignRot: 0,
 
         // Outer Card Border
         borderStyle: 'solid',
@@ -1918,12 +2252,13 @@
         ].map(s => `<div class="m3-swatch-pill" style="background:${s.bg};color:${s.fg}">${s.lbl}</div>`).join('');
 
         if (syncBothQr) {
-          state.palettes.light = buildQrPalette(state.seedColor, 'light');
-          state.palettes.dark  = buildQrPalette(state.seedColor, 'dark');
+          state.palettes.light = buildQrPalette(state.seedColor, 'light', state.colorStyle);
+          state.palettes.dark  = buildQrPalette(state.seedColor, 'dark', state.colorStyle);
           renderQR();
         }
+        if (typeof renderColorStyleCards === 'function') renderColorStyleCards();
         syncColorChips();
-        try { localStorage.setItem('m3-qr-studio-v4', JSON.stringify({ theme: state.theme, seedColor: state.seedColor })); } catch {}
+        try { localStorage.setItem('m3-qr-studio-v4', JSON.stringify({ theme: state.theme, seedColor: state.seedColor, colorStyle: state.colorStyle })); } catch {}
       }
 
       /* =====================================================================
@@ -2147,6 +2482,29 @@
         return (r < 7 && c < 7) || (r < 7 && c >= n - 7) || (r >= n - 7 && c < 7);
       }
 
+      // Standard ISO/IEC 18004 QR Alignment Pattern Centers for Versions 1..40
+      const ALIGN_TABLE = [
+        [], [6,18], [6,22], [6,26], [6,30], [6,34], [6,22,38], [6,24,42], [6,26,46], [6,28,50],
+        [6,30,54], [6,32,58], [6,34,62], [6,26,46,66], [6,26,48,70], [6,26,50,74], [6,30,54,78],
+        [6,30,56,82], [6,30,58,86], [6,34,62,90], [6,28,50,72,94], [6,26,50,74,98], [6,30,54,78,102],
+        [6,28,54,80,106], [6,32,58,84,110], [6,30,58,86,114], [6,34,62,90,118], [6,26,50,74,98,122],
+        [6,30,54,78,102,126], [6,26,52,78,104,130], [6,30,56,82,108,134], [6,34,60,86,112,138],
+        [6,30,58,86,114,142], [6,34,62,90,118,146], [6,30,54,78,102,126,150], [6,24,50,76,102,128,154],
+        [6,28,54,80,106,132,158], [6,32,58,84,110,136,162], [6,26,54,82,110,138,166], [6,30,58,86,114,142,170]
+      ];
+      function getAlignmentCenters(n) {
+        const ver = Math.round((n - 17) / 4);
+        const pos = ALIGN_TABLE[ver - 1] || [];
+        const out = [];
+        for (const r of pos) {
+          for (const c of pos) {
+            if ((r < 8 && c < 8) || (r < 8 && c >= n - 8) || (r >= n - 8 && c < 8)) continue;
+            out.push([r, c]);
+          }
+        }
+        return out;
+      }
+
       // Per-corner rounded rect for connected / fluid / bar / classy modules
       function modulePathWithCorners(x, y, w, h, tl, tr, br, bl) {
         return `M${(x + tl).toFixed(3)},${y.toFixed(3)} H${(x + w - tr).toFixed(3)} ` +
@@ -2163,7 +2521,7 @@
         if (typeof window.qrcode !== 'function') return '';
         const mode = modeOverride || state.qrMode;
         const pal = state.palettes[mode];
-        const content = (state.text || 'https://anis-mondal.vercel.app').trim();
+        const content = (state.text || 'https://qrcode-maker.vercel.app').trim();
 
         let qr;
         try { qr = window.qrcode(0, state.ecLevel); qr.addData(content); qr.make(); }
@@ -2182,11 +2540,31 @@
         const safeClearRadius = hasIcon ? badgeR + state.logoPad + 0.55 : 0;
         const centerMod = n / 2;
 
+        // Detect Alignment Patterns (5x5 box + center dot)
+        const allAligns = getAlignmentCenters(n);
+        const validAligns = allAligns.filter(([ar, ac]) => {
+          if (!hasIcon) return true;
+          return Math.hypot((ac + 0.5) - centerMod, (ar + 0.5) - centerMod) > safeClearRadius + 2.2;
+        });
+        const alignBadge = document.getElementById('align-count-badge');
+        if (alignBadge && !modeOverride) {
+          alignBadge.textContent = validAligns.length
+            ? `${validAligns.length} Align ${validAligns.length === 1 ? 'Box' : 'Boxes'}`
+            : 'v1 (No Align Box)';
+        }
+        const isAlignCell = (r, c) => {
+          if (!state.alignCustom || !validAligns.length) return false;
+          for (const [ar, ac] of validAligns) {
+            if (Math.abs(r - ar) <= 2 && Math.abs(c - ac) <= 2) return true;
+          }
+          return false;
+        };
+
         // Build clean boolean matrix of active data modules
         const active = Array.from({ length: n }, () => new Uint8Array(n));
         for (let r = 0; r < n; r++) {
           for (let c = 0; c < n; c++) {
-            if (!qr.isDark(r, c) || isFinder(r, c, n)) continue;
+            if (!qr.isDark(r, c) || isFinder(r, c, n) || isAlignCell(r, c)) continue;
             if (hasIcon && Math.hypot((c + 0.5) - centerMod, (r + 0.5) - centerMod) < safeClearRadius) continue;
             active[r][c] = 1;
           }
@@ -2285,6 +2663,67 @@
             }
           }
           dotsMarkup = `<path d="${pathD}"/>`;
+        } else if (state.dotLayout === 'rails') {
+          // Rail Grid: sleek rounded pill tracks connecting horizontal & vertical runs
+          const thick = Math.max(0.46, Math.min(0.94, state.dotScale * 0.80));
+          const radCap = (state.dotRadiusPct / 50) * (thick / 2);
+          const halfT = thick / 2;
+          let pathD = '';
+          for (let r = 0; r < n; r++) {
+            let c = 0;
+            while (c < n) {
+              if (!active[r][c]) { c++; continue; }
+              let start = c;
+              while (c < n && active[r][c]) c++;
+              if (c - start >= 2) {
+                pathD += roundedRectPath(m + start + 0.5 - halfT, m + r + 0.5 - halfT, (c - start - 1) + thick, thick, radCap);
+              }
+            }
+          }
+          for (let c = 0; c < n; c++) {
+            let r = 0;
+            while (r < n) {
+              if (!active[r][c]) { r++; continue; }
+              let start = r;
+              while (r < n && active[r][c]) r++;
+              if (r - start >= 2) {
+                pathD += roundedRectPath(m + c + 0.5 - halfT, m + start + 0.5 - halfT, thick, (r - start - 1) + thick, radCap);
+              }
+            }
+          }
+          for (let r = 0; r < n; r++) {
+            for (let c = 0; c < n; c++) {
+              if (!active[r][c]) continue;
+              if (!isOn(r - 1, c) && !isOn(r + 1, c) && !isOn(r, c - 1) && !isOn(r, c + 1)) {
+                pathD += roundedRectPath(m + c + 0.5 - halfT, m + r + 0.5 - halfT, thick, thick, radCap);
+              }
+            }
+          }
+          dotsMarkup = `<path d="${pathD}"/>`;
+        } else if (state.dotLayout === 'mosaic') {
+          // Soft Mosaic: merges 2x2 dense blocks into large pillowy tiles, keeps singles rounded
+          const used = Array.from({ length: n }, () => new Uint8Array(n));
+          const gap = Math.max(0.02, (1 - Math.min(1.0, state.dotScale)) * 0.65);
+          let pathD = '';
+          for (let r = 0; r < n - 1; r++) {
+            for (let c = 0; c < n - 1; c++) {
+              if (!used[r][c] && !used[r][c+1] && !used[r+1][c] && !used[r+1][c+1] &&
+                  active[r][c] && active[r][c+1] && active[r+1][c] && active[r+1][c+1]) {
+                used[r][c] = used[r][c+1] = used[r+1][c] = used[r+1][c+1] = 1;
+                const w = 2 - gap, rad2 = (state.dotRadiusPct / 50) * (w * 0.44);
+                pathD += roundedRectPath(m + c + gap / 2, m + r + gap / 2, w, w, rad2);
+              }
+            }
+          }
+          const s = Math.min(1.0, state.dotScale), off = (1 - s) / 2;
+          const rad1 = (state.dotRadiusPct / 50) * (s * 0.5);
+          for (let r = 0; r < n; r++) {
+            for (let c = 0; c < n; c++) {
+              if (!active[r][c] || used[r][c]) continue;
+              pathD += roundedRectPath(m + c + off, m + r + off, s, s, rad1);
+            }
+          }
+          dotsMarkup = `<path d="${pathD}"/>`;
         }
 
         // 3 Big Corner Finder Boxes (Custom Rounded OR Any of the 35 Expressive Outline Shapes!)
@@ -2308,6 +2747,27 @@
             cornersMarkup += `<path d="${outerShapeD}" fill="none" stroke="${cOuterFill}" stroke-width="0.33" stroke-linejoin="round" stroke-linecap="round" transform="translate(${(cx + 3.5).toFixed(2)},${(cy + 3.5).toFixed(2)})${outerRotAttr} scale(3.04)"/>`;
           }
           cornersMarkup += `<use href="#m3-eye" fill="${cInnerFill}" transform="translate(${(cx + 3.5).toFixed(2)},${(cy + 3.5).toFixed(2)})${eyeRotAttr} scale(1.52)"/>`;
+        }
+
+        // Custom Alignment Box(es) & 35-Shape Funky Inner Dot
+        const alignDotD = (SHAPE_MAP[state.alignDotShape] || SHAPE_MAP['cookie-4']).d;
+        const alignRotAttr = state.alignRot ? ` rotate(${state.alignRot})` : '';
+        if (state.alignCustom && validAligns.length) {
+          for (const [ar, ac] of validAligns) {
+            const ax = m + ac - 2, ay = m + ar - 2;
+            const acx = m + ac + 0.5, acy = m + ar + 0.5;
+            if (state.alignFrameStyle === 'match' && state.cornerOuterMode === 'shape') {
+              cornersMarkup += `<path d="${outerShapeD}" fill="none" stroke="${cOuterFill}" stroke-width="0.46" stroke-linejoin="round" stroke-linecap="round" transform="translate(${acx.toFixed(2)},${acy.toFixed(2)})${outerRotAttr} scale(2.06)"/>`;
+            } else if (state.alignFrameStyle === 'circle') {
+              const d = roundedRectPath(ax, ay, 5, 5, 2.5) + ' ' + roundedRectPath(ax + 1, ay + 1, 3, 3, 1.5);
+              cornersMarkup += `<path fill-rule="evenodd" fill="${cOuterFill}" d="${d}"/>`;
+            } else {
+              const rA = (state.alignRadiusPct / 100) * 2.5;
+              const d = roundedRectPath(ax, ay, 5, 5, rA) + ' ' + roundedRectPath(ax + 1, ay + 1, 3, 3, Math.max(0, rA - 1.0));
+              cornersMarkup += `<path fill-rule="evenodd" fill="${cOuterFill}" d="${d}"/>`;
+            }
+            cornersMarkup += `<path d="${alignDotD}" fill="${cInnerFill}" transform="translate(${acx.toFixed(2)},${acy.toFixed(2)})${alignRotAttr} scale(0.64)"/>`;
+          }
         }
 
         // Center Logo / Photo with 35 Funky Mask Shapes
@@ -2665,7 +3125,7 @@
         state.qrMode = mode;
         document.getElementById('qr-mode-light').setAttribute('aria-pressed', String(mode === 'light'));
         document.getElementById('qr-mode-dark').setAttribute('aria-pressed', String(mode === 'dark'));
-        syncColorChips(); vibe(8); bounceQrStage(); renderQR();
+        renderColorStyleCards(); syncColorChips(); vibe(8); bounceQrStage(); renderQR();
       };
       document.getElementById('qr-mode-light').addEventListener('click', () => setQrMode('light'));
       document.getElementById('qr-mode-dark').addEventListener('click', () => setQrMode('dark'));
@@ -2778,6 +3238,9 @@
         state.cornerOuterMode = Math.random() > 0.4 ? 'shape' : 'slider';
         state.cornerOuterShape = M3_SHAPES[Math.floor(Math.random() * M3_SHAPES.length)].id;
         state.cornerInner = M3_SHAPES[Math.floor(Math.random() * M3_SHAPES.length)].id;
+        state.alignDotShape = M3_SHAPES[Math.floor(Math.random() * M3_SHAPES.length)].id;
+        alignDotGrid.querySelectorAll('.shape-item').forEach(b => b.classList.toggle('is-active', b.dataset.adot === state.alignDotShape));
+        document.getElementById('align-dot-label').textContent = SHAPE_MAP[state.alignDotShape].name;
 
         layoutGrid.querySelectorAll('.layout-card').forEach(b => b.classList.toggle('is-active', b.dataset.layout === state.dotLayout));
         dotGrid.querySelectorAll('.shape-item').forEach(b => b.classList.toggle('is-active', b.dataset.dot === state.dotShape));
@@ -2862,9 +3325,98 @@
         } catch {}
       });
 
+      // 3-Pill Corner Target Switcher (Outer Box | Inner Eye | Align Box)
+      document.getElementById('corner-seg-bar').addEventListener('click', e => {
+        const btn = e.target.closest('[data-csub]'); if (!btn) return;
+        const tgt = btn.dataset.csub;
+        document.querySelectorAll('#corner-seg-bar .seg-btn').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+        document.querySelectorAll('.corner-subpanel').forEach(p => p.classList.toggle('is-active', p.id === 'csub-' + tgt));
+        vibe(6);
+      });
+
+      // Alignment Box & Funky Dot Controls
+      const alignDotGrid = document.getElementById('align-dot-grid');
+      populateShapeGrid(alignDotGrid, state.alignDotShape, 'adot');
+      alignDotGrid.addEventListener('click', e => {
+        const btn = e.target.closest('[data-adot]'); if (!btn) return;
+        state.alignDotShape = btn.dataset.adot;
+        alignDotGrid.querySelectorAll('.shape-item').forEach(b => b.classList.toggle('is-active', b === btn));
+        document.getElementById('align-dot-label').textContent = SHAPE_MAP[state.alignDotShape].name;
+        vibe(6); renderQR();
+      });
+      document.getElementById('align-frame-pills').addEventListener('click', e => {
+        const btn = e.target.closest('[data-aframe]'); if (!btn) return;
+        state.alignFrameStyle = btn.dataset.aframe;
+        document.querySelectorAll('#align-frame-pills .sub-pill').forEach(b => b.classList.toggle('is-active', b === btn));
+        document.getElementById('align-radius-row').style.display = state.alignFrameStyle === 'rounded' ? 'flex' : 'none';
+        vibe(6); renderQR();
+      });
+      bindSwitch('sw-align-custom', v => state.alignCustom = v);
+      bindRange('rng-align-radius', 'val-align-radius', v => v + '%', v => state.alignRadiusPct = v);
+      bindRange('rng-align-rot', 'val-align-rot', v => v + '°', v => state.alignRot = v);
+
+      // 6 Material You Dynamic QR Color Style Cards
+      const cStyleGrid = document.getElementById('color-style-grid');
+      function renderColorStyleCards() {
+        cStyleGrid.innerHTML = COLOR_STYLES.map(cs => {
+          const p = buildQrPalette(state.seedColor, state.qrMode, cs.id);
+          return `<button class="cstyle-card ${cs.id === state.colorStyle ? 'is-active' : ''}" data-cstyle="${cs.id}" type="button">
+            <span class="cstyle-dots"><i style="background:${p.fg1}"></i><i style="background:${p.fg2}"></i><i style="background:${p.cornerOuterColor}"></i><i style="background:${p.cornerInnerColor}"></i></span>
+            <strong>${cs.name}</strong>
+            <small>${cs.sub}</small>
+          </button>`;
+        }).join('');
+        const curCs = COLOR_STYLES.find(x => x.id === state.colorStyle);
+        if (curCs) document.getElementById('color-style-badge').textContent = curCs.name;
+      }
+
+      cStyleGrid.addEventListener('click', e => {
+        const btn = e.target.closest('[data-cstyle]'); if (!btn) return;
+        const cs = COLOR_STYLES.find(x => x.id === btn.dataset.cstyle);
+        if (!cs) return;
+        state.colorStyle = cs.id;
+        state.useGradient = cs.gradient;
+        document.getElementById('sw-gradient').setAttribute('aria-checked', String(cs.gradient));
+        document.getElementById('wrap-fg2').style.display = cs.gradient ? 'flex' : 'none';
+        document.getElementById('wrap-grad-angle').style.display = cs.gradient ? 'flex' : 'none';
+        state.palettes.light = buildQrPalette(state.seedColor, 'light', state.colorStyle);
+        state.palettes.dark  = buildQrPalette(state.seedColor, 'dark', state.colorStyle);
+        renderColorStyleCards();
+        syncColorChips();
+        try { localStorage.setItem('m3-qr-studio-v4', JSON.stringify({ theme: state.theme, seedColor: state.seedColor, colorStyle: state.colorStyle })); } catch {}
+        vibe(8); bounceQrStage(); renderQR();
+        showToast(`${cs.name} palette applied!`);
+      });
+
+      // Bottom Community Card: Share Website Button (Vercel URL)
+      document.getElementById('share-site-btn').addEventListener('click', async () => {
+        const shareUrl = 'https://qrcode-maker.vercel.app/';
+        const shareData = {
+          title: 'M3 QR Studio — Free Material You QR Customizer',
+          text: 'Create expressive Material You QR codes with 35 funky shapes, 8 layouts, dynamic palettes & masked logos — 100% free!',
+          url: shareUrl
+        };
+        if (navigator.share) {
+          try { await navigator.share(shareData); return; }
+          catch (err) { if (err && err.name === 'AbortError') return; }
+        }
+        try {
+          await navigator.clipboard.writeText(shareUrl);
+          showToast('Website link copied! Ready to share.');
+        } catch {
+          showToast(shareUrl);
+        }
+      });
+
       // Boot
       document.getElementById('amb-p1').setAttribute('d', SHAPE_MAP['cookie-9'].d);
       document.getElementById('amb-p2').setAttribute('d', SHAPE_MAP['clover-4'].d);
+      document.getElementById('comm-star-blob').setAttribute('d', SHAPE_MAP['cookie-9'].d);
+      const initCs = COLOR_STYLES.find(x => x.id === state.colorStyle) || COLOR_STYLES[0];
+      state.useGradient = initCs.gradient;
+      document.getElementById('sw-gradient').setAttribute('aria-checked', String(initCs.gradient));
+      document.getElementById('wrap-fg2').style.display = initCs.gradient ? 'flex' : 'none';
+      document.getElementById('wrap-grad-angle').style.display = initCs.gradient ? 'flex' : 'none';
       syncLayoutUI();
       syncActiveLogoUI();
       applyMaterialYouTheme(state.seedColor, true);
