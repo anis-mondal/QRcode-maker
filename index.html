@@ -1161,12 +1161,12 @@
           <p>Free &amp; open-source QR code studio with 35 expressive shapes, 10 layouts, 8 Material You color styles, smart link/Google Search detection &amp; masked logos.</p>
         </div>
 
-        <div class="link-pill-box">
+        <form class="link-pill-box" id="qr-form" action="javascript:void(0)" novalidate>
           <svg class="lead-ic" viewBox="0 0 24 24" fill="currentColor"><path d="M10.6 13.4a1 1 0 0 1 0-1.4l2-2a1 1 0 1 1 1.4 1.4l-2 2a1 1 0 0 1-1.4 0Zm-4.9 4.9a4.5 4.5 0 0 1 0-6.4l2.1-2.1a4.5 4.5 0 0 1 6.4 0 1 1 0 1 1-1.4 1.4 2.5 2.5 0 0 0-3.5 0l-2.1 2.1a2.5 2.5 0 0 0 3.5 3.5l1-1a1 1 0 1 1 1.4 1.4l-1 1a4.5 4.5 0 0 1-6.4 0Zm6.5-12.6 1-1a4.5 4.5 0 0 1 6.4 6.4l-2.1 2.1a4.5 4.5 0 0 1-6.4 0 1 1 0 1 1 1.4-1.4 2.5 2.5 0 0 0 3.5 0l2.1-2.1a2.5 2.5 0 1 0-3.5-3.5l-1 1a1 1 0 0 1-1.4-1.4Z"/></svg>
-          <input id="qr-input" type="text" value="" placeholder="Paste a link or type text to Google search..." autocomplete="off" spellcheck="false">
+          <input id="qr-input" type="text" value="" enterkeyhint="done" inputmode="text" placeholder="Paste a link or type text to Google search..." autocomplete="off" spellcheck="false">
           <button class="pill-mini-btn ghost" id="btn-clear" type="button" title="Clear" aria-label="Clear link">✕</button>
           <button class="pill-mini-btn" id="btn-paste" type="button">Paste</button>
-        </div>
+        </form>
         <div class="smart-detect-bar" id="smart-detect-bar" hidden>
           <span class="sd-tag" id="sd-tag">Link</span>
           <span class="sd-val" id="sd-val"></span>
@@ -1575,9 +1575,9 @@
             </div>
 
             <div class="ctl-row">
-              <div class="ctl-label"><span>Quiet Zone Margin</span><b id="val-margin">2</b></div>
+              <div class="ctl-label"><span>Quiet Zone Margin</span><b id="val-margin">3</b></div>
               <div class="m3-slider"><div class="m3-track-active"></div><div class="m3-track-inactive"></div><div class="m3-thumb"></div>
-                <input id="rng-margin" type="range" min="1" max="6" value="2">
+                <input id="rng-margin" type="range" min="1" max="6" value="3">
               </div>
             </div>
 
@@ -2232,7 +2232,7 @@
 
         // Extra
         ecLevel: 'H',
-        margin: 2,
+        margin: 3,
         exportRes: 1024
       };
 
@@ -2562,7 +2562,7 @@
         if (!trimmed) {
           return { content: 'https://qrcode-maker.vercel.app', kind: 'empty', display: '' };
         }
-        // 1. Direct special schemes (e.g. WIFI:, mailto:, tel:, upi://, http://, https://) inside or as text
+        // 1. Explicit protocol URL anywhere inside text (picks FIRST link)
         const schemeRx = /(?:https?:\/\/|upi:\/\/|mailto:|tel:|ftp:\/\/)[^\s<>"'`]+/i;
         const mScheme = trimmed.match(schemeRx);
         if (mScheme) {
@@ -2573,16 +2573,16 @@
         if (/^(?:WIFI:|BEGIN:VCARD|SMSTO:|GEO:)/i.test(trimmed)) {
           return { content: trimmed, kind: 'link', display: trimmed };
         }
-        // 2. Domain/URL without protocol (picks the FIRST link if mixed with text or multiple links)
-        const domainRx = /(?:www\.)?[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)*\.(?:com|org|net|in|io|app|dev|co|ai|edu|gov|me|xyz|info|biz|gg|tv|ly|be|gl|to|uk|us|ca|de|fr|jp|au|site|online|store|tech|page|link|social|vercel\.app|github\.io)(?:\/[^\s<>"'`]*)?/i;
+        // 2. Domain without protocol (picks FIRST domain even when mixed with text or multiple links)
+        const domainRx = /(?:^|[\s(\[{"'])((?:www\.)?[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)*\.(?:com|org|net|in|io|app|dev|co|ai|edu|gov|me|xyz|info|biz|gg|tv|ly|be|gl|to|uk|us|ca|de|fr|jp|au|site|online|store|tech|page|link|social|vercel\.app|github\.io)(?:\/[^\s<>"'`]*)?)/i;
         const mDom = trimmed.match(domainRx);
-        if (mDom) {
-          const cleanDom = mDom[0].replace(/[.,;:!?)\]]+$/, '');
+        if (mDom && mDom[1]) {
+          const cleanDom = mDom[1].replace(/[.,;:!?)\]]+$/, '');
           const fullUrl = 'https://' + cleanDom;
           const extracted = cleanDom.length < trimmed.length;
           return { content: fullUrl, kind: extracted ? 'extracted' : 'link', display: fullUrl };
         }
-        // 3. Plain text -> Google Search QR URL
+        // 3. Plain text / live typing -> direct Google Search QR
         const gUrl = 'https://www.google.com/search?q=' + encodeURIComponent(trimmed);
         return { content: gUrl, kind: 'search', display: 'Google Search: "' + trimmed + '"' };
       }
@@ -2620,7 +2620,7 @@
         catch { qr = window.qrcode(0, 'M'); qr.addData(content.slice(0, 420)); qr.make(); }
 
         const n = qr.getModuleCount();
-        const extraPad = state.borderStyle !== 'none' ? Math.max(1.2, state.borderWidth * 1.15) : 0;
+        const extraPad = state.borderStyle !== 'none' ? Math.max(1.8, state.borderWidth * 1.55) : 0;
         const m = state.margin + extraPad;
         const total = n + m * 2;
         const cardR = (state.borderRadiusPct / 100) * total;
@@ -2742,6 +2742,22 @@
                 if (bot && rgt && !isOn(r + 1, c + 1)) pathD += `M${x0+1},${y0+1} H${(x0+1+fr).toFixed(3)} A${fr.toFixed(3)},${fr.toFixed(3)} 0 0 0 ${x0+1},${(y0+1+fr).toFixed(3)} Z`;
                 if (bot && lft && !isOn(r + 1, c - 1)) pathD += `M${x0},${y0+1} V${(y0+1+fr).toFixed(3)} A${fr.toFixed(3)},${fr.toFixed(3)} 0 0 0 ${(x0-fr).toFixed(3)},${y0+1} Z`;
               }
+            }
+          }
+          // Smooth squircle rounded inner corners on the white alignment box cutout
+          if (rVal > 0.04 && validAligns.length) {
+            const fr = Math.min(0.46, rVal * 0.94);
+            for (const [ar, ac] of validAligns) {
+              const xL = m + ac - 1, xR = m + ac + 2;
+              const yT = m + ar - 1, yB = m + ar + 2;
+              if (isOn(ar - 2, ac - 1) && isOn(ar - 1, ac - 2))
+                pathD += `M${xL},${yT} H${(xL + fr).toFixed(3)} A${fr.toFixed(3)},${fr.toFixed(3)} 0 0 0 ${xL},${(yT + fr).toFixed(3)} Z`;
+              if (isOn(ar - 2, ac + 1) && isOn(ar - 1, ac + 2))
+                pathD += `M${xR},${yT} V${(yT + fr).toFixed(3)} A${fr.toFixed(3)},${fr.toFixed(3)} 0 0 0 ${(xR - fr).toFixed(3)},${yT} Z`;
+              if (isOn(ar + 2, ac + 1) && isOn(ar + 1, ac + 2))
+                pathD += `M${xR},${yB} H${(xR - fr).toFixed(3)} A${fr.toFixed(3)},${fr.toFixed(3)} 0 0 0 ${xR},${(yB - fr).toFixed(3)} Z`;
+              if (isOn(ar + 2, ac - 1) && isOn(ar + 1, ac - 2))
+                pathD += `M${xL},${yB} V${(yB - fr).toFixed(3)} A${fr.toFixed(3)},${fr.toFixed(3)} 0 0 0 ${(xL + fr).toFixed(3)},${yB} Z`;
             }
           }
           dotsMarkup = `<path d="${pathD}"/>`;
@@ -2878,16 +2894,18 @@
         const corners = [[m, m], [m + n - 7, m], [m, m + n - 7]];
         let cornersMarkup = '';
 
+        // Calibrated outer/inner finder scale so 1:1:3:1:1 ratio stays cleanly scannable across all 35 shapes
+        const isShapeFrame = state.cornerOuterMode === 'shape';
+        const eyeScale = isShapeFrame ? '1.36' : '1.50';
         for (const [cx, cy] of corners) {
-          if (state.cornerOuterMode === 'slider') {
+          if (!isShapeFrame) {
             const r = (state.cornerOuterRadiusPct / 100) * 3.5;
             const d = roundedRectPath(cx, cy, 7, 7, r) + ' ' + roundedRectPath(cx + 1, cy + 1, 5, 5, Math.max(0, r - 1.0));
             cornersMarkup += `<path fill-rule="evenodd" fill="${cOuterFill}" d="${d}"/>`;
           } else {
-            // Any of the 35 Expressive Shapes rendered as a crisp hollow outline frame!
-            cornersMarkup += `<path d="${outerShapeD}" fill="none" stroke="${cOuterFill}" stroke-width="0.33" stroke-linejoin="round" stroke-linecap="round" transform="translate(${(cx + 3.5).toFixed(2)},${(cy + 3.5).toFixed(2)})${outerRotAttr} scale(3.04)"/>`;
+            cornersMarkup += `<path d="${outerShapeD}" fill="none" stroke="${cOuterFill}" stroke-width="0.28" stroke-linejoin="round" stroke-linecap="round" transform="translate(${(cx + 3.5).toFixed(2)},${(cy + 3.5).toFixed(2)})${outerRotAttr} scale(3.30)"/>`;
           }
-          cornersMarkup += `<use href="#m3-eye" fill="${cInnerFill}" transform="translate(${(cx + 3.5).toFixed(2)},${(cy + 3.5).toFixed(2)})${eyeRotAttr} scale(1.52)"/>`;
+          cornersMarkup += `<use href="#m3-eye" fill="${cInnerFill}" transform="translate(${(cx + 3.5).toFixed(2)},${(cy + 3.5).toFixed(2)})${eyeRotAttr} scale(${eyeScale})"/>`;
         }
 
         // Custom Alignment Inner Dot ONLY (Surrounding 5x5 pattern stays native to the QR layout!)
@@ -2897,7 +2915,7 @@
           const aSc = (0.54 * state.alignScale).toFixed(3);
           for (const [ar, ac] of validAligns) {
             const acx = m + ac + 0.5, acy = m + ar + 0.5;
-            cornersMarkup += `<path d="${alignDotD}" fill="${cInnerFill}" transform="translate(${acx.toFixed(2)},${acy.toFixed(2)})${alignRotAttr} scale(${aSc})"/>`;
+            cornersMarkup += `<path d="${alignDotD}" fill="${dotFill}" transform="translate(${acx.toFixed(2)},${acy.toFixed(2)})${alignRotAttr} scale(${aSc})"/>`;
           }
         }
 
@@ -3270,10 +3288,30 @@
         });
       });
 
-      // Link Input
+      // Link Input (Real-time per-keystroke, mobile IME & Done key support)
       const qrInput = document.getElementById('qr-input');
-      qrInput.addEventListener('input', () => { state.text = qrInput.value; renderQR(); });
-      qrInput.addEventListener('paste', () => setTimeout(() => { state.text = qrInput.value; renderQR(); }, 10));
+      const qrForm = document.getElementById('qr-form');
+      const syncLiveInput = () => {
+        if (state.text !== qrInput.value) {
+          state.text = qrInput.value;
+          renderQR();
+        }
+      };
+      ['input', 'keyup', 'change', 'compositionupdate', 'compositionend'].forEach(ev =>
+        qrInput.addEventListener(ev, syncLiveInput)
+      );
+      qrInput.addEventListener('paste', () => setTimeout(() => { state.text = qrInput.value; renderQR(); bounceQrStage(); }, 0));
+      if (qrForm) {
+        qrForm.addEventListener('submit', e => {
+          e.preventDefault();
+          state.text = qrInput.value;
+          renderQR();
+          qrInput.blur();
+          bounceQrStage();
+          vibe(8);
+          if (state.text.trim()) showToast('QR Code updated!');
+        });
+      }
       document.getElementById('btn-clear').addEventListener('click', () => { qrInput.value = ''; state.text = ''; qrInput.focus(); renderQR(); });
       document.getElementById('btn-paste').addEventListener('click', async () => {
         try {
