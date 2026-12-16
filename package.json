@@ -1,0 +1,19 @@
+{
+  "name": "qrcode-maker",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "@iconify-json/material-symbols": "^1.2.103",
+    "@iconify-json/simple-icons": "^1.2.107",
+    "@material/material-color-utilities": "^0.4.0",
+    "qrcode-generator": "^1.4.4",
+    "simple-icons": "^16.41.0"
+  }
+}
