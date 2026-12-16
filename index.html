@@ -3554,6 +3554,27 @@
         const chip = e.target.closest('[data-color-key]'); if (!chip) return;
         openColorWheelModal(chip.dataset.colorKey, chip.dataset.colorTitle);
       });
+      // Helper Bindings (Defined BEFORE any switch/slider calls so there is zero TDZ ReferenceError!)
+      const bindRange = (id, labelId, fmt, fn) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.addEventListener('input', () => {
+          const v = Number(el.value);
+          const lbl = document.getElementById(labelId);
+          if (lbl) lbl.textContent = fmt(v);
+          fn(v); renderQR();
+        });
+      };
+      const bindSwitch = (id, fn) => {
+        const sw = document.getElementById(id);
+        if (!sw) return;
+        sw.addEventListener('click', () => {
+          const next = sw.getAttribute('aria-checked') !== 'true';
+          sw.setAttribute('aria-checked', String(next));
+          vibe(7); fn(next); renderQR();
+        });
+      };
+
       document.getElementById('logo-tab-color-grid').addEventListener('click', e => {
         const chip = e.target.closest('[data-color-key]'); if (!chip) return;
         openColorWheelModal(chip.dataset.colorKey, chip.dataset.colorTitle);
@@ -3569,14 +3590,6 @@
       });
 
       // Bind Sliders
-      const bindRange = (id, labelId, fmt, fn) => {
-        const el = document.getElementById(id);
-        el.addEventListener('input', () => {
-          const v = Number(el.value);
-          document.getElementById(labelId).textContent = fmt(v);
-          fn(v); renderQR();
-        });
-      };
       bindRange('rng-dot-radius', 'val-dot-radius', v => v + '%', v => state.dotRadiusPct = v);
       bindRange('rng-dot-rot', 'val-dot-rot', v => v + '°', v => state.dotRot = v);
       bindRange('rng-dot-scale', 'val-dot-scale', v => v + '%', v => state.dotScale = v / 100);
@@ -3598,16 +3611,6 @@
       bindRange('rng-badge-rot', 'val-badge-rot', v => v + '°', v => state.badgeRot = v);
       bindRange('rng-grad-angle', 'val-grad-angle', v => v + '°', v => state.gradAngle = v);
       bindRange('rng-margin', 'val-margin', v => String(v), v => state.margin = v);
-
-      // Switches
-      const bindSwitch = (id, fn) => {
-        const sw = document.getElementById(id);
-        sw.addEventListener('click', () => {
-          const next = sw.getAttribute('aria-checked') !== 'true';
-          sw.setAttribute('aria-checked', String(next));
-          vibe(7); fn(next); renderQR();
-        });
-      };
       bindSwitch('sw-badge-bg', v => state.showBadgeBg = v);
       bindSwitch('sw-corner-color', v => state.useCornerColor = v);
       bindSwitch('sw-gradient', v => {
