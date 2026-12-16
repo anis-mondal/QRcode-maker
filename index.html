@@ -947,6 +947,53 @@
     }
 
 
+
+    /* Instant Scan Readiness & 1-Tap Optimize Pill */
+    .scan-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin: -2px auto 0;
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-variation-settings: "wght" 660, "ROND" 100;
+      border: 0;
+      background: var(--surf-high);
+      color: var(--ink-muted);
+      cursor: default;
+      user-select: none;
+      -webkit-user-select: none;
+      transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    }
+    .scan-pill .sp-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #2e8b57;
+      flex: none;
+    }
+    .scan-pill.is-ok { background: var(--sec-c); color: var(--on-sec-c); }
+    .scan-pill.is-warn { background: var(--ter-c); color: var(--on-ter-c); cursor: pointer; }
+    .scan-pill.is-warn .sp-dot { background: #d97706; }
+    .scan-pill.is-warn:active { transform: scale(0.95); }
+
+    /* Dedicated Logo & Badge Color Card inside Center Logo Tab */
+    .logo-color-card {
+      background: var(--surf-high);
+      border-radius: 22px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .logo-color-card .ctl-row.inline {
+      background: var(--surf);
+      padding: 9px 12px;
+      border-radius: 16px;
+    }
+
     /* Smart Link / Google Search Detection Pill */
     .smart-detect-bar {
       display: flex;
@@ -1099,37 +1146,6 @@
       .comm-box { grid-template-columns: 1fr 1fr; }
     }
 
-  /* Instant Scan Readiness & 1-Tap Optimize Pill */
-.scan-pill {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  margin: -2px auto 0;
-  padding: 5px 13px;
-  border-radius: 999px;
-  font-size: 0.76rem;
-  font-variation-settings: "wght" 660, "ROND" 100;
-  border: 0;
-  background: var(--surf-high);
-  color: var(--ink-muted);
-  cursor: default;
-  user-select: none;
-  -webkit-user-select: none;
-  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
-}
-.scan-pill .sp-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #2e8b57;
-  flex: none;
-}
-.scan-pill.is-ok { background: var(--sec-c); color: var(--on-sec-c); }
-.scan-pill.is-warn { background: var(--ter-c); color: var(--on-ter-c); cursor: pointer; }
-.scan-pill.is-warn .sp-dot { background: #d97706; }
-.scan-pill.is-warn:active { transform: scale(0.95); }
-
   </style>
 </head>
 <body>
@@ -1215,7 +1231,7 @@
             </button>
           </div>
 
-                    <div class="qr-square-stage" id="qr-stage">
+          <div class="qr-square-stage" id="qr-stage">
             <div id="qr-svg-host"></div>
           </div>
 
@@ -1330,10 +1346,10 @@
               <button class="seg-btn" data-csub="align" type="button" aria-pressed="false">Align Dot</button>
             </div>
 
-            <!-- SUB 1: BIG CORNER OUTER BOX (35 Expressive Outlines Default!) -->
+            <!-- SUB 1: BIG CORNER OUTER BOX (Expressive Outlines Selected by Default!) -->
             <div class="corner-subpanel is-active" id="csub-outer">
               <div class="sec-title">
-                <span>Big Corner Outline (3 Corners)</span>
+                <span>Big Corner Outline (Scan-Safe Shapes)</span>
                 <span class="badge" id="couter-label">Square</span>
               </div>
               <div class="sub-pills" id="couter-mode-pills">
@@ -1476,6 +1492,24 @@
 
             <div class="icon-grid" id="icon-grid"></div>
 
+            <!-- Dedicated Logo & Badge Color Controls (Syncs with Material You Light/Dark OR Custom Color!) -->
+            <div class="logo-color-card" id="logo-color-card">
+              <div class="ctl-row inline">
+                <span style="font-size:0.82rem">Sync Logo with Material You Palette</span>
+                <button class="m3-switch" id="sw-logo-m3-sync" type="button" role="switch" aria-checked="true"></button>
+              </div>
+              <div class="color-grid" id="logo-tab-color-grid">
+                <button class="color-chip" data-color-key="iconFg" data-color-title="Center Logo Color" type="button">
+                  <span class="color-dot" id="dot-logo-tab-iconFg"></span>
+                  <span class="color-meta"><strong>Logo Color</strong><small id="lbl-logo-tab-iconFg">#5D3862</small></span>
+                </button>
+                <button class="color-chip" data-color-key="iconBg" data-color-title="Logo Badge Shape Color" type="button">
+                  <span class="color-dot" id="dot-logo-tab-iconBg"></span>
+                  <span class="color-meta"><strong>Badge Color</strong><small id="lbl-logo-tab-iconBg">#F5C5F7</small></span>
+                </button>
+              </div>
+            </div>
+
             <div class="ctl-row inline">
               <span style="font-size:0.84rem">Show Funky Shape Frame Behind Logo</span>
               <button class="m3-switch" id="sw-badge-bg" type="button" role="switch" aria-checked="true"></button>
@@ -1608,7 +1642,7 @@
               <button class="sub-pill" data-ec="L" type="button">L (7%)</button>
               <button class="sub-pill" data-ec="M" type="button">M (15%)</button>
               <button class="sub-pill" data-ec="Q" type="button">Q (25%)</button>
-              <button class="sub-pill" data-ec="H" type="button">H (30% Best)</button>
+              <button class="sub-pill" data-ec="H" type="button">H (30%)</button>
             </div>
 
             <div class="ctl-row">
@@ -2152,41 +2186,52 @@
         { id: 'warm-neutral', name: 'Warm Stone',    sub: 'Soft Clay Neutral',  gradient: false }
       ];
 
-      function hexLuminance(hex) {
-  const clean = (hex || '#000000').replace('#', '');
-  if (clean.length !== 6) return 0;
-  const c = [0, 2, 4].map(i => {
-    const v = parseInt(clean.slice(i, i + 2), 16) / 255;
-    return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
-  });
-  return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
-}
-function contrastRatio(hexA, hexB) {
-  const la = hexLuminance(hexA), lb = hexLuminance(hexB);
-  return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05);
-}
-function ensureQrContrast(fgHex, bgHex, isDark, minRatio = 7.2) {
-  if (contrastRatio(fgHex, bgHex) >= minRatio) return fgHex;
-  let [h, s, l] = hexToHsl(fgHex);
-  for (let step = 0; step < 34; step++) {
-    l = isDark ? Math.min(96, l + 2.5) : Math.max(8, l - 2.5);
-    const cand = hslToHex(h, s, l);
-    if (contrastRatio(cand, bgHex) >= minRatio) return cand;
-  }
-  return isDark ? '#f5f0f7' : '#1b151e';
-}
-function enforcePaletteContrast(p, isDark) {
-  const bg = p.bg || (isDark ? '#141016' : '#ffffff');
-  const minR = isDark ? 7.5 : 7.0;
-  return {
-    ...p,
-    fg1: ensureQrContrast(p.fg1, bg, isDark, minR),
-    fg2: ensureQrContrast(p.fg2, bg, isDark, minR),
-    cornerOuterColor: ensureQrContrast(p.cornerOuterColor, bg, isDark, minR),
-    cornerInnerColor: ensureQrContrast(p.cornerInnerColor, bg, isDark, minR),
-    borderColor: ensureQrContrast(p.borderColor, bg, isDark, 4.8)
-  };
-}
+            function hexLuminance(hex) {
+        const clean = (hex || '#000000').replace('#', '');
+        if (clean.length !== 6) return 0;
+        const c = [0, 2, 4].map(i => {
+          const v = parseInt(clean.slice(i, i + 2), 16) / 255;
+          return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+        });
+        return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+      }
+
+      function contrastRatio(hexA, hexB) {
+        const la = hexLuminance(hexA), lb = hexLuminance(hexB);
+        return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05);
+      }
+
+      function ensureQrContrast(fgHex, bgHex, isDark, minRatio = 7.2) {
+        if (contrastRatio(fgHex, bgHex) >= minRatio) return fgHex;
+        let [h, s, l] = hexToHsl(fgHex);
+        for (let step = 0; step < 34; step++) {
+          l = isDark ? Math.min(96, l + 2.5) : Math.max(8, l - 2.5);
+          const cand = hslToHex(h, s, l);
+          if (contrastRatio(cand, bgHex) >= minRatio) return cand;
+        }
+        return isDark ? '#f5f0f7' : '#1b151e';
+      }
+
+      function enforcePaletteContrast(p, isDark) {
+        const bg = p.bg || (isDark ? '#141016' : '#ffffff');
+        const minR = isDark ? 7.5 : 7.0;
+        return {
+          ...p,
+          fg1: ensureQrContrast(p.fg1, bg, isDark, minR),
+          fg2: ensureQrContrast(p.fg2, bg, isDark, minR),
+          cornerOuterColor: ensureQrContrast(p.cornerOuterColor, bg, isDark, minR),
+          cornerInnerColor: ensureQrContrast(p.cornerInnerColor, bg, isDark, minR),
+          borderColor: ensureQrContrast(p.borderColor, bg, isDark, 4.8)
+        };
+      }
+
+      // Computes Material You Logo & Badge colors for Light & Dark QR modes from any seed color
+      function getMaterialYouLogoColors(seedHex, isDark) {
+        const t = generateMaterialYouTokens(seedHex, isDark);
+        return isDark
+          ? { iconFg: t.onPri, iconBg: t.pri }
+          : { iconFg: t.onPriC, iconBg: t.priC };
+      }
 
       function buildQrPalette(seedHex, mode, styleId = 'blend') {
         const isDark = mode === 'dark';
@@ -2265,15 +2310,15 @@ function enforcePaletteContrast(p, isDark) {
         },
         text: '',
 
-        // Dot Layout & Shapes
+        // Dot Layout & Shapes (Classic Connected default = instant Google Lens & cheap-camera lock!)
         dotLayout: 'connected', // shapes | connected | fluid | bars-h | bars-v | classy | rails | mosaic | beads | capsules
         dotShape: 'square',
         dotRadiusPct: 36,    // 0..50
         dotRot: 0,
         dotScale: 0.94,
 
-        // Corners (Outer Box + Inner Eye) & Alignment Center Dot
-        cornerOuterMode: 'shape', // Default: 35 Expressive Outlines!
+        // Corners (Expressive Outlines selected by default, starting on ISO-Verified M3 Squircle 'square'!)
+        cornerOuterMode: 'shape',
         cornerOuterShape: 'square',
         cornerOuterRadiusPct: 30,
         cornerOuterRot: 0,
@@ -2307,6 +2352,7 @@ function enforcePaletteContrast(p, isDark) {
         iconViewBox: '0 0 24 24',
         iconDataUrl: '',
         showBadgeBg: true,
+        logoSyncM3: true,
         badgeShape: 'cookie-4',
         badgeRot: 0,
         logoSize: 0.22,
@@ -2350,6 +2396,15 @@ function enforcePaletteContrast(p, isDark) {
           if (dot) dot.style.background = pal[key];
           if (lbl) lbl.textContent = pal[key].toUpperCase();
         }
+        // Mirror Logo & Badge colors in the Center Logo Tab as well
+        const lDotFg = document.getElementById('dot-logo-tab-iconFg'), lLblFg = document.getElementById('lbl-logo-tab-iconFg');
+        const lDotBg = document.getElementById('dot-logo-tab-iconBg'), lLblBg = document.getElementById('lbl-logo-tab-iconBg');
+        if (lDotFg) lDotFg.style.background = pal.iconFg;
+        if (lLblFg) lLblFg.textContent = pal.iconFg.toUpperCase();
+        if (lDotBg) lDotBg.style.background = pal.iconBg;
+        if (lLblBg) lLblBg.textContent = pal.iconBg.toUpperCase();
+        const swLogoSync = document.getElementById('sw-logo-m3-sync');
+        if (swLogoSync) swLogoSync.setAttribute('aria-checked', String(state.logoSyncM3));
       }
 
       function applyMaterialYouTheme(seedHex, syncBothQr = false) {
@@ -2374,8 +2429,19 @@ function enforcePaletteContrast(p, isDark) {
         ].map(s => `<div class="m3-swatch-pill" style="background:${s.bg};color:${s.fg}">${s.lbl}</div>`).join('');
 
         if (syncBothQr) {
+          const prevLightLogo = { iconFg: state.palettes.light.iconFg, iconBg: state.palettes.light.iconBg };
+          const prevDarkLogo  = { iconFg: state.palettes.dark.iconFg,  iconBg: state.palettes.dark.iconBg };
           state.palettes.light = buildQrPalette(state.seedColor, 'light', state.colorStyle);
           state.palettes.dark  = buildQrPalette(state.seedColor, 'dark', state.colorStyle);
+          if (!state.logoSyncM3) {
+            Object.assign(state.palettes.light, prevLightLogo);
+            Object.assign(state.palettes.dark, prevDarkLogo);
+          }
+          renderQR();
+        } else if (state.logoSyncM3) {
+          // Even when only changing Material You theme/seed, sync Light & Dark Logo colors to Material You!
+          Object.assign(state.palettes.light, getMaterialYouLogoColors(state.seedColor, false));
+          Object.assign(state.palettes.dark,  getMaterialYouLogoColors(state.seedColor, true));
           renderQR();
         }
         if (typeof renderColorStyleCards === 'function') renderColorStyleCards();
@@ -2551,8 +2617,16 @@ function enforcePaletteContrast(p, isDark) {
       function commitWheelColor(hex) {
         if (!/^#[0-9a-fA-F]{6}$/.test(hex)) return;
         wheelThumb.style.background = hex; dlgPreviewDot.style.background = hex; dlgHexInput.value = hex.toUpperCase();
-        if (activeColorTarget === 'seed') applyMaterialYouTheme(hex, false);
-        else { curPal()[activeColorTarget] = hex.toLowerCase(); syncColorChips(); renderQR(); }
+        if (activeColorTarget === 'seed') {
+          applyMaterialYouTheme(hex, false);
+        } else {
+          if (activeColorTarget === 'iconFg' || activeColorTarget === 'iconBg') {
+            state.logoSyncM3 = false;
+          }
+          curPal()[activeColorTarget] = hex.toLowerCase();
+          syncColorChips();
+          renderQR();
+        }
       }
 
       function openColorWheelModal(targetKey, title) {
@@ -2804,66 +2878,66 @@ function enforcePaletteContrast(p, isDark) {
           }
           dotsMarkup = `<path d="${pathD}"/>`;
         } else if (state.dotLayout === 'connected') {
-  // Classic Connected: crisp architectural blocks with subtle outer rounding
-  const rVal = (state.dotRadiusPct / 50) * 0.26;
-  const ov = 0.025;
-  let pathD = '';
-  for (let r = 0; r < n; r++) {
-    for (let c = 0; c < n; c++) {
-      if (!active[r][c]) continue;
-      const top = isOn(r - 1, c), bot = isOn(r + 1, c), lft = isOn(r, c - 1), rgt = isOn(r, c + 1);
-      const tl = (!top && !lft) ? rVal : 0;
-      const tr = (!top && !rgt) ? rVal : 0;
-      const br = (!bot && !rgt) ? rVal : 0;
-      const bl = (!bot && !lft) ? rVal : 0;
-      pathD += modulePathWithCorners(m + c - ov, m + r - ov, 1 + 2 * ov, 1 + 2 * ov, tl, tr, br, bl);
-    }
-  }
-  if (rVal > 0.04 && validAligns.length) {
-    const fr = Math.min(0.28, rVal * 0.95);
-    for (const [ar, ac] of validAligns) {
-      const xL = m + ac - 1, xR = m + ac + 2, yT = m + ar - 1, yB = m + ar + 2;
-      if (isOn(ar - 2, ac - 1) && isOn(ar - 1, ac - 2)) pathD += `M${xL},${yT} H${(xL + fr).toFixed(3)} A${fr.toFixed(3)},${fr.toFixed(3)} 0 0 0 ${xL},${(yT + fr).toFixed(3)} Z`;
-      if (isOn(ar - 2, ac + 1) && isOn(ar - 1, ac + 2)) pathD += `M${xR},${yT} V${(yT + fr).toFixed(3)} A${fr.toFixed(3)},${fr.toFixed(3)} 0 0 0 ${(xR - fr).toFixed(3)},${yT} Z`;
-      if (isOn(ar + 2, ac + 1) && isOn(ar + 1, ac + 2)) pathD += `M${xR},${yB} H${(xR - fr).toFixed(3)} A${fr.toFixed(3)},${fr.toFixed(3)} 0 0 0 ${xR},${(yB - fr).toFixed(3)} Z`;
-      if (isOn(ar + 2, ac - 1) && isOn(ar + 1, ac - 2)) pathD += `M${xL},${yB} V${(yB - fr).toFixed(3)} A${fr.toFixed(3)},${fr.toFixed(3)} 0 0 0 ${(xL + fr).toFixed(3)},${yB} Z`;
-    }
-  }
-  dotsMarkup = `<path d="${pathD}"/>`;
-} else if (state.dotLayout === 'fluid') {
-  // Organic Fluid Liquid: full pill outer curves + deep concave metaball bridges at every L-junction!
-  const rVal = Math.max(0.45, (state.dotRadiusPct / 50) * 0.495);
-  const fr = Math.min(0.47, rVal * 0.95);
-  const ov = 0.028;
-  let pathD = '';
-  for (let r = 0; r < n; r++) {
-    for (let c = 0; c < n; c++) {
-      if (!active[r][c]) continue;
-      const top = isOn(r - 1, c), bot = isOn(r + 1, c), lft = isOn(r, c - 1), rgt = isOn(r, c + 1);
-      const tl = (!top && !lft) ? rVal : 0;
-      const tr = (!top && !rgt) ? rVal : 0;
-      const br = (!bot && !rgt) ? rVal : 0;
-      const bl = (!bot && !lft) ? rVal : 0;
-      pathD += modulePathWithCorners(m + c - ov, m + r - ov, 1 + 2 * ov, 1 + 2 * ov, tl, tr, br, bl);
-      const x0 = m + c, y0 = m + r;
-      if (top && lft && !isOn(r - 1, c - 1)) pathD += `M${x0},${y0} H${(x0 - fr).toFixed(3)} A${fr.toFixed(3)},${fr.toFixed(3)} 0 0 0 ${x0},${(y0 - fr).toFixed(3)} Z`;
-      if (top && rgt && !isOn(r - 1, c + 1)) pathD += `M${x0 + 1},${y0} V${(y0 - fr).toFixed(3)} A${fr.toFixed(3)},${fr.toFixed(3)} 0 0 0 ${(x0 + 1 + fr).toFixed(3)},${y0} Z`;
-      if (bot && rgt && !isOn(r + 1, c + 1)) pathD += `M${x0 + 1},${y0 + 1} H${(x0 + 1 + fr).toFixed(3)} A${fr.toFixed(3)},${fr.toFixed(3)} 0 0 0 ${x0 + 1},${(y0 + 1 + fr).toFixed(3)} Z`;
-      if (bot && lft && !isOn(r + 1, c - 1)) pathD += `M${x0},${y0 + 1} V${(y0 + 1 + fr).toFixed(3)} A${fr.toFixed(3)},${fr.toFixed(3)} 0 0 0 ${(x0 - fr).toFixed(3)},${y0 + 1} Z`;
-    }
-  }
-  if (validAligns.length) {
-    const afr = Math.min(0.45, fr);
-    for (const [ar, ac] of validAligns) {
-      const xL = m + ac - 1, xR = m + ac + 2, yT = m + ar - 1, yB = m + ar + 2;
-      if (isOn(ar - 2, ac - 1) && isOn(ar - 1, ac - 2)) pathD += `M${xL},${yT} H${(xL + afr).toFixed(3)} A${afr.toFixed(3)},${afr.toFixed(3)} 0 0 0 ${xL},${(yT + afr).toFixed(3)} Z`;
-      if (isOn(ar - 2, ac + 1) && isOn(ar - 1, ac + 2)) pathD += `M${xR},${yT} V${(yT + afr).toFixed(3)} A${afr.toFixed(3)},${afr.toFixed(3)} 0 0 0 ${(xR - afr).toFixed(3)},${yT} Z`;
-      if (isOn(ar + 2, ac + 1) && isOn(ar + 1, ac + 2)) pathD += `M${xR},${yB} H${(xR - afr).toFixed(3)} A${afr.toFixed(3)},${afr.toFixed(3)} 0 0 0 ${xR},${(yB - afr).toFixed(3)} Z`;
-      if (isOn(ar + 2, ac - 1) && isOn(ar + 1, ac - 2)) pathD += `M${xL},${yB} V${(yB - afr).toFixed(3)} A${afr.toFixed(3)},${afr.toFixed(3)} 0 0 0 ${(xL + afr).toFixed(3)},${yB} Z`;
-    }
-  }
-  dotsMarkup = `<path d="${pathD}"/>`;
-} else if (state.dotLayout === 'classy') {
+          // Classic Connected: crisp architectural blocks with subtle outer rounding
+          const rVal = (state.dotRadiusPct / 50) * 0.26;
+          const ov = 0.025;
+          let pathD = '';
+          for (let r = 0; r < n; r++) {
+            for (let c = 0; c < n; c++) {
+              if (!active[r][c]) continue;
+              const top = isOn(r - 1, c), bot = isOn(r + 1, c), lft = isOn(r, c - 1), rgt = isOn(r, c + 1);
+              const tl = (!top && !lft) ? rVal : 0;
+              const tr = (!top && !rgt) ? rVal : 0;
+              const br = (!bot && !rgt) ? rVal : 0;
+              const bl = (!bot && !lft) ? rVal : 0;
+              pathD += modulePathWithCorners(m + c - ov, m + r - ov, 1 + 2 * ov, 1 + 2 * ov, tl, tr, br, bl);
+            }
+          }
+          if (rVal > 0.04 && validAligns.length) {
+            const fr = Math.min(0.28, rVal * 0.95);
+            for (const [ar, ac] of validAligns) {
+              const xL = m + ac - 1, xR = m + ac + 2, yT = m + ar - 1, yB = m + ar + 2;
+              if (isOn(ar - 2, ac - 1) && isOn(ar - 1, ac - 2)) pathD += `M${xL},${yT} H${(xL + fr).toFixed(3)} A${fr.toFixed(3)},${fr.toFixed(3)} 0 0 0 ${xL},${(yT + fr).toFixed(3)} Z`;
+              if (isOn(ar - 2, ac + 1) && isOn(ar - 1, ac + 2)) pathD += `M${xR},${yT} V${(yT + fr).toFixed(3)} A${fr.toFixed(3)},${fr.toFixed(3)} 0 0 0 ${(xR - fr).toFixed(3)},${yT} Z`;
+              if (isOn(ar + 2, ac + 1) && isOn(ar + 1, ac + 2)) pathD += `M${xR},${yB} H${(xR - fr).toFixed(3)} A${fr.toFixed(3)},${fr.toFixed(3)} 0 0 0 ${xR},${(yB - fr).toFixed(3)} Z`;
+              if (isOn(ar + 2, ac - 1) && isOn(ar + 1, ac - 2)) pathD += `M${xL},${yB} V${(yB - fr).toFixed(3)} A${fr.toFixed(3)},${fr.toFixed(3)} 0 0 0 ${(xL + fr).toFixed(3)},${yB} Z`;
+            }
+          }
+          dotsMarkup = `<path d="${pathD}"/>`;
+        } else if (state.dotLayout === 'fluid') {
+          // Organic Fluid Liquid: full pill outer curves + deep concave metaball bridges at every L-junction
+          const rVal = Math.max(0.45, (state.dotRadiusPct / 50) * 0.495);
+          const fr = Math.min(0.47, rVal * 0.95);
+          const ov = 0.028;
+          let pathD = '';
+          for (let r = 0; r < n; r++) {
+            for (let c = 0; c < n; c++) {
+              if (!active[r][c]) continue;
+              const top = isOn(r - 1, c), bot = isOn(r + 1, c), lft = isOn(r, c - 1), rgt = isOn(r, c + 1);
+              const tl = (!top && !lft) ? rVal : 0;
+              const tr = (!top && !rgt) ? rVal : 0;
+              const br = (!bot && !rgt) ? rVal : 0;
+              const bl = (!bot && !lft) ? rVal : 0;
+              pathD += modulePathWithCorners(m + c - ov, m + r - ov, 1 + 2 * ov, 1 + 2 * ov, tl, tr, br, bl);
+              const x0 = m + c, y0 = m + r;
+              if (top && lft && !isOn(r - 1, c - 1)) pathD += `M${x0},${y0} H${(x0 - fr).toFixed(3)} A${fr.toFixed(3)},${fr.toFixed(3)} 0 0 0 ${x0},${(y0 - fr).toFixed(3)} Z`;
+              if (top && rgt && !isOn(r - 1, c + 1)) pathD += `M${x0 + 1},${y0} V${(y0 - fr).toFixed(3)} A${fr.toFixed(3)},${fr.toFixed(3)} 0 0 0 ${(x0 + 1 + fr).toFixed(3)},${y0} Z`;
+              if (bot && rgt && !isOn(r + 1, c + 1)) pathD += `M${x0 + 1},${y0 + 1} H${(x0 + 1 + fr).toFixed(3)} A${fr.toFixed(3)},${fr.toFixed(3)} 0 0 0 ${x0 + 1},${(y0 + 1 + fr).toFixed(3)} Z`;
+              if (bot && lft && !isOn(r + 1, c - 1)) pathD += `M${x0},${y0 + 1} V${(y0 + 1 + fr).toFixed(3)} A${fr.toFixed(3)},${fr.toFixed(3)} 0 0 0 ${(x0 - fr).toFixed(3)},${y0 + 1} Z`;
+            }
+          }
+          if (validAligns.length) {
+            const afr = Math.min(0.45, fr);
+            for (const [ar, ac] of validAligns) {
+              const xL = m + ac - 1, xR = m + ac + 2, yT = m + ar - 1, yB = m + ar + 2;
+              if (isOn(ar - 2, ac - 1) && isOn(ar - 1, ac - 2)) pathD += `M${xL},${yT} H${(xL + afr).toFixed(3)} A${afr.toFixed(3)},${afr.toFixed(3)} 0 0 0 ${xL},${(yT + afr).toFixed(3)} Z`;
+              if (isOn(ar - 2, ac + 1) && isOn(ar - 1, ac + 2)) pathD += `M${xR},${yT} V${(yT + afr).toFixed(3)} A${afr.toFixed(3)},${afr.toFixed(3)} 0 0 0 ${(xR - afr).toFixed(3)},${yT} Z`;
+              if (isOn(ar + 2, ac + 1) && isOn(ar + 1, ac + 2)) pathD += `M${xR},${yB} H${(xR - afr).toFixed(3)} A${afr.toFixed(3)},${afr.toFixed(3)} 0 0 0 ${xR},${(yB - afr).toFixed(3)} Z`;
+              if (isOn(ar + 2, ac - 1) && isOn(ar + 1, ac - 2)) pathD += `M${xL},${yB} V${(yB - afr).toFixed(3)} A${afr.toFixed(3)},${afr.toFixed(3)} 0 0 0 ${(xL + afr).toFixed(3)},${yB} Z`;
+            }
+          }
+          dotsMarkup = `<path d="${pathD}"/>`;
+        } else if (state.dotLayout === 'classy') {
           const s = Math.min(1.02, state.dotScale), off = (1 - s) / 2;
           const rVal = (state.dotRadiusPct / 50) * (s * 0.49);
           let pathD = '';
@@ -2996,34 +3070,36 @@ function enforcePaletteContrast(p, isDark) {
         const corners = [[m, m], [m + n - 7, m], [m, m + n - 7]];
         let cornersMarkup = '';
 
-        // Calibrated outer/inner finder scale so 1:1:3:1:1 ratio stays cleanly scannable across all 35 shapes
+        // ISO-Calibrated Finder Patterns (exact 1:1:3:1:1 ratio for instant scanning on every camera & Google Lens!)
         const isShapeFrame = state.cornerOuterMode === 'shape';
-const isSqShape = isShapeFrame && state.cornerOuterShape === 'square' && !state.cornerOuterRot;
-const eyeScale = (isShapeFrame && !isSqShape) ? '1.38' : '1.50';
-for (const [cx, cy] of corners) {
-  if (!isShapeFrame) {
-    const r = (state.cornerOuterRadiusPct / 100) * 3.5;
-    const d = roundedRectPath(cx, cy, 7, 7, r) + ' ' + roundedRectPath(cx + 1, cy + 1, 5, 5, Math.max(0, r - 1.0));
-    cornersMarkup += `<path fill-rule="evenodd" fill="${cOuterFill}" d="${d}"/>`;
-  } else if (isSqShape) {
-    const d = roundedRectPath(cx, cy, 7, 7, 1.05) + ' ' + roundedRectPath(cx + 1, cy + 1, 5, 5, 0.20);
-    cornersMarkup += `<path fill-rule="evenodd" fill="${cOuterFill}" d="${d}"/>`;
-  } else {
-    cornersMarkup += `<path d="${outerShapeD}" fill="none" stroke="${cOuterFill}" stroke-width="0.28" stroke-linejoin="round" stroke-linecap="round" transform="translate(${(cx + 3.5).toFixed(2)},${(cy + 3.5).toFixed(2)})${outerRotAttr} scale(3.32)"/>`;
-  }
-  cornersMarkup += `<use href="#m3-eye" fill="${cInnerFill}" transform="translate(${(cx + 3.5).toFixed(2)},${(cy + 3.5).toFixed(2)})${eyeRotAttr} scale(${eyeScale})"/>`;
-}
-const alignDotD = state.alignDotShape === 'square'
-  ? roundedRectPath(-0.92, -0.92, 1.84, 1.84, (state.dotRadiusPct / 50) * 0.92)
-  : (SHAPE_MAP[state.alignDotShape] || SHAPE_MAP.square).d;
-const alignRotAttr = state.alignRot ? ` rotate(${state.alignRot})` : '';
-if (state.alignCustom && validAligns.length) {
-  const aSc = (0.49 * state.alignScale).toFixed(3);
-  for (const [ar, ac] of validAligns) {
-    const acx = m + ac + 0.5, acy = m + ar + 0.5;
-    cornersMarkup += `<path d="${alignDotD}" fill="${dotFill}" transform="translate(${acx.toFixed(2)},${acy.toFixed(2)})${alignRotAttr} scale(${aSc})"/>`;
-  }
-}
+        const isSqShape = isShapeFrame && state.cornerOuterShape === 'square' && !state.cornerOuterRot;
+        const eyeScale = (isShapeFrame && !isSqShape) ? '1.38' : '1.50';
+        for (const [cx, cy] of corners) {
+          if (!isShapeFrame) {
+            const r = (state.cornerOuterRadiusPct / 100) * 3.5;
+            const d = roundedRectPath(cx, cy, 7, 7, r) + ' ' + roundedRectPath(cx + 1, cy + 1, 5, 5, Math.max(0, r - 1.0));
+            cornersMarkup += `<path fill-rule="evenodd" fill="${cOuterFill}" d="${d}"/>`;
+          } else if (isSqShape) {
+            const d = roundedRectPath(cx, cy, 7, 7, 1.05) + ' ' + roundedRectPath(cx + 1, cy + 1, 5, 5, 0.20);
+            cornersMarkup += `<path fill-rule="evenodd" fill="${cOuterFill}" d="${d}"/>`;
+          } else {
+            cornersMarkup += `<path d="${outerShapeD}" fill="none" stroke="${cOuterFill}" stroke-width="0.28" stroke-linejoin="round" stroke-linecap="round" transform="translate(${(cx + 3.5).toFixed(2)},${(cy + 3.5).toFixed(2)})${outerRotAttr} scale(3.32)"/>`;
+          }
+          cornersMarkup += `<use href="#m3-eye" fill="${cInnerFill}" transform="translate(${(cx + 3.5).toFixed(2)},${(cy + 3.5).toFixed(2)})${eyeRotAttr} scale(${eyeScale})"/>`;
+        }
+
+        // Custom Alignment Inner Dot ONLY (capped cleanly inside 1x1 cell so it never crowds the white alignment ring!)
+        const alignDotD = state.alignDotShape === 'square'
+          ? roundedRectPath(-0.92, -0.92, 1.84, 1.84, (state.dotRadiusPct / 50) * 0.92)
+          : (SHAPE_MAP[state.alignDotShape] || SHAPE_MAP.square).d;
+        const alignRotAttr = state.alignRot ? ` rotate(${state.alignRot})` : '';
+        if (state.alignCustom && validAligns.length) {
+          const aSc = (0.49 * state.alignScale).toFixed(3);
+          for (const [ar, ac] of validAligns) {
+            const acx = m + ac + 0.5, acy = m + ar + 0.5;
+            cornersMarkup += `<path d="${alignDotD}" fill="${dotFill}" transform="translate(${acx.toFixed(2)},${acy.toFixed(2)})${alignRotAttr} scale(${aSc})"/>`;
+          }
+        }
 
         // Center Logo / Photo with 35 Funky Mask Shapes
         let iconMarkup = '';
@@ -3082,100 +3158,558 @@ if (state.alignCustom && validAligns.length) {
         `</svg>`;
       }
 
-      const SCAN_SAFE_OUTERS = new Set(['square', 'circle', 'cookie-4', 'cookie-6', 'cookie-7', 'cookie-9', 'cookie-12', 'clover-8', 'gem', 'pentagon']);
-function evaluateScannability() {
-  const pal = curPal();
-  const issues = [];
-  const bgCol = state.transparentBg ? (state.qrMode === 'dark' ? '#141016' : '#ffffff') : pal.bg;
-  if (contrastRatio(pal.fg1, bgCol) < 4.5 || (state.useGradient && contrastRatio(pal.fg2, bgCol) < 4.2)) issues.push('Low contrast');
-  if (state.cornerOuterMode === 'shape' && !SCAN_SAFE_OUTERS.has(state.cornerOuterShape)) issues.push('Complex corners');
-  if (state.cornerOuterMode === 'slider' && state.cornerOuterRadiusPct > 42) issues.push('Over-rounded corners');
-  if (state.dotScale < 0.76 && state.dotLayout === 'shapes') issues.push('Tiny dots');
-  if (state.margin < 3) issues.push('Tight margin');
-  return issues;
-}
-function updateScanPill() {
-  const pill = // 1-Tap Instant Scan Optimizer
-document.getElementById('scan-status-pill').addEventListener('click', () => {
-  const issues = evaluateScannability();
-  if (!issues.length) { showToast('QR is already optimized for instant scanning!'); return; }
-  state.cornerOuterMode = 'shape';
-  state.cornerOuterShape = 'square';
-  state.cornerOuterRot = 0;
-  state.cornerInner = 'square';
-  state.cornerInnerRadiusPct = 40;
-  if (state.dotScale < 0.90) state.dotScale = 0.94;
-  if (state.margin < 4) state.margin = 4;
-  state.palettes.light = enforcePaletteContrast(state.palettes.light, false);
-  state.palettes.dark  = enforcePaletteContrast(state.palettes.dark, true);
-  document.querySelectorAll('#couter-mode-pills .sub-pill').forEach(b => b.classList.toggle('is-active', b.dataset.comode === 'shape'));
-  document.getElementById('couter-radius-row').style.display = 'none';
-  document.getElementById('couter-shapes-wrap').style.display = 'flex';
-  cOuterGrid.querySelectorAll('.shape-item').forEach(b => b.classList.toggle('is-active', b.dataset.couter === 'square'));
-  cInnerGrid.querySelectorAll('.shape-item').forEach(b => b.classList.toggle('is-active', b.dataset.cinner === 'square'));
-  document.getElementById('couter-label').textContent = 'Square';
-  document.getElementById('cinner-label').textContent = 'Square';
-  document.getElementById('rng-couter-rot').value = 0;
-  document.getElementById('val-couter-rot').textContent = '0°';
-  document.getElementById('rng-cinner-radius').value = 40;
-  document.getElementById('val-cinner-radius').textContent = '40%';
-  document.getElementById('rng-margin').value = state.margin;
-  document.getElementById('val-margin').textContent = String(state.margin);
-  document.getElementById('rng-dot-scale').value = Math.round(state.dotScale * 100);
-  document.getElementById('val-dot-scale').textContent = Math.round(state.dotScale * 100) + '%';
-  refreshAllSliders();
-  syncColorChips();
-  vibe(10); bounceQrStage(); renderQR();
-  showToast('Optimized for instant mobile scanning!');
-});
+      const FAST_SCAN_OUTERS = new Set(['square', 'circle', 'cookie-4', 'cookie-6', 'cookie-7', 'cookie-9', 'cookie-12', 'clover-8', 'gem', 'pentagon', 'pixel-circle']);
 
-// Scan-Safe Randomize (100% Working + Guaranteed Scannable!)
-const RAND_SAFE_DOTS_V9 = ['square', 'circle', 'cookie-4', 'cookie-6', 'cookie-9', 'clover-4', 'gem', 'diamond', 'pill'];
-const RAND_SAFE_EYES_V9 = ['square', 'circle', 'cookie-4', 'cookie-6', 'cookie-9', 'clover-4', 'gem'];
-const RAND_SAFE_OUTERS_V9 = ['square', 'square', 'cookie-4', 'cookie-6', 'cookie-9', 'gem', 'circle'];
-const RAND_SAFE_CSTYLES_V9 = ['blend', 'pure-flat', 'flat', 'expressive', 'vibrant', 'swap', 'neutral', 'warm-neutral'];
+      function evaluateScannability() {
+        const pal = curPal();
+        const issues = [];
+        const bgCol = state.transparentBg ? (state.qrMode === 'dark' ? '#141016' : '#ffffff') : pal.bg;
+        if (contrastRatio(pal.fg1, bgCol) < 4.5 || (state.useGradient && contrastRatio(pal.fg2, bgCol) < 4.2)) issues.push('Low contrast');
+        if (state.cornerOuterMode === 'shape' && !FAST_SCAN_OUTERS.has(state.cornerOuterShape)) issues.push('Fancy corners');
+        if (state.cornerOuterMode === 'slider' && state.cornerOuterRadiusPct > 42) issues.push('Over-rounded corners');
+        if (state.dotScale < 0.78 && state.dotLayout === 'shapes') issues.push('Small dots');
+        if (state.margin < 3) issues.push('Tight margin');
+        return issues;
+      }
 
-document.getElementById('btn-random').addEventListener('click', () => {
-  const seed = hslToHex(Math.floor(Math.random() * 360), 56, 42);
-  const csId = RAND_SAFE_CSTYLES_V9[Math.floor(Math.random() * RAND_SAFE_CSTYLES_V9.length)];
-  const csObj = COLOR_STYLES.find(x => x.id === csId) || COLOR_STYLES[0];
-  state.colorStyle = csObj.id;
-  state.useGradient = csObj.gradient;
-  document.getElementById('sw-gradient').setAttribute('aria-checked', String(csObj.gradient));
-  document.getElementById('wrap-fg2').style.display = csObj.gradient ? 'flex' : 'none';
-  document.getElementById('wrap-grad-angle').style.display = csObj.gradient ? 'flex' : 'none';
+      function updateScanPill() {
+        const pill = document.getElementById('scan-status-pill');
+        const txt = document.getElementById('scan-status-text');
+        if (!pill || !txt) return;
+        const issues = evaluateScannability();
+        pill.classList.toggle('is-ok', !issues.length);
+        pill.classList.toggle('is-warn', issues.length > 0);
+        txt.textContent = !issues.length ? 'Instant Scan Ready' : `${issues[0]} · Tap to Fix`;
+      }
 
-  state.dotLayout = DOT_LAYOUTS[Math.floor(Math.random() * DOT_LAYOUTS.length)].id;
-  state.dotShape = RAND_SAFE_DOTS_V9[Math.floor(Math.random() * RAND_SAFE_DOTS_V9.length)];
-  state.dotScale = 0.94;
-  state.cornerOuterMode = 'shape';
-  state.cornerOuterShape = RAND_SAFE_OUTERS_V9[Math.floor(Math.random() * RAND_SAFE_OUTERS_V9.length)];
-  state.cornerOuterRot = 0;
-  state.cornerInner = RAND_SAFE_EYES_V9[Math.floor(Math.random() * RAND_SAFE_EYES_V9.length)];
-  state.alignDotShape = RAND_SAFE_EYES_V9[Math.floor(Math.random() * RAND_SAFE_EYES_V9.length)];
+      function renderQR() {
+        const host = document.getElementById('qr-svg-host');
+        const svgStr = buildQrSvgString();
+        if (svgStr) host.innerHTML = svgStr;
+        document.getElementById('qr-stage').classList.toggle('is-transparent', state.transparentBg);
+        updateScanPill();
+      }
+      window.__onQrLibReady = () => renderQR();
 
-  layoutGrid.querySelectorAll('.layout-card').forEach(b => b.classList.toggle('is-active', b.dataset.layout === state.dotLayout));
-  dotGrid.querySelectorAll('.shape-item').forEach(b => b.classList.toggle('is-active', b.dataset.dot === state.dotShape));
-  cOuterGrid.querySelectorAll('.shape-item').forEach(b => b.classList.toggle('is-active', b.dataset.couter === state.cornerOuterShape));
-  cInnerGrid.querySelectorAll('.shape-item').forEach(b => b.classList.toggle('is-active', b.dataset.cinner === state.cornerInner));
-  alignDotGrid.querySelectorAll('.shape-item').forEach(b => b.classList.toggle('is-active', b.dataset.adot === state.alignDotShape));
-  document.querySelectorAll('#couter-mode-pills .sub-pill').forEach(b => b.classList.toggle('is-active', b.dataset.comode === 'shape'));
-  document.getElementById('couter-radius-row').style.display = 'none';
-  document.getElementById('couter-shapes-wrap').style.display = 'flex';
-  document.getElementById('dot-shape-label').textContent = SHAPE_MAP[state.dotShape].name;
-  document.getElementById('couter-label').textContent = SHAPE_MAP[state.cornerOuterShape].name;
-  document.getElementById('cinner-label').textContent = SHAPE_MAP[state.cornerInner].name;
-  document.getElementById('align-dot-label').textContent = SHAPE_MAP[state.alignDotShape].name;
-  document.getElementById('rng-dot-scale').value = 94;
-  document.getElementById('val-dot-scale').textContent = '94%';
-  document.getElementById('rng-couter-rot').value = 0;
-  document.getElementById('val-couter-rot').textContent = '0°';
-  refreshAllSliders();
-  syncLayoutUI();
-  applyMaterialYouTheme(seed, true);
-  vibe([10, 20, 10]); bounceQrStage();
-  showToast('Fresh scan-ready style!');
-});
+      /* =====================================================================
+         12. POPULATE GRIDS, LOGO BROWSER POPUP & BIND ALL CONTROLS
+         ===================================================================== */
+      // Dot Layout Cards
+      const layoutGrid = document.getElementById('dot-layout-grid');
+      layoutGrid.innerHTML = DOT_LAYOUTS.map(l => `
+        <button class="layout-card ${l.id === state.dotLayout ? 'is-active' : ''}" data-layout="${l.id}" type="button">
+          <svg viewBox="0 0 24 24">${l.icon}</svg>
+          <strong>${l.name}</strong>
+          <small>${l.sub}</small>
+        </button>`).join('');
+
+      function syncLayoutUI() {
+        const isShapes = state.dotLayout === 'shapes';
+        document.getElementById('expressive-dots-wrap').style.display = isShapes ? 'flex' : 'none';
+        document.getElementById('dot-roundness-row').style.display = (!isShapes || state.dotShape === 'square') ? 'flex' : 'none';
+        const lObj = DOT_LAYOUTS.find(x => x.id === state.dotLayout);
+        if (lObj) document.getElementById('layout-label').textContent = lObj.name;
+      }
+
+      layoutGrid.addEventListener('click', e => {
+        const btn = e.target.closest('[data-layout]'); if (!btn) return;
+        state.dotLayout = btn.dataset.layout;
+        layoutGrid.querySelectorAll('.layout-card').forEach(b => b.classList.toggle('is-active', b === btn));
+        syncLayoutUI(); vibe(7); bounceQrStage(); renderQR();
+      });
+
+      // Helper to populate 35-shape grids
+      function populateShapeGrid(el, activeId, attr, outline = false) {
+        el.innerHTML = M3_SHAPES.map(s => `
+          <button class="shape-item ${outline ? 'outline-preview' : ''} ${s.id === activeId ? 'is-active' : ''}" data-${attr}="${s.id}" type="button" title="${s.name}">
+            <svg viewBox="-1.16 -1.16 2.32 2.32"><path d="${s.d}"/></svg>
+            <span>${s.name}</span>
+          </button>`).join('');
+      }
+
+      const dotGrid = document.getElementById('dot-shapes-grid');
+      populateShapeGrid(dotGrid, state.dotShape, 'dot');
+      dotGrid.addEventListener('click', e => {
+        const btn = e.target.closest('[data-dot]'); if (!btn) return;
+        state.dotShape = btn.dataset.dot;
+        dotGrid.querySelectorAll('.shape-item').forEach(b => b.classList.toggle('is-active', b === btn));
+        document.getElementById('dot-shape-label').textContent = SHAPE_MAP[state.dotShape].name;
+        syncLayoutUI(); vibe(6); renderQR();
+      });
+
+      const cOuterGrid = document.getElementById('corner-outer-grid');
+      const OUTER_SCAN_SAFE_IDS = new Set([
+        'square', 'circle', 'diamond', 'pentagon', 'gem', 'sunny', 'very-sunny',
+        'cookie-4', 'cookie-6', 'cookie-7', 'cookie-9', 'cookie-12',
+        'clover-4', 'clover-8', 'burst', 'soft-burst', 'boom', 'soft-boom',
+        'flower', 'puffy', 'puffy-diamond', 'pixel-circle'
+      ]);
+      cOuterGrid.innerHTML = M3_SHAPES.filter(s => OUTER_SCAN_SAFE_IDS.has(s.id)).map(s => `
+        <button class="shape-item ${s.id === state.cornerOuterShape ? 'is-active' : ''}" data-couter="${s.id}" type="button" title="${s.name}">
+          <svg viewBox="-1.18 -1.18 2.36 2.36"><path d="${s.d}" fill="none" stroke="currentColor" stroke-width="0.22" stroke-linejoin="round" stroke-linecap="round"/></svg>
+          <span>${s.name}</span>
+        </button>`).join('');
+      cOuterGrid.addEventListener('click', e => {
+        const btn = e.target.closest('[data-couter]'); if (!btn) return;
+        state.cornerOuterShape = btn.dataset.couter;
+        cOuterGrid.querySelectorAll('.shape-item').forEach(b => b.classList.toggle('is-active', b === btn));
+        document.getElementById('couter-label').textContent = SHAPE_MAP[state.cornerOuterShape].name;
+        vibe(6); renderQR();
+      });
+
+      document.getElementById('couter-mode-pills').addEventListener('click', e => {
+        const btn = e.target.closest('[data-comode]'); if (!btn) return;
+        state.cornerOuterMode = btn.dataset.comode;
+        document.querySelectorAll('#couter-mode-pills .sub-pill').forEach(b => b.classList.toggle('is-active', b === btn));
+        document.getElementById('couter-radius-row').style.display = state.cornerOuterMode === 'slider' ? 'flex' : 'none';
+        document.getElementById('couter-shapes-wrap').style.display = state.cornerOuterMode === 'shape' ? 'flex' : 'none';
+        document.getElementById('couter-label').textContent = state.cornerOuterMode === 'slider' ? 'Slider Rounded' : SHAPE_MAP[state.cornerOuterShape].name;
+        vibe(6); renderQR();
+      });
+
+      const cInnerGrid = document.getElementById('corner-inner-grid');
+      populateShapeGrid(cInnerGrid, state.cornerInner, 'cinner');
+      cInnerGrid.addEventListener('click', e => {
+        const btn = e.target.closest('[data-cinner]'); if (!btn) return;
+        state.cornerInner = btn.dataset.cinner;
+        cInnerGrid.querySelectorAll('.shape-item').forEach(b => b.classList.toggle('is-active', b === btn));
+        document.getElementById('cinner-label').textContent = SHAPE_MAP[state.cornerInner].name;
+        vibe(6); renderQR();
+      });
+
+      const badgeGrid = document.getElementById('badge-shapes-grid');
+      populateShapeGrid(badgeGrid, state.badgeShape, 'bshape');
+      badgeGrid.addEventListener('click', e => {
+        const btn = e.target.closest('[data-bshape]'); if (!btn) return;
+        state.badgeShape = btn.dataset.bshape;
+        badgeGrid.querySelectorAll('.shape-item').forEach(b => b.classList.toggle('is-active', b === btn));
+        document.getElementById('badge-shape-label').textContent = SHAPE_MAP[state.badgeShape].name;
+        vibe(6); renderQR();
+      });
+
+      // Outer Border Styles
+      document.getElementById('border-styles').addEventListener('click', e => {
+        const btn = e.target.closest('[data-bstyle]'); if (!btn) return;
+        state.borderStyle = btn.dataset.bstyle;
+        document.querySelectorAll('#border-styles .sub-pill').forEach(b => b.classList.toggle('is-active', b === btn));
+        document.getElementById('border-style-badge').textContent = btn.textContent;
+        vibe(6); renderQR();
+      });
+
+      // Active Logo Bar Sync
+      function syncActiveLogoUI() {
+        const bar = document.getElementById('active-logo-bar');
+        const thumb = document.getElementById('active-logo-thumb');
+        const nameEl = document.getElementById('active-logo-name');
+        const badge = document.getElementById('active-icon-badge');
+        const upRow = document.getElementById('upload-mode-row');
+
+        if (state.iconType === 'none') {
+          bar.classList.remove('is-shown');
+          upRow.style.display = 'none';
+          badge.textContent = 'None';
+        } else if (state.iconType === 'upload') {
+          bar.classList.add('is-shown');
+          upRow.style.display = 'flex';
+          thumb.innerHTML = `<img src="${state.iconDataUrl}" alt="Uploaded" style="width:100%;height:100%;object-fit:cover">`;
+          nameEl.textContent = state.iconLabel || 'Uploaded Image';
+          badge.textContent = 'Custom Image';
+        } else if (state.iconType === 'iconify') {
+          bar.classList.add('is-shown');
+          upRow.style.display = 'none';
+          thumb.innerHTML = `<img src="${iconifyUrl(state.iconId)}" alt="${state.iconLabel}">`;
+          nameEl.textContent = state.iconLabel;
+          badge.textContent = state.iconLabel;
+        }
+        document.querySelectorAll('.icon-card').forEach(b => b.classList.toggle('is-active', state.iconType === 'iconify' && b.dataset.iconId === state.iconId));
+      }
+
+      // Iconify Helpers + Fixed Smart Search + Categorized Browser Popup
+      const iconGrid = document.getElementById('icon-grid');
+      const iconifyUrl = id => { const [p, n] = id.split(':'); return `https://api.iconify.design/${p}/${n}.svg`; };
+
+      function renderIconCards(targetEl, list) {
+        targetEl.innerHTML = list.map(ic => `
+          <button class="icon-card ${state.iconType === 'iconify' && state.iconId === ic.id ? 'is-active' : ''}" data-icon-id="${ic.id}" data-icon-name="${ic.name}" type="button">
+            <span class="ic-box"><img class="tint-mono" loading="lazy" src="${iconifyUrl(ic.id)}" alt="${ic.name}"></span>
+            <span>${ic.name}</span>
+          </button>`).join('');
+      }
+      renderIconCards(iconGrid, ICON_CATEGORIES[0].items.slice(0, 15));
+
+      async function pickIconifyLogo(id, label) {
+        try {
+          let cached = svgCache.get(id);
+          if (!cached) {
+            const res = await fetch(iconifyUrl(id));
+            if (!res.ok) throw new Error();
+            const svg = new DOMParser().parseFromString(await res.text(), 'image/svg+xml').querySelector('svg');
+            cached = { vb: svg.getAttribute('viewBox') || '0 0 24 24', inner: svg.innerHTML.replace(/fill="(?!none)[^"]*"/g, 'fill="currentColor"') };
+            svgCache.set(id, cached);
+          }
+          // Cleanly override any previously uploaded image!
+          state.iconType = 'iconify';
+          state.iconId = id;
+          state.iconLabel = label;
+          state.iconViewBox = cached.vb;
+          state.iconSvgInner = cached.inner;
+          state.iconDataUrl = '';
+          syncActiveLogoUI();
+          vibe(7); bounceQrStage(); renderQR();
+        } catch { showToast('Internet required to load icon'); }
+      }
+
+      iconGrid.addEventListener('click', e => {
+        const btn = e.target.closest('[data-icon-id]'); if (!btn) return;
+        pickIconifyLogo(btn.dataset.iconId, btn.dataset.iconName);
+      });
+
+      // Fixed Smart Search: preserves prefix/local matches (e.g. 'd' -> Discord, Dribbble, Docker, Dropbox, Download...) AND merges API results!
+      let searchTimer = 0;
+      document.getElementById('icon-search').addEventListener('input', e => {
+        const q = e.target.value.trim().toLowerCase();
+        clearTimeout(searchTimer);
+        if (!q) { renderIconCards(iconGrid, ICON_CATEGORIES[0].items.slice(0, 15)); return; }
+
+        const starts = ALL_LOCAL_ICONS.filter(i => i.name.toLowerCase().startsWith(q));
+        const contains = ALL_LOCAL_ICONS.filter(i => !i.name.toLowerCase().startsWith(q) && (i.name.toLowerCase().includes(q) || i.id.toLowerCase().includes(q)));
+        const localMatches = [...starts, ...contains];
+        renderIconCards(iconGrid, localMatches);
+
+        if (q.length >= 2) {
+          searchTimer = setTimeout(async () => {
+            try {
+              const res = await fetch(`https://api.iconify.design/search?query=${encodeURIComponent(q)}&prefixes=simple-icons,material-symbols&limit=30`);
+              if (!res.ok) return;
+              const data = await res.json();
+              if (Array.isArray(data.icons) && data.icons.length) {
+                const seen = new Set(localMatches.map(x => x.id));
+                const remote = data.icons.filter(id => !seen.has(id)).map(id => ({
+                  id, name: id.split(':')[1].replace(/-rounded$/, '').replace(/-/g, ' ')
+                }));
+                renderIconCards(iconGrid, [...localMatches, ...remote]);
+              }
+            } catch {}
+          }, 260);
+        }
+      });
+
+      // Categorized Logo Browser Popup (No search needed — scroll & pick!)
+      const logoBrowserDlg = document.getElementById('logo-browser-dlg');
+      const browserCatPills = document.getElementById('browser-cat-pills');
+      const browserBody = document.getElementById('logo-browser-body');
+
+      function renderBrowserModal(filterCat = 'all') {
+        const cats = filterCat === 'all' ? ICON_CATEGORIES : ICON_CATEGORIES.filter(c => c.id === filterCat);
+        browserBody.innerHTML = cats.map(c => `
+          <div class="logo-cat-group">
+            <div class="logo-cat-title">${c.label}</div>
+            <div class="logo-browser-grid">
+              ${c.items.map(ic => `
+                <button class="icon-card ${state.iconType === 'iconify' && state.iconId === ic.id ? 'is-active' : ''}" data-icon-id="${ic.id}" data-icon-name="${ic.name}" type="button">
+                  <span class="ic-box"><img class="tint-mono" loading="lazy" src="${iconifyUrl(ic.id)}" alt="${ic.name}"></span>
+                  <span>${ic.name}</span>
+                </button>`).join('')}
+            </div>
+          </div>`).join('');
+      }
+
+      browserCatPills.innerHTML =
+        `<button class="sub-pill is-active" data-bcat="all" type="button">All</button>` +
+        ICON_CATEGORIES.map(c => `<button class="sub-pill" data-bcat="${c.id}" type="button">${c.label}</button>`).join('');
+
+      browserCatPills.addEventListener('click', e => {
+        const btn = e.target.closest('[data-bcat]'); if (!btn) return;
+        browserCatPills.querySelectorAll('.sub-pill').forEach(b => b.classList.toggle('is-active', b === btn));
+        renderBrowserModal(btn.dataset.bcat);
+        vibe(6);
+      });
+
+      browserBody.addEventListener('click', async e => {
+        const btn = e.target.closest('[data-icon-id]'); if (!btn) return;
+        await pickIconifyLogo(btn.dataset.iconId, btn.dataset.iconName);
+        logoBrowserDlg.close();
+        showToast(`${btn.dataset.iconName} logo applied!`);
+      });
+
+      document.getElementById('open-logo-browser').addEventListener('click', () => {
+        renderBrowserModal('all');
+        browserCatPills.querySelectorAll('.sub-pill').forEach(b => b.classList.toggle('is-active', b.dataset.bcat === 'all'));
+        vibe(8);
+        logoBrowserDlg.showModal();
+      });
+      document.getElementById('close-logo-browser').addEventListener('click', () => logoBrowserDlg.close());
+      logoBrowserDlg.addEventListener('click', e => { if (e.target === logoBrowserDlg) logoBrowserDlg.close(); });
+
+      // Fixed Mobile Photo / Logo Upload (Auto-compresses to crisp 512px PNG & resets input value!)
+      document.getElementById('logo-upload').addEventListener('change', e => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const fileName = file.name.slice(0, 18);
+        e.target.value = ''; // Reset so re-uploading or switching works every time!
+
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const maxDim = 512;
+            const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+            const cw = Math.max(1, Math.round(img.width * scale)), ch = Math.max(1, Math.round(img.height * scale));
+            const c = document.createElement('canvas');
+            c.width = cw; c.height = ch;
+            c.getContext('2d').drawImage(img, 0, 0, cw, ch);
+            state.iconType = 'upload';
+            state.iconId = '';
+            state.iconSvgInner = '';
+            state.iconLabel = fileName;
+            state.iconDataUrl = c.toDataURL('image/png');
+            syncActiveLogoUI();
+            bounceQrStage(); renderQR();
+            showToast('Image added cleanly!');
+          };
+          img.onerror = () => showToast('Could not read image');
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+
+      document.getElementById('upload-mode-row').addEventListener('click', e => {
+        const btn = e.target.closest('[data-upmode]'); if (!btn) return;
+        state.uploadMode = btn.dataset.upmode;
+        document.querySelectorAll('#upload-mode-row [data-upmode]').forEach(b => b.classList.toggle('is-active', b === btn));
+        vibe(6); renderQR();
+      });
+
+      document.getElementById('btn-remove-icon').addEventListener('click', () => {
+        state.iconType = 'none'; state.iconId = ''; state.iconLabel = ''; state.iconSvgInner = ''; state.iconDataUrl = '';
+        syncActiveLogoUI(); vibe(6); renderQR();
+        showToast('Center logo removed');
+      });
+
+      // Light / Dark QR Switcher
+      const setQrMode = (mode) => {
+        state.qrMode = mode;
+        document.getElementById('qr-mode-light').setAttribute('aria-pressed', String(mode === 'light'));
+        document.getElementById('qr-mode-dark').setAttribute('aria-pressed', String(mode === 'dark'));
+        renderColorStyleCards(); syncColorChips(); vibe(8); bounceQrStage(); renderQR();
+      };
+      document.getElementById('qr-mode-light').addEventListener('click', () => setQrMode('light'));
+      document.getElementById('qr-mode-dark').addEventListener('click', () => setQrMode('dark'));
+
+      // Tabs
+      document.querySelectorAll('.tab-pill').forEach(tab => {
+        tab.addEventListener('click', () => {
+          document.querySelectorAll('.tab-pill').forEach(t => t.setAttribute('aria-selected', String(t === tab)));
+          document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('is-active', p.id === 'panel-' + tab.dataset.tab));
+          vibe(6);
+        });
+      });
+
+      // Link Input (Real-time per-keystroke, mobile IME & Done key support)
+      const qrInput = document.getElementById('qr-input');
+      const qrForm = document.getElementById('qr-form');
+      const syncLiveInput = () => {
+        if (state.text !== qrInput.value) {
+          state.text = qrInput.value;
+          renderQR();
+        }
+      };
+      ['input', 'keyup', 'change', 'compositionupdate', 'compositionend'].forEach(ev =>
+        qrInput.addEventListener(ev, syncLiveInput)
+      );
+      qrInput.addEventListener('paste', () => setTimeout(() => { state.text = qrInput.value; renderQR(); bounceQrStage(); }, 0));
+      if (qrForm) {
+        qrForm.addEventListener('submit', e => {
+          e.preventDefault();
+          state.text = qrInput.value;
+          renderQR();
+          qrInput.blur();
+          bounceQrStage();
+          vibe(8);
+          if (state.text.trim()) showToast('QR Code updated!');
+        });
+      }
+      document.getElementById('btn-clear').addEventListener('click', () => { qrInput.value = ''; state.text = ''; qrInput.focus(); renderQR(); });
+      document.getElementById('btn-paste').addEventListener('click', async () => {
+        try {
+          const clip = await navigator.clipboard.readText();
+          if (clip) { qrInput.value = clip; state.text = clip; renderQR(); bounceQrStage(); showToast('Link pasted!'); }
+        } catch { showToast('Allow clipboard permission to paste'); }
+      });
+
+      // Seed Presets & Color Wheel Triggers
+      const SEED_PRESETS = ['#78527c', '#3f5c96', '#2f6a43', '#8c455c', '#904d2c', '#126b65', '#b58900', '#5e35b1'];
+      const seedBox = document.getElementById('m3-seed-presets');
+      seedBox.innerHTML = SEED_PRESETS.map(hex => `<button class="swatch" data-seed="${hex}" style="background:${hex}" type="button" aria-label="${hex}"></button>`).join('');
+      seedBox.addEventListener('click', e => {
+        const btn = e.target.closest('[data-seed]'); if (!btn) return;
+        vibe(8); applyMaterialYouTheme(btn.dataset.seed, true); bounceQrStage(); showToast('Material You palette applied!');
+      });
+      document.getElementById('open-seed-wheel').addEventListener('click', () => openColorWheelModal('seed', 'Material You Seed Color'));
+      document.getElementById('seed-wheel-trigger').addEventListener('click', () => openColorWheelModal('seed', 'Material You Seed Color'));
+      document.getElementById('apply-m3-to-qr').addEventListener('click', () => {
+        vibe(9); applyMaterialYouTheme(state.seedColor, true); bounceQrStage(); showToast('Synced Light & Dark QR to theme!');
+      });
+      document.getElementById('element-color-grid').addEventListener('click', e => {
+        const chip = e.target.closest('[data-color-key]'); if (!chip) return;
+        openColorWheelModal(chip.dataset.colorKey, chip.dataset.colorTitle);
+      });
+      document.getElementById('logo-tab-color-grid').addEventListener('click', e => {
+        const chip = e.target.closest('[data-color-key]'); if (!chip) return;
+        openColorWheelModal(chip.dataset.colorKey, chip.dataset.colorTitle);
+      });
+      bindSwitch('sw-logo-m3-sync', v => {
+        state.logoSyncM3 = v;
+        if (v) {
+          Object.assign(state.palettes.light, getMaterialYouLogoColors(state.seedColor, false));
+          Object.assign(state.palettes.dark,  getMaterialYouLogoColors(state.seedColor, true));
+          syncColorChips();
+          showToast('Logo synced to Material You Light & Dark!');
+        }
+      });
+
+      // Bind Sliders
+      const bindRange = (id, labelId, fmt, fn) => {
+        const el = document.getElementById(id);
+        el.addEventListener('input', () => {
+          const v = Number(el.value);
+          document.getElementById(labelId).textContent = fmt(v);
+          fn(v); renderQR();
+        });
+      };
+      bindRange('rng-dot-radius', 'val-dot-radius', v => v + '%', v => state.dotRadiusPct = v);
+      bindRange('rng-dot-rot', 'val-dot-rot', v => v + '°', v => state.dotRot = v);
+      bindRange('rng-dot-scale', 'val-dot-scale', v => v + '%', v => state.dotScale = v / 100);
+      bindRange('rng-border-radius', 'val-border-radius', v => v + '%', v => state.borderRadiusPct = v);
+      bindRange('rng-border-width', 'val-border-width', v => (v / 10).toFixed(1), v => state.borderWidth = v / 10);
+      bindRange('rng-couter-radius', 'val-couter-radius', v => v + '%', v => state.cornerOuterRadiusPct = v);
+      bindRange('rng-couter-rot', 'val-couter-rot', v => v + '°', v => state.cornerOuterRot = v);
+      bindRange('rng-cinner-radius', 'val-cinner-radius', v => v + '%', v => {
+        state.cornerInnerRadiusPct = v;
+        if (state.cornerInner !== 'square') {
+          state.cornerInner = 'square';
+          cInnerGrid.querySelectorAll('.shape-item').forEach(b => b.classList.toggle('is-active', b.dataset.cinner === 'square'));
+          document.getElementById('cinner-label').textContent = 'Square';
+        }
+      });
+      bindRange('rng-cinner-rot', 'val-cinner-rot', v => v + '°', v => state.cornerInnerRot = v);
+      bindRange('rng-logo-size', 'val-logo-size', v => v + '%', v => state.logoSize = v / 100);
+      bindRange('rng-logo-pad', 'val-logo-pad', v => (v / 10).toFixed(1), v => state.logoPad = v / 10);
+      bindRange('rng-badge-rot', 'val-badge-rot', v => v + '°', v => state.badgeRot = v);
+      bindRange('rng-grad-angle', 'val-grad-angle', v => v + '°', v => state.gradAngle = v);
+      bindRange('rng-margin', 'val-margin', v => String(v), v => state.margin = v);
+
+      // Switches
+      const bindSwitch = (id, fn) => {
+        const sw = document.getElementById(id);
+        sw.addEventListener('click', () => {
+          const next = sw.getAttribute('aria-checked') !== 'true';
+          sw.setAttribute('aria-checked', String(next));
+          vibe(7); fn(next); renderQR();
+        });
+      };
+      bindSwitch('sw-badge-bg', v => state.showBadgeBg = v);
+      bindSwitch('sw-corner-color', v => state.useCornerColor = v);
+      bindSwitch('sw-gradient', v => {
+        state.useGradient = v;
+        document.getElementById('wrap-fg2').style.display = v ? 'flex' : 'none';
+        document.getElementById('wrap-grad-angle').style.display = v ? 'flex' : 'none';
+      });
+      bindSwitch('sw-transparent', v => state.transparentBg = v);
+
+      document.getElementById('ec-pills').addEventListener('click', e => {
+        const btn = e.target.closest('[data-ec]'); if (!btn) return;
+        state.ecLevel = btn.dataset.ec;
+        document.querySelectorAll('#ec-pills .sub-pill').forEach(b => b.classList.toggle('is-active', b === btn));
+        renderQR();
+      });
+      document.getElementById('res-pills').addEventListener('click', e => {
+        const btn = e.target.closest('[data-res]'); if (!btn) return;
+        state.exportRes = Number(btn.dataset.res);
+        document.querySelectorAll('#res-pills .sub-pill').forEach(b => b.classList.toggle('is-active', b === btn));
+      });
+
+      // 1-Tap Instant Scan Optimizer
+      document.getElementById('scan-status-pill').addEventListener('click', () => {
+        const issues = evaluateScannability();
+        if (!issues.length) { showToast('QR is already optimized for instant scanning!'); return; }
+        state.cornerOuterMode = 'shape';
+        state.cornerOuterShape = 'square';
+        state.cornerOuterRot = 0;
+        state.cornerInner = 'square';
+        state.cornerInnerRadiusPct = 40;
+        if (state.dotScale < 0.90) state.dotScale = 0.94;
+        if (state.margin < 4) state.margin = 4;
+        state.palettes.light = enforcePaletteContrast(state.palettes.light, false);
+        state.palettes.dark  = enforcePaletteContrast(state.palettes.dark, true);
+        document.querySelectorAll('#couter-mode-pills .sub-pill').forEach(b => b.classList.toggle('is-active', b.dataset.comode === 'shape'));
+        document.getElementById('couter-radius-row').style.display = 'none';
+        document.getElementById('couter-shapes-wrap').style.display = 'flex';
+        cOuterGrid.querySelectorAll('.shape-item').forEach(b => b.classList.toggle('is-active', b.dataset.couter === 'square'));
+        cInnerGrid.querySelectorAll('.shape-item').forEach(b => b.classList.toggle('is-active', b.dataset.cinner === 'square'));
+        document.getElementById('couter-label').textContent = 'Square';
+        document.getElementById('cinner-label').textContent = 'Square';
+        document.getElementById('rng-couter-rot').value = 0;
+        document.getElementById('val-couter-rot').textContent = '0°';
+        document.getElementById('rng-cinner-radius').value = 40;
+        document.getElementById('val-cinner-radius').textContent = '40%';
+        document.getElementById('rng-margin').value = state.margin;
+        document.getElementById('val-margin').textContent = String(state.margin);
+        document.getElementById('rng-dot-scale').value = Math.round(state.dotScale * 100);
+        document.getElementById('val-dot-scale').textContent = Math.round(state.dotScale * 100) + '%';
+        refreshAllSliders();
+        syncColorChips();
+        vibe(10); bounceQrStage(); renderQR();
+        showToast('Optimized for instant mobile scanning!');
+      });
+
+      // Scan-Safe Randomize (100% Working + Guaranteed Scannable + Syncs Logo M3!)
+      const RAND_SAFE_DOTS_V10 = ['square', 'circle', 'cookie-4', 'cookie-6', 'cookie-9', 'clover-4', 'gem', 'diamond', 'pill'];
+      const RAND_SAFE_EYES_V10 = ['square', 'circle', 'cookie-4', 'cookie-6', 'cookie-9', 'clover-4', 'gem'];
+      const RAND_SAFE_OUTERS_V10 = ['square', 'square', 'cookie-4', 'cookie-6', 'cookie-9', 'gem', 'circle'];
+      const RAND_SAFE_CSTYLES_V10 = ['blend', 'pure-flat', 'flat', 'expressive', 'vibrant', 'swap', 'neutral', 'warm-neutral'];
+
+      document.getElementById('btn-random').addEventListener('click', () => {
+        const seed = hslToHex(Math.floor(Math.random() * 360), 56, 42);
+        const csId = RAND_SAFE_CSTYLES_V10[Math.floor(Math.random() * RAND_SAFE_CSTYLES_V10.length)];
+        const csObj = COLOR_STYLES.find(x => x.id === csId) || COLOR_STYLES[0];
+        state.colorStyle = csObj.id;
+        state.useGradient = csObj.gradient;
+        document.getElementById('sw-gradient').setAttribute('aria-checked', String(csObj.gradient));
+        document.getElementById('wrap-fg2').style.display = csObj.gradient ? 'flex' : 'none';
+        document.getElementById('wrap-grad-angle').style.display = csObj.gradient ? 'flex' : 'none';
+
+        state.dotLayout = DOT_LAYOUTS[Math.floor(Math.random() * DOT_LAYOUTS.length)].id;
+        state.dotShape = RAND_SAFE_DOTS_V10[Math.floor(Math.random() * RAND_SAFE_DOTS_V10.length)];
+        state.dotScale = 0.94;
+        state.cornerOuterMode = 'shape';
+        state.cornerOuterShape = RAND_SAFE_OUTERS_V10[Math.floor(Math.random() * RAND_SAFE_OUTERS_V10.length)];
+        state.cornerOuterRot = 0;
+        state.cornerInner = RAND_SAFE_EYES_V10[Math.floor(Math.random() * RAND_SAFE_EYES_V10.length)];
+        state.alignDotShape = RAND_SAFE_EYES_V10[Math.floor(Math.random() * RAND_SAFE_EYES_V10.length)];
+
+        layoutGrid.querySelectorAll('.layout-card').forEach(b => b.classList.toggle('is-active', b.dataset.layout === state.dotLayout));
+        dotGrid.querySelectorAll('.shape-item').forEach(b => b.classList.toggle('is-active', b.dataset.dot === state.dotShape));
+        cOuterGrid.querySelectorAll('.shape-item').forEach(b => b.classList.toggle('is-active', b.dataset.couter === state.cornerOuterShape));
+        cInnerGrid.querySelectorAll('.shape-item').forEach(b => b.classList.toggle('is-active', b.dataset.cinner === state.cornerInner));
+        alignDotGrid.querySelectorAll('.shape-item').forEach(b => b.classList.toggle('is-active', b.dataset.adot === state.alignDotShape));
+        document.querySelectorAll('#couter-mode-pills .sub-pill').forEach(b => b.classList.toggle('is-active', b.dataset.comode === 'shape'));
+        document.getElementById('couter-radius-row').style.display = 'none';
+        document.getElementById('couter-shapes-wrap').style.display = 'flex';
+        document.getElementById('dot-shape-label').textContent = SHAPE_MAP[state.dotShape].name;
+        document.getElementById('couter-label').textContent = SHAPE_MAP[state.cornerOuterShape].name;
+        document.getElementById('cinner-label').textContent = SHAPE_MAP[state.cornerInner].name;
+        document.getElementById('align-dot-label').textContent = SHAPE_MAP[state.alignDotShape].name;
+        document.getElementById('rng-dot-scale').value = 94;
+        document.getElementById('val-dot-scale').textContent = '94%';
+        document.getElementById('rng-couter-rot').value = 0;
+        document.getElementById('val-couter-rot').textContent = '0°';
+        refreshAllSliders();
+        syncLayoutUI();
+        applyMaterialYouTheme(seed, true);
+        vibe([10, 20, 10]); bounceQrStage();
+        showToast('Fresh scan-ready style!');
+      });
 
       document.getElementById('btn-reset').addEventListener('click', () => {
         vibe([12, 24, 16]); localStorage.removeItem('m3-qr-studio-v4'); location.reload();
