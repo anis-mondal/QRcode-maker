@@ -1,7 +1,7 @@
 <div align="center">
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/hero-dark.svg"><img src="assets/readme/hero-light.svg" width="100%" alt="M3 QR Studio — Expressive Material You QR Generator"></picture>
 
-<a href="https://qrcode-maker-tawny.vercel.app/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/btn-launch-dark.svg"><img src="assets/readme/btn-launch-light.svg" width="auto" height="44" alt="Launch M3 QR Studio"></picture></a>&nbsp;&nbsp;<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/btn-mit-dark.svg"><img src="assets/readme/btn-mit-light.svg" width="auto" height="44" alt="MIT License"></picture></a>
+<a href="https://qrcode-maker-anis.vercel.app/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/btn-launch-dark.svg"><img src="assets/readme/btn-launch-light.svg" width="auto" height="44" alt="Launch M3 QR Studio"></picture></a>&nbsp;&nbsp;<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/btn-mit-dark.svg"><img src="assets/readme/btn-mit-light.svg" width="auto" height="44" alt="MIT License"></picture></a>
 </div>
 
 ---
