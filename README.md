@@ -31,7 +31,7 @@
 </p>
 <p>
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/hdr-deploy-dark.svg"><img src="assets/readme/hdr-deploy-light.svg" width="100%" alt="Zero-Config Deployment"></picture><br/>
-<a href="https://qrcode-maker.vercel.app/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/deploy-vercel-dark.svg"><img src="assets/readme/deploy-vercel-light.svg" width="49%" alt="Vercel Hosting"></picture></a>&nbsp;<a href="https://anis-mondal.github.io/QRcode-maker/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/deploy-pages-dark.svg"><img src="assets/readme/deploy-pages-light.svg" width="49%" alt="GitHub Pages"></picture></a>
+<a href="https://qrcode-maker-anis.vercel.app/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/deploy-vercel-dark.svg"><img src="assets/readme/deploy-vercel-light.svg" width="49%" alt="Vercel Hosting"></picture></a>&nbsp;<a href="https://anis-mondal.github.io/QRcode-maker/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/deploy-pages-dark.svg"><img src="assets/readme/deploy-pages-light.svg" width="49%" alt="GitHub Pages"></picture></a>
 </p>
 <p>
 <a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/hdr-license-dark.svg"><img src="assets/readme/hdr-license-light.svg" width="100%" alt="MIT Open-Source License"></picture></a>
