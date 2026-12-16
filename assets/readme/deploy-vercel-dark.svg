@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 432 184" width="432" height="184" role="img" aria-label="Vercel Hosting">
+  <defs><clipPath id="dc"><rect width="432" height="184" rx="32"/></clipPath></defs>
+  <g clip-path="url(#dc)">
+    <rect width="432" height="184" rx="32" fill="#1e181e"/>
+    <circle cx="404" cy="166" r="70" fill="#2d467a" opacity="0.55"/>
+    <rect x="24" y="24" width="136" height="30" rx="15" fill="#2d467a"/>
+    <text x="92" y="44" text-anchor="middle" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#d6e2ff">ZERO CONFIG</text>
+    <text x="24" y="94" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="28" font-weight="800" fill="#f0e1ec">Vercel Hosting</text>
+    <text x="24" y="128" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="500" fill="#b4a7b1">Import this GitHub repo into Vercel</text>
+    <text x="24" y="152" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="500" fill="#b4a7b1">Click Deploy — instant global edge CDN.</text>
+  </g>
+  <rect x="1.2" y="1.2" width="429.6" height="181.6" rx="31" fill="none" stroke="#3d333d" stroke-width="1.5"/>
+</svg>

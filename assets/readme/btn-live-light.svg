@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 239 48" width="239" height="48" role="img" aria-label="Launch Live App">
+  <rect width="239" height="48" rx="24" fill="#78527c"/>
+  <g transform="translate(22, 13)" fill="#fff7fa"><path d="M10 3a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v8a1 1 0 1 1-2 0V5.41l-7.29 7.3a1 1 0 0 1-1.42-1.42L16.59 4H11a1 1 0 0 1-1-1ZM4 6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4a1 1 0 1 0-2 0v4H4V8h4a1 1 0 1 0 0-2H4Z"/></g>
+  <text x="131.5" y="30" text-anchor="middle" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#fff7fa">Launch Live App</text>
+</svg>

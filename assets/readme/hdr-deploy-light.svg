@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 94" width="880" height="94" role="img" aria-label="Quick Deployment">
+  <rect width="880" height="94" rx="28" fill="#f7eaf3" stroke="#e2d4df" stroke-width="1.5"/>
+  <rect x="24" y="23" width="48" height="48" rx="16" fill="#b6f1c3"/>
+  <circle cx="48" cy="47" r="11" fill="#124825"/>
+  <text x="90" y="46" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="24" font-weight="800" fill="#352d35">Quick Deployment</text>
+  <text x="90" y="71" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#665c65">Zero-backend static bundle ready for GitHub Pages &amp; Vercel</text>
+  <rect x="698" y="30" width="158" height="34" rx="17" fill="#b6f1c3"/>
+  <text x="777" y="52" text-anchor="middle" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#124825">1-Click Ready</text>
+</svg>
