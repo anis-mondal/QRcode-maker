@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>M3 QR Studio — Free Material You QR Code Customizer &amp; Generator</title>
-  <meta name="description" content="Free, open-source Material 3 Expressive QR code generator. Customize 35 funky shapes, 8 pattern layouts, alignment dots, Material You color wheel palettes, Light/Dark dual QR modes, and masked logos in your browser.">
+  <meta name="description" content="Free, open-source Material 3 Expressive QR code generator. Customize 35 funky shapes, 10 pattern layouts, alignment dots, 8 Material You dynamic color styles, smart link detection, Light/Dark dual QR modes, and masked logos in your browser.">
   <meta name="keywords" content="free QR code customization, Material You QR code generator, custom QR code maker free, expressive QR shapes, SVG QR code generator, open source QR maker, Material 3 QR Studio">
   <meta name="author" content="Anis Mondal">
   <meta name="robots" content="index, follow">
@@ -946,7 +946,39 @@
       line-height: 1.44;
     }
 
-    /* 3-Pill Segmented Corner Target Bar (Outer Box | Inner Eye | Align Box) */
+
+    /* Smart Link / Google Search Detection Pill */
+    .smart-detect-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surf-high);
+      border-radius: 999px;
+      padding: 6px 12px 6px 8px;
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      min-width: 0;
+      margin-top: -6px;
+    }
+    .smart-detect-bar[hidden] { display: none; }
+    .smart-detect-bar .sd-tag {
+      background: var(--pri-c);
+      color: var(--on-pri-c);
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-variation-settings: "wght" 700, "ROND" 100;
+      white-space: nowrap;
+      flex: none;
+    }
+    .smart-detect-bar .sd-val {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* 3-Pill Segmented Corner Target Bar (Outer Box | Inner Eye | Align Dot) */
     .corner-seg-bar {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1126,14 +1158,18 @@
       <div class="studio-left">
         <div class="seo-intro">
           <h1>Free <span class="hl">Material You</span> QR Customizer</h1>
-          <p>Free &amp; open-source QR code studio with 35 expressive shapes, 8 layouts, dynamic color styles, Light/Dark export &amp; masked logos — 100% in your browser.</p>
+          <p>Free &amp; open-source QR code studio with 35 expressive shapes, 10 layouts, 8 Material You color styles, smart link/Google Search detection &amp; masked logos.</p>
         </div>
 
         <div class="link-pill-box">
           <svg class="lead-ic" viewBox="0 0 24 24" fill="currentColor"><path d="M10.6 13.4a1 1 0 0 1 0-1.4l2-2a1 1 0 1 1 1.4 1.4l-2 2a1 1 0 0 1-1.4 0Zm-4.9 4.9a4.5 4.5 0 0 1 0-6.4l2.1-2.1a4.5 4.5 0 0 1 6.4 0 1 1 0 1 1-1.4 1.4 2.5 2.5 0 0 0-3.5 0l-2.1 2.1a2.5 2.5 0 0 0 3.5 3.5l1-1a1 1 0 1 1 1.4 1.4l-1 1a4.5 4.5 0 0 1-6.4 0Zm6.5-12.6 1-1a4.5 4.5 0 0 1 6.4 6.4l-2.1 2.1a4.5 4.5 0 0 1-6.4 0 1 1 0 1 1 1.4-1.4 2.5 2.5 0 0 0 3.5 0l2.1-2.1a2.5 2.5 0 1 0-3.5-3.5l-1 1a1 1 0 0 1-1.4-1.4Z"/></svg>
-          <input id="qr-input" type="text" value="https://qrcode-maker.vercel.app" placeholder="Paste any link or text..." autocomplete="off" spellcheck="false">
+          <input id="qr-input" type="text" value="" placeholder="Paste a link or type text to Google search..." autocomplete="off" spellcheck="false">
           <button class="pill-mini-btn ghost" id="btn-clear" type="button" title="Clear" aria-label="Clear link">✕</button>
           <button class="pill-mini-btn" id="btn-paste" type="button">Paste</button>
+        </div>
+        <div class="smart-detect-bar" id="smart-detect-bar" hidden>
+          <span class="sd-tag" id="sd-tag">Link</span>
+          <span class="sd-val" id="sd-val"></span>
         </div>
 
         <section class="qr-card" aria-label="QR Code Preview">
@@ -1255,26 +1291,26 @@
             <div class="corner-seg-bar" id="corner-seg-bar" role="tablist" aria-label="Corner and Alignment Shape Target">
               <button class="seg-btn" data-csub="outer" type="button" aria-pressed="true">Outer Box</button>
               <button class="seg-btn" data-csub="inner" type="button" aria-pressed="false">Inner Eye</button>
-              <button class="seg-btn" data-csub="align" type="button" aria-pressed="false">Align Box</button>
+              <button class="seg-btn" data-csub="align" type="button" aria-pressed="false">Align Dot</button>
             </div>
 
-            <!-- SUB 1: BIG CORNER OUTER BOX -->
+            <!-- SUB 1: BIG CORNER OUTER BOX (35 Expressive Outlines Default!) -->
             <div class="corner-subpanel is-active" id="csub-outer">
               <div class="sec-title">
                 <span>Big Corner Outline (3 Corners)</span>
-                <span class="badge" id="couter-label">Slider Rounded</span>
+                <span class="badge" id="couter-label">4-sided cookie</span>
               </div>
               <div class="sub-pills" id="couter-mode-pills">
-                <button class="sub-pill is-active" data-comode="slider" type="button">Custom Rounded Box</button>
-                <button class="sub-pill" data-comode="shape" type="button">35 Expressive Outlines</button>
+                <button class="sub-pill" data-comode="slider" type="button">Custom Rounded Box</button>
+                <button class="sub-pill is-active" data-comode="shape" type="button">35 Expressive Outlines</button>
               </div>
-              <div class="ctl-row" id="couter-radius-row">
+              <div class="ctl-row" id="couter-radius-row" style="display:none">
                 <div class="ctl-label"><span>Outer Box Corner Radius (Square → Circle)</span><b id="val-couter-radius">55%</b></div>
                 <div class="m3-slider"><div class="m3-track-active"></div><div class="m3-track-inactive"></div><div class="m3-thumb"></div>
                   <input id="rng-couter-radius" type="range" min="0" max="100" value="55">
                 </div>
               </div>
-              <div id="couter-shapes-wrap" style="display:none;flex-direction:column;gap:12px">
+              <div id="couter-shapes-wrap" style="display:flex;flex-direction:column;gap:12px">
                 <div class="shape-grid" id="corner-outer-grid"></div>
                 <div class="ctl-row">
                   <div class="ctl-label"><span>Outer Box Rotation Angle</span><b id="val-couter-rot">0°</b></div>
@@ -1306,32 +1342,23 @@
               </div>
             </div>
 
-            <!-- SUB 3: SMALL ALIGNMENT BOX & CENTER DOT (BOTTOM-RIGHT) -->
+            <!-- SUB 3: SMALL ALIGNMENT CENTER DOT ONLY (Keeps Original Pattern Ring Intact!) -->
             <div class="corner-subpanel" id="csub-align">
               <div class="sec-title">
-                <span>Alignment Box &amp; Inner Dot (35 Shapes)</span>
+                <span>Alignment Inner Dot (35 Expressive Shapes)</span>
                 <span class="badge" id="align-dot-label">4-sided cookie</span>
               </div>
               <div class="ctl-row inline">
-                <span style="font-size:0.84rem">Customize Alignment Box &amp; Dot</span>
+                <span style="font-size:0.84rem">Customize Small Center Dot Only</span>
                 <button class="m3-switch" id="sw-align-custom" type="button" role="switch" aria-checked="true"></button>
               </div>
-              <div class="sub-pills" id="align-frame-pills">
-                <button class="sub-pill is-active" data-aframe="rounded" type="button">Rounded Box</button>
-                <button class="sub-pill" data-aframe="match" type="button">Match Corner Outline</button>
-                <button class="sub-pill" data-aframe="circle" type="button">Circle Ring</button>
-              </div>
-              <div class="ctl-row" id="align-radius-row">
-                <div class="ctl-label"><span>Alignment Box Corner Radius</span><b id="val-align-radius">55%</b></div>
+              <div class="shape-grid" id="align-dot-grid"></div>
+              <div class="ctl-row">
+                <div class="ctl-label"><span>Alignment Dot Scale</span><b id="val-align-scale">112%</b></div>
                 <div class="m3-slider"><div class="m3-track-active"></div><div class="m3-track-inactive"></div><div class="m3-thumb"></div>
-                  <input id="rng-align-radius" type="range" min="0" max="100" value="55">
+                  <input id="rng-align-scale" type="range" min="75" max="145" value="112">
                 </div>
               </div>
-              <div class="sec-title">
-                <span>Alignment Center Dot (35 Expressive Shapes)</span>
-                <span class="badge">Funky Dot</span>
-              </div>
-              <div class="shape-grid" id="align-dot-grid"></div>
               <div class="ctl-row">
                 <div class="ctl-label"><span>Alignment Dot Rotation Angle</span><b id="val-align-rot">0°</b></div>
                 <div class="m3-slider"><div class="m3-track-active"></div><div class="m3-track-inactive"></div><div class="m3-thumb"></div>
@@ -1994,7 +2021,9 @@
         { id: 'bars-v',     name: 'V-Pills',     sub: 'Vertical Bars',     icon: '<rect x="4" y="3" width="4.2" height="12" rx="2.1"/><rect x="4" y="17" width="4.2" height="4" rx="2.1"/><rect x="10" y="3" width="4.2" height="6" rx="2.1"/><rect x="10" y="11" width="4.2" height="10" rx="2.1"/><rect x="16" y="3" width="4.2" height="18" rx="2.1"/>' },
         { id: 'classy',     name: 'Classy',      sub: 'Leaf Diagonals',    icon: '<path d="M4 4h4a2 2 0 0 1 2 2v4H6a2 2 0 0 1-2-2V4zm10 0h4a2 2 0 0 1 2 2v4h-4a2 2 0 0 1-2-2V4zM4 14h4a2 2 0 0 1 2 2v4H6a2 2 0 0 1-2-2v-4zm10 0h4a2 2 0 0 1 2 2v4h-4a2 2 0 0 1-2-2v-4z"/>' },
         { id: 'rails',      name: 'Rail Grid',   sub: 'Sleek Pill Tracks', icon: '<rect x="3" y="5" width="18" height="3.2" rx="1.6"/><rect x="5" y="3" width="3.2" height="18" rx="1.6"/><rect x="15.8" y="3" width="3.2" height="12" rx="1.6"/><rect x="11" y="15.8" width="10" height="3.2" rx="1.6"/>' },
-        { id: 'mosaic',     name: 'Soft Mosaic', sub: 'Merged 2x2 Tiles',  icon: '<rect x="3" y="3" width="10" height="10" rx="3.4"/><circle cx="18" cy="6" r="2.8"/><circle cx="18" cy="12" r="2.8"/><rect x="11" y="14" width="10" height="7" rx="3.2"/><circle cx="6" cy="18" r="2.8"/>' }
+        { id: 'mosaic',     name: 'Soft Mosaic', sub: 'Merged 2x2 Tiles',  icon: '<rect x="3" y="3" width="10" height="10" rx="3.4"/><circle cx="18" cy="6" r="2.8"/><circle cx="18" cy="12" r="2.8"/><rect x="11" y="14" width="10" height="7" rx="3.2"/><circle cx="6" cy="18" r="2.8"/>' },
+        { id: 'beads',      name: 'Bead Links',  sub: 'Connected Dots',    icon: '<circle cx="6.5" cy="6.5" r="3.2"/><circle cx="17.5" cy="6.5" r="3.2"/><rect x="8.5" y="5.2" width="7" height="2.6" rx="1.3"/><circle cx="6.5" cy="17.5" r="3.2"/><rect x="5.2" y="8.5" width="2.6" height="7" rx="1.3"/><circle cx="17.5" cy="17.5" r="3.2"/>' },
+        { id: 'capsules',   name: 'Capsules',    sub: 'Smart Pill Pairs',  icon: '<rect x="3" y="4" width="11" height="4.8" rx="2.4"/><circle cx="18.6" cy="6.4" r="2.4"/><rect x="3" y="11" width="4.8" height="10" rx="2.4"/><rect x="10" y="11" width="11" height="4.8" rx="2.4"/><rect x="10" y="17.5" width="11" height="3.6" rx="1.8"/>' }
       ];
 
       /* =====================================================================
@@ -2072,12 +2101,14 @@
          7. DUAL LIGHT / DARK QR STATE
          ===================================================================== */
       const COLOR_STYLES = [
-        { id: 'blend',      name: 'Classic Blend', sub: 'Soft M3 Gradient',   gradient: true  },
-        { id: 'flat',       name: 'Flat Solid',    sub: 'Pure Unmixed M3',    gradient: false },
-        { id: 'expressive', name: 'Expressive',    sub: 'Multi-Role Tones',   gradient: false },
-        { id: 'vibrant',    name: 'Vibrant Pop',   sub: 'High-Chroma M3',     gradient: true  },
-        { id: 'swap',       name: 'Tonal Swap',    sub: 'Inverted Roles',     gradient: false },
-        { id: 'neutral',    name: 'Neutral Mono',  sub: 'Tinted Minimal',     gradient: false }
+        { id: 'blend',        name: 'Classic Blend', sub: 'Soft M3 Gradient',   gradient: true  },
+        { id: 'pure-flat',    name: 'Pure Flat',     sub: 'Single Uniform Hue', gradient: false },
+        { id: 'flat',         name: 'M3 Solid',      sub: 'Flat Role Accents',  gradient: false },
+        { id: 'expressive',   name: 'Expressive',    sub: 'Multi-Role Tones',   gradient: false },
+        { id: 'vibrant',      name: 'Vibrant Pop',   sub: 'High-Chroma M3',     gradient: true  },
+        { id: 'swap',         name: 'Tonal Swap',    sub: 'Inverted Roles',     gradient: false },
+        { id: 'neutral',      name: 'Neutral Mono',  sub: 'Tinted Minimal',     gradient: false },
+        { id: 'warm-neutral', name: 'Warm Stone',    sub: 'Soft Clay Neutral',  gradient: false }
       ];
 
       function buildQrPalette(seedHex, mode, styleId = 'blend') {
@@ -2088,6 +2119,16 @@
         const terH = (h + 54) % 360;
         const compH = (h + 150) % 360;
 
+        if (styleId === 'pure-flat') {
+          return isDark
+            ? { fg1: t.pri, fg2: t.pri, cornerOuterColor: t.pri, cornerInnerColor: t.pri, borderColor: t.pri, bg: t.bg, iconFg: t.bg, iconBg: t.pri }
+            : { fg1: t.pri, fg2: t.pri, cornerOuterColor: t.pri, cornerInnerColor: t.pri, borderColor: t.pri, bg: '#ffffff', iconFg: '#ffffff', iconBg: t.pri };
+        }
+        if (styleId === 'warm-neutral') {
+          return isDark
+            ? { fg1: '#e6e0d8', fg2: '#e6e0d8', cornerOuterColor: '#cfc5b8', cornerInnerColor: '#d9b99b', borderColor: '#6e655c', bg: '#161412', iconFg: '#161412', iconBg: '#e6e0d8' }
+            : { fg1: '#302c28', fg2: '#302c28', cornerOuterColor: '#4a433c', cornerInnerColor: '#7a6452', borderColor: '#8f8479', bg: '#faf8f5', iconFg: '#faf8f5', iconBg: '#302c28' };
+        }
         if (styleId === 'flat') {
           return isDark
             ? { fg1: t.pri, fg2: t.pri, cornerOuterColor: t.onPriC, cornerInnerColor: t.terC, borderColor: t.pri, bg: t.bg, iconFg: t.onPri, iconBg: t.pri }
@@ -2140,17 +2181,17 @@
           light: buildQrPalette(initialSeed, 'light', initialColorStyle),
           dark:  buildQrPalette(initialSeed, 'dark', initialColorStyle)
         },
-        text: 'https://qrcode-maker.vercel.app',
+        text: '',
 
         // Dot Layout & Shapes
-        dotLayout: 'shapes', // shapes | connected | fluid | bars-h | bars-v | classy | rails | mosaic
+        dotLayout: 'shapes', // shapes | connected | fluid | bars-h | bars-v | classy | rails | mosaic | beads | capsules
         dotShape: 'square',
         dotRadiusPct: 36,    // 0..50
         dotRot: 0,
         dotScale: 0.92,
 
-        // Corners (Outer Box + Inner Eye) & Alignment Pattern
-        cornerOuterMode: 'slider', // 'slider' | 'shape'
+        // Corners (Outer Box + Inner Eye) & Alignment Center Dot
+        cornerOuterMode: 'shape', // Default: 35 Expressive Outlines!
         cornerOuterShape: 'cookie-4',
         cornerOuterRadiusPct: 55,
         cornerOuterRot: 0,
@@ -2159,11 +2200,10 @@
         cornerInnerRot: 0,
         useCornerColor: true,
 
-        // Small Bottom-Right Alignment Pattern (5x5 Box + Center Dot)
+        // Small Alignment Center Dot ONLY (outer 5x5 pattern stays native to the QR layout!)
         alignCustom: true,
-        alignFrameStyle: 'rounded', // 'rounded' | 'match' | 'circle'
-        alignRadiusPct: 55,
         alignDotShape: 'cookie-4',
+        alignScale: 1.12,
         alignRot: 0,
 
         // Outer Card Border
@@ -2517,11 +2557,63 @@
                (tl > 0.001 ? `A${tl.toFixed(3)},${tl.toFixed(3)} 0 0 1 ${(x + tl).toFixed(3)},${y.toFixed(3)} ` : '') + 'Z';
       }
 
+      function resolveQrInput(raw) {
+        const trimmed = (raw || '').trim();
+        if (!trimmed) {
+          return { content: 'https://qrcode-maker.vercel.app', kind: 'empty', display: '' };
+        }
+        // 1. Direct special schemes (e.g. WIFI:, mailto:, tel:, upi://, http://, https://) inside or as text
+        const schemeRx = /(?:https?:\/\/|upi:\/\/|mailto:|tel:|ftp:\/\/)[^\s<>"'`]+/i;
+        const mScheme = trimmed.match(schemeRx);
+        if (mScheme) {
+          const cleanUrl = mScheme[0].replace(/[.,;:!?)\]]+$/, '');
+          const extracted = cleanUrl.length < trimmed.length;
+          return { content: cleanUrl, kind: extracted ? 'extracted' : 'link', display: cleanUrl };
+        }
+        if (/^(?:WIFI:|BEGIN:VCARD|SMSTO:|GEO:)/i.test(trimmed)) {
+          return { content: trimmed, kind: 'link', display: trimmed };
+        }
+        // 2. Domain/URL without protocol (picks the FIRST link if mixed with text or multiple links)
+        const domainRx = /(?:www\.)?[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)*\.(?:com|org|net|in|io|app|dev|co|ai|edu|gov|me|xyz|info|biz|gg|tv|ly|be|gl|to|uk|us|ca|de|fr|jp|au|site|online|store|tech|page|link|social|vercel\.app|github\.io)(?:\/[^\s<>"'`]*)?/i;
+        const mDom = trimmed.match(domainRx);
+        if (mDom) {
+          const cleanDom = mDom[0].replace(/[.,;:!?)\]]+$/, '');
+          const fullUrl = 'https://' + cleanDom;
+          const extracted = cleanDom.length < trimmed.length;
+          return { content: fullUrl, kind: extracted ? 'extracted' : 'link', display: fullUrl };
+        }
+        // 3. Plain text -> Google Search QR URL
+        const gUrl = 'https://www.google.com/search?q=' + encodeURIComponent(trimmed);
+        return { content: gUrl, kind: 'search', display: 'Google Search: "' + trimmed + '"' };
+      }
+
       function buildQrSvgString(modeOverride = null) {
         if (typeof window.qrcode !== 'function') return '';
         const mode = modeOverride || state.qrMode;
         const pal = state.palettes[mode];
-        const content = (state.text || 'https://qrcode-maker.vercel.app').trim();
+        const resolved = resolveQrInput(state.text);
+        const content = resolved.content;
+
+        if (!modeOverride) {
+          const bar = document.getElementById('smart-detect-bar');
+          const tagEl = document.getElementById('sd-tag');
+          const valEl = document.getElementById('sd-val');
+          if (bar && tagEl && valEl) {
+            if (resolved.kind === 'empty') {
+              bar.hidden = true;
+            } else if (resolved.kind === 'search') {
+              bar.hidden = false;
+              tagEl.textContent = 'Google Search QR';
+              valEl.textContent = resolved.display;
+            } else if (resolved.kind === 'extracted') {
+              bar.hidden = false;
+              tagEl.textContent = 'Auto-Detected Link';
+              valEl.textContent = resolved.display;
+            } else {
+              bar.hidden = true;
+            }
+          }
+        }
 
         let qr;
         try { qr = window.qrcode(0, state.ecLevel); qr.addData(content); qr.make(); }
@@ -2549,13 +2641,14 @@
         const alignBadge = document.getElementById('align-count-badge');
         if (alignBadge && !modeOverride) {
           alignBadge.textContent = validAligns.length
-            ? `${validAligns.length} Align ${validAligns.length === 1 ? 'Box' : 'Boxes'}`
-            : 'v1 (No Align Box)';
+            ? `${validAligns.length} Align ${validAligns.length === 1 ? 'Dot' : 'Dots'}`
+            : 'v1 (No Align Dot)';
         }
+        // Only exclude the exact single center dot (ar, ac) — keep the surrounding 5x5 ring native to the QR layout!
         const isAlignCell = (r, c) => {
           if (!state.alignCustom || !validAligns.length) return false;
           for (const [ar, ac] of validAligns) {
-            if (Math.abs(r - ar) <= 2 && Math.abs(c - ac) <= 2) return true;
+            if (r === ar && c === ac) return true;
           }
           return false;
         };
@@ -2724,6 +2817,54 @@
             }
           }
           dotsMarkup = `<path d="${pathD}"/>`;
+        } else if (state.dotLayout === 'beads') {
+          // Bead Links: plump dots connected to neighbors via sleek narrow pill bridges
+          const s = Math.max(0.56, Math.min(0.94, state.dotScale * 0.88));
+          const off = (1 - s) / 2;
+          const rDot = (state.dotRadiusPct / 50) * (s * 0.5);
+          const linkW = Math.max(0.24, s * 0.36);
+          const halfL = linkW / 2;
+          let pathD = '';
+          for (let r = 0; r < n; r++) {
+            for (let c = 0; c < n; c++) {
+              if (!active[r][c]) continue;
+              pathD += roundedRectPath(m + c + off, m + r + off, s, s, rDot);
+              if (isOn(r, c + 1)) {
+                pathD += `M${(m + c + 0.5).toFixed(2)},${(m + r + 0.5 - halfL).toFixed(2)} h1 v${linkW.toFixed(2)} h-1 z`;
+              }
+              if (isOn(r + 1, c)) {
+                pathD += `M${(m + c + 0.5 - halfL).toFixed(2)},${(m + r + 0.5).toFixed(2)} h${linkW.toFixed(2)} v1 h-${linkW.toFixed(2)} z`;
+              }
+            }
+          }
+          dotsMarkup = `<path d="${pathD}"/>`;
+        } else if (state.dotLayout === 'capsules') {
+          // Smart Capsules: pairs adjacent dark cells into clean 2x1 / 1x2 pills + single dots
+          const used = Array.from({ length: n }, () => new Uint8Array(n));
+          const s = Math.max(0.62, Math.min(0.98, state.dotScale * 0.92));
+          const off = (1 - s) / 2;
+          const radCap = (state.dotRadiusPct / 50) * (s * 0.5);
+          let pathD = '';
+          for (let r = 0; r < n; r++) {
+            for (let c = 0; c < n; c++) {
+              if (!active[r][c] || used[r][c]) continue;
+              const preferV = ((r + c) % 2 === 1);
+              if (preferV && r + 1 < n && active[r + 1][c] && !used[r + 1][c]) {
+                used[r][c] = used[r + 1][c] = 1;
+                pathD += roundedRectPath(m + c + off, m + r + off, s, 1 + s, radCap);
+              } else if (c + 1 < n && active[r][c + 1] && !used[r][c + 1]) {
+                used[r][c] = used[r][c + 1] = 1;
+                pathD += roundedRectPath(m + c + off, m + r + off, 1 + s, s, radCap);
+              } else if (r + 1 < n && active[r + 1][c] && !used[r + 1][c]) {
+                used[r][c] = used[r + 1][c] = 1;
+                pathD += roundedRectPath(m + c + off, m + r + off, s, 1 + s, radCap);
+              } else {
+                used[r][c] = 1;
+                pathD += roundedRectPath(m + c + off, m + r + off, s, s, radCap);
+              }
+            }
+          }
+          dotsMarkup = `<path d="${pathD}"/>`;
         }
 
         // 3 Big Corner Finder Boxes (Custom Rounded OR Any of the 35 Expressive Outline Shapes!)
@@ -2749,24 +2890,14 @@
           cornersMarkup += `<use href="#m3-eye" fill="${cInnerFill}" transform="translate(${(cx + 3.5).toFixed(2)},${(cy + 3.5).toFixed(2)})${eyeRotAttr} scale(1.52)"/>`;
         }
 
-        // Custom Alignment Box(es) & 35-Shape Funky Inner Dot
+        // Custom Alignment Inner Dot ONLY (Surrounding 5x5 pattern stays native to the QR layout!)
         const alignDotD = (SHAPE_MAP[state.alignDotShape] || SHAPE_MAP['cookie-4']).d;
         const alignRotAttr = state.alignRot ? ` rotate(${state.alignRot})` : '';
         if (state.alignCustom && validAligns.length) {
+          const aSc = (0.54 * state.alignScale).toFixed(3);
           for (const [ar, ac] of validAligns) {
-            const ax = m + ac - 2, ay = m + ar - 2;
             const acx = m + ac + 0.5, acy = m + ar + 0.5;
-            if (state.alignFrameStyle === 'match' && state.cornerOuterMode === 'shape') {
-              cornersMarkup += `<path d="${outerShapeD}" fill="none" stroke="${cOuterFill}" stroke-width="0.46" stroke-linejoin="round" stroke-linecap="round" transform="translate(${acx.toFixed(2)},${acy.toFixed(2)})${outerRotAttr} scale(2.06)"/>`;
-            } else if (state.alignFrameStyle === 'circle') {
-              const d = roundedRectPath(ax, ay, 5, 5, 2.5) + ' ' + roundedRectPath(ax + 1, ay + 1, 3, 3, 1.5);
-              cornersMarkup += `<path fill-rule="evenodd" fill="${cOuterFill}" d="${d}"/>`;
-            } else {
-              const rA = (state.alignRadiusPct / 100) * 2.5;
-              const d = roundedRectPath(ax, ay, 5, 5, rA) + ' ' + roundedRectPath(ax + 1, ay + 1, 3, 3, Math.max(0, rA - 1.0));
-              cornersMarkup += `<path fill-rule="evenodd" fill="${cOuterFill}" d="${d}"/>`;
-            }
-            cornersMarkup += `<path d="${alignDotD}" fill="${cInnerFill}" transform="translate(${acx.toFixed(2)},${acy.toFixed(2)})${alignRotAttr} scale(0.64)"/>`;
+            cornersMarkup += `<path d="${alignDotD}" fill="${cInnerFill}" transform="translate(${acx.toFixed(2)},${acy.toFixed(2)})${alignRotAttr} scale(${aSc})"/>`;
           }
         }
 
@@ -3344,15 +3475,8 @@
         document.getElementById('align-dot-label').textContent = SHAPE_MAP[state.alignDotShape].name;
         vibe(6); renderQR();
       });
-      document.getElementById('align-frame-pills').addEventListener('click', e => {
-        const btn = e.target.closest('[data-aframe]'); if (!btn) return;
-        state.alignFrameStyle = btn.dataset.aframe;
-        document.querySelectorAll('#align-frame-pills .sub-pill').forEach(b => b.classList.toggle('is-active', b === btn));
-        document.getElementById('align-radius-row').style.display = state.alignFrameStyle === 'rounded' ? 'flex' : 'none';
-        vibe(6); renderQR();
-      });
       bindSwitch('sw-align-custom', v => state.alignCustom = v);
-      bindRange('rng-align-radius', 'val-align-radius', v => v + '%', v => state.alignRadiusPct = v);
+      bindRange('rng-align-scale', 'val-align-scale', v => v + '%', v => state.alignScale = v / 100);
       bindRange('rng-align-rot', 'val-align-rot', v => v + '°', v => state.alignRot = v);
 
       // 6 Material You Dynamic QR Color Style Cards
