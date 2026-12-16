@@ -36,7 +36,7 @@
   <script>
     document.documentElement.classList.add('has-js');
     try {
-      const saved = JSON.parse(localStorage.getItem('m3-qr-studio-v3') || '{}');
+      const saved = JSON.parse(localStorage.getItem('m3-qr-studio-v4') || '{}');
       const sys = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
       document.documentElement.setAttribute('data-theme', (saved.theme === 'dark' || saved.theme === 'light') ? saved.theme : sys);
     } catch {}
@@ -49,7 +49,7 @@
       --f-wght: 470;
       --f-rond: 100;
 
-      /* Material 3 Expressive Dynamic Tokens (Updated live from Seed Color) */
+      /* Material 3 Expressive Dynamic Tokens */
       --bg: #fff7fa;
       --ink: #352d35;
       --ink-muted: #665c65;
@@ -120,31 +120,28 @@
       transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, fill 0.3s ease !important;
     }
 
-    /* Soft Radial View-Transition (Copied from Portfolio) */
+    /* Soft Radial View-Transition */
     ::view-transition-group(root),
     ::view-transition-old(root),
-    ::view-transition-new(root) {
-      animation: none;
-      mix-blend-mode: normal;
-    }
+    ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
     html[data-vt-theme="1"]::view-transition-old(root) { z-index: 1; }
     html[data-vt-theme="1"]::view-transition-new(root) {
       z-index: 2;
       -webkit-mask-image: radial-gradient(
         circle at var(--vt-x, 50%) var(--vt-y, 50%),
-        rgba(0, 0, 0, 1) calc(var(--vt-r, 0px) - var(--vt-soft, 220px)),
-        rgba(0, 0, 0, 0.84) calc(var(--vt-r, 0px) - var(--vt-soft, 220px) * 0.72),
-        rgba(0, 0, 0, 0.50) calc(var(--vt-r, 0px) - var(--vt-soft, 220px) * 0.45),
-        rgba(0, 0, 0, 0.16) calc(var(--vt-r, 0px) - var(--vt-soft, 220px) * 0.20),
-        rgba(0, 0, 0, 0) var(--vt-r, 0px)
+        rgba(0,0,0,1) calc(var(--vt-r, 0px) - var(--vt-soft, 220px)),
+        rgba(0,0,0,0.84) calc(var(--vt-r, 0px) - var(--vt-soft, 220px) * 0.72),
+        rgba(0,0,0,0.50) calc(var(--vt-r, 0px) - var(--vt-soft, 220px) * 0.45),
+        rgba(0,0,0,0.16) calc(var(--vt-r, 0px) - var(--vt-soft, 220px) * 0.20),
+        rgba(0,0,0,0) var(--vt-r, 0px)
       );
       mask-image: radial-gradient(
         circle at var(--vt-x, 50%) var(--vt-y, 50%),
-        rgba(0, 0, 0, 1) calc(var(--vt-r, 0px) - var(--vt-soft, 220px)),
-        rgba(0, 0, 0, 0.84) calc(var(--vt-r, 0px) - var(--vt-soft, 220px) * 0.72),
-        rgba(0, 0, 0, 0.50) calc(var(--vt-r, 0px) - var(--vt-soft, 220px) * 0.45),
-        rgba(0, 0, 0, 0.16) calc(var(--vt-r, 0px) - var(--vt-soft, 220px) * 0.20),
-        rgba(0, 0, 0, 0) var(--vt-r, 0px)
+        rgba(0,0,0,1) calc(var(--vt-r, 0px) - var(--vt-soft, 220px)),
+        rgba(0,0,0,0.84) calc(var(--vt-r, 0px) - var(--vt-soft, 220px) * 0.72),
+        rgba(0,0,0,0.50) calc(var(--vt-r, 0px) - var(--vt-soft, 220px) * 0.45),
+        rgba(0,0,0,0.16) calc(var(--vt-r, 0px) - var(--vt-soft, 220px) * 0.20),
+        rgba(0,0,0,0) var(--vt-r, 0px)
       );
     }
 
@@ -160,27 +157,50 @@
     .ambient-blob {
       position: absolute;
       fill: var(--pri-c);
-      opacity: 0.38;
-      transition: fill 0.4s ease;
+      opacity: 0.36;
+      transition: fill 0.45s ease;
     }
-    .ambient-blob.b1 { width: clamp(260px, 55vw, 520px); right: -110px; top: -60px; animation: slowSpin 42s linear infinite; }
-    .ambient-blob.b2 { width: clamp(210px, 42vw, 390px); left: -120px; bottom: -40px; fill: var(--ter-c); opacity: 0.34; animation: slowSpin 52s linear infinite reverse; }
+    .ambient-blob.b1 { width: clamp(280px, 46vw, 560px); right: -120px; top: -80px; animation: slowSpin 44s linear infinite; }
+    .ambient-blob.b2 { width: clamp(220px, 36vw, 420px); left: -120px; bottom: -60px; fill: var(--ter-c); opacity: 0.32; animation: slowSpin 54s linear infinite reverse; }
     @keyframes slowSpin { to { transform: rotate(360deg); } }
 
-    /* Mobile-First Container */
-    .app-wrap {
+    /* Responsive App Shell (Mobile + Desktop Studio Mode) */
+    .app-shell {
       width: 100%;
-      max-width: 540px;
+      max-width: 1180px;
       margin: 0 auto;
-      padding: 12px 14px 28px;
+      padding: 12px 14px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .studio-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+    .studio-left, .studio-right {
       display: flex;
       flex-direction: column;
       gap: 14px;
+      min-width: 0;
+    }
+    @media (min-width: 920px) {
+      .app-shell { padding: 18px 28px 40px; gap: 20px; }
+      .studio-grid {
+        grid-template-columns: minmax(360px, 430px) minmax(0, 1fr);
+        gap: 24px;
+      }
+      .studio-left {
+        position: sticky;
+        top: 84px;
+      }
     }
 
-    /* Universal No-Select & Spring Base */
+    /* Universal Interactive Spring Targets */
     .btn, .ic-btn, .tab-pill, .sub-pill, .pill-mini-btn, .shape-item,
-    .icon-card, .color-chip, .seg-btn, .swatch, .dlg-close, .upload-drop {
+    .icon-card, .color-chip, .seg-btn, .swatch, .dlg-close, .upload-drop, .layout-card {
       user-select: none;
       -webkit-user-select: none;
       -webkit-touch-callout: none;
@@ -189,11 +209,11 @@
       border: 0;
       transform-origin: center center;
     }
-    html.has-js :is(.btn, .ic-btn, .tab-pill, .sub-pill, .pill-mini-btn, .shape-item, .icon-card, .color-chip, .seg-btn, .dlg-close, .upload-drop) {
+    html.has-js :is(.btn, .ic-btn, .tab-pill, .sub-pill, .pill-mini-btn, .shape-item, .icon-card, .color-chip, .seg-btn, .dlg-close, .upload-drop, .layout-card) {
       transition: background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease !important;
     }
 
-    /* Top Pill Header (Portfolio Style) */
+    /* Sticky Pill Topbar */
     .topbar {
       position: sticky;
       top: 10px;
@@ -205,20 +225,20 @@
       background: var(--surf-high);
       border-radius: 999px;
       padding: 6px 8px 6px 14px;
-      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
     }
     .brand {
       display: flex;
       align-items: center;
       gap: 10px;
       min-width: 0;
-      font-size: 1.05rem;
-      font-variation-settings: "wght" 720, "ROND" 100;
-      letter-spacing: -0.01em;
+      font-size: 1.08rem;
+      font-variation-settings: "wght" 740, "ROND" 100;
+      letter-spacing: -0.015em;
     }
     .brand-dot {
-      width: 34px;
-      height: 34px;
+      width: 36px;
+      height: 36px;
       flex: none;
       display: grid;
       place-items: center;
@@ -226,11 +246,16 @@
       color: var(--on-pri-c);
       border-radius: 14px;
     }
-    .brand span:last-child {
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+    .brand-sub {
+      display: none;
+      font-size: 0.80rem;
+      color: var(--ink-muted);
+      font-variation-settings: "wght" 500, "ROND" 100;
+      background: var(--surf);
+      padding: 3px 10px;
+      border-radius: 999px;
     }
+    @media (min-width: 680px) { .brand-sub { display: inline-block; } }
     .top-actions { display: flex; align-items: center; gap: 4px; flex: none; }
 
     .ic-btn {
@@ -300,7 +325,7 @@
       color: var(--ink-muted);
     }
 
-    /* 2. QR PREVIEW CARD WITH LIGHT/DARK QR SWITCHER */
+    /* 2. QR PREVIEW CARD */
     .qr-card {
       background: var(--surf);
       border-radius: 34px;
@@ -312,7 +337,7 @@
       overflow: hidden;
     }
 
-    /* Dual Light/Dark QR Mode Segmented Slider */
+    /* Light / Dark QR Switcher */
     .qr-mode-bar {
       width: 100%;
       max-width: 340px;
@@ -337,20 +362,25 @@
       white-space: nowrap;
     }
     .seg-btn svg { width: 17px; height: 17px; fill: currentColor; flex: none; }
-    .seg-btn[aria-pressed="true"] {
-      background: var(--pri);
-      color: var(--on-pri);
-    }
+    .seg-btn[aria-pressed="true"] { background: var(--pri); color: var(--on-pri); }
 
     .qr-square-stage {
       width: 100%;
-      max-width: 332px;
+      max-width: 340px;
       aspect-ratio: 1 / 1;
       display: grid;
       place-items: center;
       position: relative;
       overflow: hidden;
       border-radius: 26px;
+    }
+    .qr-square-stage.pop-bounce {
+      animation: qrBounce 0.42s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    @keyframes qrBounce {
+      0% { transform: scale(0.94); }
+      55% { transform: scale(1.025); }
+      100% { transform: scale(1); }
     }
     .qr-square-stage.is-transparent {
       background-image:
@@ -362,20 +392,10 @@
       background-position: 0 0, 0 8px, 8px -8px, -8px 0;
     }
     #qr-svg-host { width: 100%; height: 100%; display: grid; place-items: center; }
-    #qr-svg-host svg { width: 100%; height: 100%; display: block; filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.10)); }
+    #qr-svg-host svg { width: 100%; height: 100%; display: block; filter: drop-shadow(0 8px 22px rgba(0, 0, 0, 0.10)); }
 
-    .qr-actions {
-      width: 100%;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 9px;
-    }
-    .qr-actions-sub {
-      width: 100%;
-      display: grid;
-      grid-template-columns: 1fr auto auto;
-      gap: 9px;
-    }
+    .qr-actions { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    .qr-actions-sub { width: 100%; display: grid; grid-template-columns: 1fr auto auto; gap: 9px; }
     .btn {
       display: inline-flex;
       align-items: center;
@@ -427,14 +447,14 @@
     .panel-card {
       background: var(--surf);
       border-radius: 32px;
-      padding: 16px;
+      padding: 18px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 15px;
       overflow: hidden;
     }
-    .tab-panel { display: none; flex-direction: column; gap: 14px; }
-    .tab-panel.is-active { display: flex; animation: panelIn 0.28s cubic-bezier(0.34, 1.32, 0.42, 1); }
+    .tab-panel { display: none; flex-direction: column; gap: 15px; }
+    .tab-panel.is-active { display: flex; animation: panelIn 0.30s cubic-bezier(0.34, 1.32, 0.42, 1); }
     @keyframes panelIn { from { opacity: 0; transform: translateY(10px) scale(0.985); } to { opacity: 1; transform: none; } }
 
     .sec-title {
@@ -442,8 +462,8 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      font-size: 0.9rem;
-      font-variation-settings: "wght" 700, "ROND" 100;
+      font-size: 0.92rem;
+      font-variation-settings: "wght" 720, "ROND" 100;
       color: var(--ink);
     }
     .sec-title span.badge {
@@ -456,13 +476,45 @@
       flex: none;
     }
 
-    /* 35 Expressive Shapes Grid */
+    /* Dot Layout Style Cards */
+    .layout-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+    @media (max-width: 420px) { .layout-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .layout-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 11px 8px;
+      border-radius: 20px;
+      background: var(--surf-high);
+      color: var(--ink);
+      border: 2px solid transparent;
+      text-align: center;
+      min-width: 0;
+    }
+    .layout-card svg { width: 32px; height: 32px; fill: currentColor; }
+    .layout-card strong { font-size: 0.78rem; line-height: 1.15; }
+    .layout-card small { font-size: 0.66rem; color: var(--ink-muted); line-height: 1.1; }
+    .layout-card.is-active {
+      background: var(--pri-c);
+      color: var(--on-pri-c);
+      border-color: var(--pri);
+    }
+    .layout-card.is-active small { color: var(--on-pri-c); opacity: 0.85; }
+
+    /* 35 Expressive Shapes Grid (7 columns on desktop, 5 on mobile) */
     .shape-grid {
       display: grid;
       grid-template-columns: repeat(5, minmax(0, 1fr));
       gap: 7px;
     }
-    @media (max-width: 390px) { .shape-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    @media (max-width: 380px) { .shape-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    @media (min-width: 920px) { .shape-grid { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; } }
     .shape-item {
       display: flex;
       flex-direction: column;
@@ -476,9 +528,10 @@
       border: 2px solid transparent;
       min-width: 0;
     }
-    .shape-item svg { width: 26px; height: 26px; fill: currentColor; }
+    .shape-item svg { width: 28px; height: 28px; fill: currentColor; }
+    .shape-item.outline-preview svg { fill: none; stroke: currentColor; stroke-width: 0.34; stroke-linejoin: round; stroke-linecap: round; }
     .shape-item span {
-      font-size: 0.65rem;
+      font-size: 0.63rem;
       line-height: 1.1;
       color: var(--ink-muted);
       max-width: 100%;
@@ -501,7 +554,7 @@
     }
     .sub-pill.is-active { background: var(--pri-c); color: var(--on-pri-c); }
 
-    /* True Material 3 Rounded-Track Sliders (Copied from Portfolio) */
+    /* True Material 3 Rounded-Track Sliders */
     .ctl-row {
       background: var(--surf-high);
       border-radius: 22px;
@@ -545,7 +598,7 @@
       margin: 0; opacity: 0; cursor: pointer; z-index: 3; touch-action: pan-y;
     }
 
-    /* Color Element Buttons (Open Bouncy Color Wheel Modal) */
+    /* Color Element Buttons */
     .color-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -570,27 +623,11 @@
       border: 2px solid var(--line-soft);
       flex: none;
     }
-    .color-meta {
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
-      flex: 1;
-    }
-    .color-meta strong {
-      font-size: 0.80rem;
-      line-height: 1.2;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .color-meta small {
-      font-size: 0.70rem;
-      color: var(--ink-muted);
-      text-transform: uppercase;
-      font-variant-numeric: tabular-nums;
-    }
+    .color-meta { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+    .color-meta strong { font-size: 0.80rem; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .color-meta small { font-size: 0.70rem; color: var(--ink-muted); text-transform: uppercase; font-variant-numeric: tabular-nums; }
 
-    /* Seed Theme Summary Card (Fixed Mobile Overflow!) */
+    /* Seed Theme Summary Card */
     .theme-seed-card {
       background: var(--surf-high);
       border-radius: 24px;
@@ -601,13 +638,7 @@
       width: 100%;
       overflow: hidden;
     }
-    .seed-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      width: 100%;
-      min-width: 0;
-    }
+    .seed-row { display: flex; align-items: center; gap: 8px; width: 100%; min-width: 0; }
     .seed-pill-trigger {
       flex: 1 1 0;
       min-width: 0;
@@ -619,51 +650,59 @@
       border-radius: 22px;
       padding: 8px 12px;
     }
-    .m3-palette-strip {
-      width: 100%;
-      display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 6px;
-    }
-    .m3-swatch-pill {
-      height: 34px;
-      border-radius: 13px;
-      display: grid;
-      place-items: center;
-      font-size: 0.66rem;
-      border: 1px solid rgba(128,128,128,0.16);
-    }
+    .m3-palette-strip { width: 100%; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+    .m3-swatch-pill { height: 34px; border-radius: 13px; display: grid; place-items: center; font-size: 0.66rem; border: 1px solid rgba(128,128,128,0.16); }
     .swatch-row { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
-    .swatch {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      border: 3px solid transparent;
-      flex: none;
-    }
+    .swatch { width: 34px; height: 34px; border-radius: 50%; border: 3px solid transparent; flex: none; }
     .swatch.is-active { border-color: var(--ink); border-radius: 12px; }
 
-    /* Center Logo / Photo Section */
+    /* Center Logo / Photo Controls */
+    .logo-action-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+      width: 100%;
+    }
     .upload-drop {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 12px 14px;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 10px 14px;
       border-radius: 22px;
       background: var(--sec-c);
       color: var(--on-sec-c);
-      width: 100%;
-      min-width: 0;
-    }
-    .upload-drop span:first-child {
       font-size: 0.86rem;
-      min-width: 0;
-      overflow: hidden;
-      text-overflow: ellipsis;
       white-space: nowrap;
+      min-width: 0;
     }
+    .upload-drop svg { width: 19px; height: 19px; fill: currentColor; flex: none; }
     .upload-drop input { display: none; }
+
+    .active-logo-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surf-high);
+      border-radius: 20px;
+      padding: 10px 12px;
+    }
+    .active-logo-bar.is-shown { display: flex; }
+    .active-logo-info { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .active-logo-thumb {
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      background: var(--pri-c);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      flex: none;
+    }
+    .active-logo-thumb img { width: 24px; height: 24px; object-fit: contain; }
+    .active-logo-info span { font-size: 0.84rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
     .search-pill {
       display: flex;
@@ -690,11 +729,12 @@
       display: grid;
       grid-template-columns: repeat(5, minmax(0, 1fr));
       gap: 7px;
-      max-height: 245px;
+      max-height: 240px;
       overflow-y: auto;
       padding-right: 2px;
     }
     @media (max-width: 390px) { .icon-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    @media (min-width: 920px) { .icon-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
     .icon-card {
       display: flex;
       flex-direction: column;
@@ -755,16 +795,17 @@
     .m3-switch[aria-checked="true"] { background: var(--pri); border-color: var(--pri); }
     .m3-switch[aria-checked="true"]::after { transform: translateX(20px); background: var(--on-pri); }
 
-    /* Bouncy Spring-Physics Color Wheel Popup Dialog (Copied & Enhanced from Portfolio) */
+    /* Bouncy Spring-Physics Popup Dialogs (Color Wheel + Logo Browser) */
     dialog.m3-dialog {
       border: 0;
       padding: 0;
       background: transparent;
-      max-width: min(92vw, 410px);
+      max-width: min(94vw, 440px);
       width: 100%;
       color: var(--ink);
       overflow: visible;
     }
+    dialog.m3-dialog.wide { max-width: min(94vw, 560px); }
     dialog.m3-dialog::backdrop {
       background: rgba(16, 10, 16, 0.58);
       backdrop-filter: blur(4px);
@@ -787,79 +828,56 @@
       display: flex;
       flex-direction: column;
       gap: 14px;
-      max-height: 88dvh;
+      max-height: 86dvh;
       overflow-y: auto;
       box-shadow: 0 22px 54px rgba(0, 0, 0, 0.30);
     }
-    .dlg-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-    .dlg-head h3 {
-      margin: 0;
-      font-size: 1.06rem;
-      font-variation-settings: "wght" 720, "ROND" 100;
-    }
+    .dlg-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .dlg-head h3 { margin: 0; font-size: 1.08rem; font-variation-settings: "wght" 740, "ROND" 100; }
     .dlg-close {
-      width: 38px;
-      height: 38px;
-      border-radius: 19px;
-      background: var(--surf-highest);
-      color: var(--ink);
-      display: grid;
-      place-items: center;
-      flex: none;
+      width: 38px; height: 38px; border-radius: 19px;
+      background: var(--surf-highest); color: var(--ink);
+      display: grid; place-items: center; flex: none;
     }
     .dlg-close svg { width: 20px; height: 20px; fill: currentColor; }
 
-    .wheel-stage {
-      position: relative;
-      width: 214px;
-      height: 214px;
-      margin: 0 auto;
-      touch-action: none;
-      user-select: none;
-    }
-    #color-wheel-canvas {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      display: block;
-      cursor: crosshair;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
-    }
+    .wheel-stage { position: relative; width: 214px; height: 214px; margin: 0 auto; touch-action: none; user-select: none; }
+    #color-wheel-canvas { width: 100%; height: 100%; border-radius: 50%; display: block; cursor: crosshair; box-shadow: 0 8px 24px rgba(0,0,0,0.16); }
     .wheel-thumb {
-      position: absolute;
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      border: 3px solid #ffffff;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.40);
-      transform: translate(-50%, -50%);
-      pointer-events: none;
-      left: 50%;
-      top: 50%;
+      position: absolute; width: 28px; height: 28px; border-radius: 50%;
+      border: 3px solid #ffffff; box-shadow: 0 3px 10px rgba(0,0,0,0.40);
+      transform: translate(-50%, -50%); pointer-events: none; left: 50%; top: 50%;
     }
-    .dlg-hex-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      width: 100%;
-    }
+    .dlg-hex-row { display: flex; align-items: center; gap: 8px; width: 100%; }
     .dlg-hex-row input[type="text"] {
-      flex: 1 1 0;
-      min-width: 0;
-      border: 0;
-      outline: 0;
-      background: var(--surf-high);
-      color: var(--ink);
-      border-radius: 999px;
-      padding: 10px 14px;
-      font-size: 0.92rem;
-      text-transform: uppercase;
+      flex: 1 1 0; min-width: 0; border: 0; outline: 0;
+      background: var(--surf-high); color: var(--ink);
+      border-radius: 999px; padding: 10px 14px; font-size: 0.92rem; text-transform: uppercase;
     }
+
+    /* Categorized Logo Browser Popup Sections */
+    .logo-browser-body {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      max-height: 58dvh;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+    .logo-cat-group { display: flex; flex-direction: column; gap: 8px; }
+    .logo-cat-title {
+      font-size: 0.82rem;
+      color: var(--pri);
+      font-variation-settings: "wght" 720, "ROND" 100;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .logo-browser-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 7px;
+    }
+    @media (max-width: 420px) { .logo-browser-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 
     .toast {
       position: fixed;
@@ -888,14 +906,15 @@
     <svg class="ambient-blob b2" viewBox="-1.05 -1.05 2.1 2.1"><path id="amb-p2"></path></svg>
   </div>
 
-  <div class="app-wrap">
-    <!-- Expressive Pill Header with Portfolio Sun <-> Moon Morphing Button -->
+  <div class="app-shell">
+    <!-- Expressive Pill Header -->
     <header class="topbar">
       <div class="brand">
         <span class="brand-dot">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h6v6H4V4zm2 2v2h2V6H6zm8-2h6v6h-6V4zm2 2v2h2V6h-2zM4 14h6v6H4v-6zm2 2v2h2v-2H6zm10 0h2v2h-2v-2zm2-2h2v2h-2v-2zm-4 4h2v2h-2v-2zm4 0h2v2h-2v-2zm-4-4h2v2h-2v-2z"/></svg>
         </span>
         <span>M3 QR Studio</span>
+        <span class="brand-sub">Material 3 Expressive</span>
       </div>
       <div class="top-actions">
         <button class="ic-btn" id="open-seed-wheel" type="button" title="Material You Color Wheel" aria-label="Material You Color Wheel">
@@ -919,360 +938,396 @@
       </div>
     </header>
 
-    <!-- 1. TOP PILL-SHAPED LINK INPUT -->
-    <div class="link-pill-box">
-      <svg class="lead-ic" viewBox="0 0 24 24" fill="currentColor"><path d="M10.6 13.4a1 1 0 0 1 0-1.4l2-2a1 1 0 1 1 1.4 1.4l-2 2a1 1 0 0 1-1.4 0Zm-4.9 4.9a4.5 4.5 0 0 1 0-6.4l2.1-2.1a4.5 4.5 0 0 1 6.4 0 1 1 0 1 1-1.4 1.4 2.5 2.5 0 0 0-3.5 0l-2.1 2.1a2.5 2.5 0 0 0 3.5 3.5l1-1a1 1 0 1 1 1.4 1.4l-1 1a4.5 4.5 0 0 1-6.4 0Zm6.5-12.6 1-1a4.5 4.5 0 0 1 6.4 6.4l-2.1 2.1a4.5 4.5 0 0 1-6.4 0 1 1 0 1 1 1.4-1.4 2.5 2.5 0 0 0 3.5 0l2.1-2.1a2.5 2.5 0 1 0-3.5-3.5l-1 1a1 1 0 0 1-1.4-1.4Z"/></svg>
-      <input id="qr-input" type="text" value="https://anis-mondal.vercel.app" placeholder="Paste any link or text..." autocomplete="off" spellcheck="false">
-      <button class="pill-mini-btn ghost" id="btn-clear" type="button" title="Clear" aria-label="Clear link">✕</button>
-      <button class="pill-mini-btn" id="btn-paste" type="button">Paste</button>
-    </div>
-
-    <!-- 2. SQUARE ROUNDED-CORNER QR CARD WITH LIGHT/DARK QR SLIDER -->
-    <section class="qr-card" aria-label="QR Code Preview">
-      <!-- Light QR / Dark QR Mode Switcher -->
-      <div class="qr-mode-bar" role="group" aria-label="QR Light and Dark Mode">
-        <button class="seg-btn" id="qr-mode-light" type="button" aria-pressed="true">
-          <svg viewBox="0 0 24 24"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10ZM2 13h2a1 1 0 0 0 0-2H2a1 1 0 0 0 0 2Zm18 0h2a1 1 0 0 0 0-2h-2a1 1 0 0 0 0 2ZM11 2v2a1 1 0 0 0 2 0V2a1 1 0 0 0-2 0Zm0 18v2a1 1 0 0 0 2 0v-2a1 1 0 0 0-2 0Z"/></svg>
-          Light QR
-        </button>
-        <button class="seg-btn" id="qr-mode-dark" type="button" aria-pressed="false">
-          <svg viewBox="0 0 24 24"><path d="M11.6 3.2c.9-.1 1.5.9 1 1.7a6.4 6.4 0 0 0 6.5 9.5c.9-.2 1.7.6 1.4 1.5A9 9 0 1 1 11.6 3.2Z"/></svg>
-          Dark QR
-        </button>
-      </div>
-
-      <div class="qr-square-stage" id="qr-stage">
-        <div id="qr-svg-host"></div>
-      </div>
-
-      <div class="qr-actions">
-        <button class="btn btn-fill" id="dl-png" type="button">
-          <svg viewBox="0 0 24 24"><path d="M12 3a1 1 0 0 1 1 1v9.6l2.8-2.8a1 1 0 1 1 1.4 1.4l-4.5 4.5a1 1 0 0 1-1.4 0l-4.5-4.5a1 1 0 1 1 1.4-1.4L11 13.6V4a1 1 0 0 1 1-1ZM5 19a1 1 0 0 1 1-1h12a1 1 0 1 1 0 2H6a1 1 0 0 1-1-1Z"/></svg>
-          Save PNG
-        </button>
-        <button class="btn btn-tonal" id="dl-svg" type="button">
-          <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6Zm1 7V3.5L19.5 9H15Z"/></svg>
-          Save SVG
-        </button>
-      </div>
-
-      <div class="qr-actions-sub">
-        <button class="btn btn-ter" id="dl-both" type="button">
-          <svg viewBox="0 0 24 24"><path d="M12 3a1 1 0 0 1 1 1v7.6l2.3-2.3a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 1 1 1.4-1.4L11 11.6V4a1 1 0 0 1 1-1ZM4 16a1 1 0 0 1 1-1h14a1 1 0 1 1 0 2H5a1 1 0 0 1-1-1Zm2 4a1 1 0 0 1 1-1h10a1 1 0 1 1 0 2H7a1 1 0 0 1-1-1Z"/></svg>
-          Download Light + Dark
-        </button>
-        <button class="btn btn-tonal sq" id="btn-share" type="button" title="Share QR" aria-label="Share QR">
-          <svg viewBox="0 0 24 24"><path d="M18 16a3 3 0 0 0-2.4 1.2l-6.7-3.4a3 3 0 0 0 0-1.6l6.7-3.4A3 3 0 1 0 15 7a3 3 0 0 0 .1.7L8.4 11a3 3 0 1 0 0 2l6.7 3.3a3 3 0 1 0 2.9-.3Z"/></svg>
-        </button>
-        <button class="btn btn-tonal sq" id="btn-random" type="button" title="Random Style" aria-label="Random Style">
-          <svg viewBox="0 0 24 24"><path d="M19.5 4.5 18 8l-3.5 1.5L18 11l1.5 3.5L21 11l3.5-1.5L21 8l-1.5-3.5ZM9 6 7 11l-5 2 5 2 2 5 2-5 5-2-5-2-2-5Z"/></svg>
-        </button>
-      </div>
-    </section>
-
-    <!-- 3. LONG ROUNDED-CORNER TAB BAR WITH PILL BUTTONS -->
-    <nav class="tab-dock" role="tablist" aria-label="Customization Tabs">
-      <button class="tab-pill" role="tab" data-tab="dots" aria-selected="true">
-        <svg viewBox="0 0 24 24"><circle cx="7" cy="7" r="3"/><circle cx="17" cy="7" r="3"/><circle cx="7" cy="17" r="3"/><circle cx="17" cy="17" r="3"/></svg>
-        Dots (35)
-      </button>
-      <button class="tab-pill" role="tab" data-tab="corners" aria-selected="false">
-        <svg viewBox="0 0 24 24"><path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm2 4v10h10V7H7Zm3 3h4v4h-4v-4Z"/></svg>
-        Boxes &amp; Border
-      </button>
-      <button class="tab-pill" role="tab" data-tab="logo" aria-selected="false">
-        <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm-1 5h2v4h4v2h-4v4h-2v-4H7v-2h4V7Z"/></svg>
-        Center Logo
-      </button>
-      <button class="tab-pill" role="tab" data-tab="colors" aria-selected="false">
-        <svg viewBox="0 0 24 24"><path d="M12 2.5 5.6 9a9 9 0 1 0 12.8 0L12 2.5Z"/></svg>
-        Colors
-      </button>
-      <button class="tab-pill" role="tab" data-tab="more" aria-selected="false">
-        <svg viewBox="0 0 24 24"><path d="M4 17h5a1 1 0 0 1 0 2H4a1 1 0 0 1 0-2Zm0-12h9a1 1 0 0 1 0 2H4a1 1 0 0 1 0-2Zm10 15a1 1 0 0 1-1-1v-4a1 1 0 0 1 2 0v1h5a1 1 0 0 1 0 2h-5v1a1 1 0 0 1-1 1ZM8 14a1 1 0 0 1-1-1v-1H4a1 1 0 0 1 0-2h3V9a1 1 0 0 1 2 0v4a1 1 0 0 1-1 1Zm4-2a1 1 0 0 1 1-1h7a1 1 0 0 1 0 2h-7a1 1 0 0 1-1-1Zm5-3a1 1 0 0 1-1-1V4a1 1 0 0 1 2 0v1h2a1 1 0 0 1 0 2h-2v1a1 1 0 0 1-1 1Z"/></svg>
-        More
-      </button>
-    </nav>
-
-    <!-- 4. CUSTOMIZATION PANELS -->
-    <section class="panel-card">
-
-      <!-- TAB 1: 35 EXPRESSIVE DOT SHAPES + ROTATION + RADIUS -->
-      <div class="tab-panel is-active" id="panel-dots">
-        <div class="sec-title">
-          <span>Dot Shape (35 Expressive Shapes)</span>
-          <span class="badge" id="dot-shape-label">Rounded</span>
-        </div>
-        <div class="shape-grid" id="dot-shapes-grid"></div>
-
-        <div class="ctl-row">
-          <div class="ctl-label"><span>Dot Corner Radius (Square → Circle)</span><b id="val-dot-radius">36%</b></div>
-          <div class="m3-slider"><div class="m3-track-active"></div><div class="m3-track-inactive"></div><div class="m3-thumb"></div>
-            <input id="rng-dot-radius" type="range" min="0" max="50" value="36">
-          </div>
+    <!-- Responsive 2-Column Studio Grid (Desktop) / Single Column (Mobile) -->
+    <div class="studio-grid">
+      <!-- LEFT COLUMN (Sticky on Desktop): Link Input + Live QR Preview + Exports -->
+      <div class="studio-left">
+        <div class="link-pill-box">
+          <svg class="lead-ic" viewBox="0 0 24 24" fill="currentColor"><path d="M10.6 13.4a1 1 0 0 1 0-1.4l2-2a1 1 0 1 1 1.4 1.4l-2 2a1 1 0 0 1-1.4 0Zm-4.9 4.9a4.5 4.5 0 0 1 0-6.4l2.1-2.1a4.5 4.5 0 0 1 6.4 0 1 1 0 1 1-1.4 1.4 2.5 2.5 0 0 0-3.5 0l-2.1 2.1a2.5 2.5 0 0 0 3.5 3.5l1-1a1 1 0 1 1 1.4 1.4l-1 1a4.5 4.5 0 0 1-6.4 0Zm6.5-12.6 1-1a4.5 4.5 0 0 1 6.4 6.4l-2.1 2.1a4.5 4.5 0 0 1-6.4 0 1 1 0 1 1 1.4-1.4 2.5 2.5 0 0 0 3.5 0l2.1-2.1a2.5 2.5 0 1 0-3.5-3.5l-1 1a1 1 0 0 1-1.4-1.4Z"/></svg>
+          <input id="qr-input" type="text" value="https://anis-mondal.vercel.app" placeholder="Paste any link or text..." autocomplete="off" spellcheck="false">
+          <button class="pill-mini-btn ghost" id="btn-clear" type="button" title="Clear" aria-label="Clear link">✕</button>
+          <button class="pill-mini-btn" id="btn-paste" type="button">Paste</button>
         </div>
 
-        <div class="ctl-row">
-          <div class="ctl-label"><span>Dot Rotation Angle</span><b id="val-dot-rot">0°</b></div>
-          <div class="m3-slider"><div class="m3-track-active"></div><div class="m3-track-inactive"></div><div class="m3-thumb"></div>
-            <input id="rng-dot-rot" type="range" min="0" max="360" value="0">
-          </div>
-        </div>
-
-        <div class="ctl-row">
-          <div class="ctl-label"><span>Dot Scale</span><b id="val-dot-scale">92%</b></div>
-          <div class="m3-slider"><div class="m3-track-active"></div><div class="m3-track-inactive"></div><div class="m3-thumb"></div>
-            <input id="rng-dot-scale" type="range" min="62" max="106" value="92">
-          </div>
-        </div>
-      </div>
-
-      <!-- TAB 2: CORNER BOXES, INNER EYES & OUTER BORDER -->
-      <div class="tab-panel" id="panel-corners">
-        <div class="sec-title">
-          <span>Outer Card Border Style</span>
-          <span class="badge" id="border-style-badge">Solid</span>
-        </div>
-        <div class="sub-pills" id="border-styles">
-          <button class="sub-pill" data-bstyle="none" type="button">None</button>
-          <button class="sub-pill is-active" data-bstyle="solid" type="button">Solid</button>
-          <button class="sub-pill" data-bstyle="dashed" type="button">Dashed</button>
-          <button class="sub-pill" data-bstyle="dotted" type="button">Dotted</button>
-          <button class="sub-pill" data-bstyle="double" type="button">Double</button>
-          <button class="sub-pill" data-bstyle="gradient" type="button">Gradient</button>
-        </div>
-
-        <div class="ctl-row">
-          <div class="ctl-label"><span>Card &amp; Border Corner Radius</span><b id="val-border-radius">16%</b></div>
-          <div class="m3-slider"><div class="m3-track-active"></div><div class="m3-track-inactive"></div><div class="m3-thumb"></div>
-            <input id="rng-border-radius" type="range" min="0" max="50" value="16">
-          </div>
-        </div>
-
-        <div class="ctl-row">
-          <div class="ctl-label"><span>Border Thickness</span><b id="val-border-width">1.2</b></div>
-          <div class="m3-slider"><div class="m3-track-active"></div><div class="m3-track-inactive"></div><div class="m3-thumb"></div>
-            <input id="rng-border-width" type="range" min="0" max="30" value="12">
-          </div>
-        </div>
-
-        <div class="sec-title" style="margin-top:4px">
-          <span>Corner Outer Box (Finder Frame)</span>
-          <span class="badge">3 Corners</span>
-        </div>
-        <div class="shape-grid" id="corner-outer-grid"></div>
-
-        <div class="ctl-row">
-          <div class="ctl-label"><span>Outer Box Corner Radius (Square → Circle)</span><b id="val-couter-radius">55%</b></div>
-          <div class="m3-slider"><div class="m3-track-active"></div><div class="m3-track-inactive"></div><div class="m3-thumb"></div>
-            <input id="rng-couter-radius" type="range" min="0" max="100" value="55">
-          </div>
-        </div>
-
-        <div class="sec-title" style="margin-top:4px">
-          <span>Corner Inner Eye (35 Shapes)</span>
-          <span class="badge">Rotatable</span>
-        </div>
-        <div class="shape-grid" id="corner-inner-grid"></div>
-
-        <div class="ctl-row">
-          <div class="ctl-label"><span>Inner Eye Corner Radius (Square → Circle)</span><b id="val-cinner-radius">60%</b></div>
-          <div class="m3-slider"><div class="m3-track-active"></div><div class="m3-track-inactive"></div><div class="m3-thumb"></div>
-            <input id="rng-cinner-radius" type="range" min="0" max="100" value="60">
-          </div>
-        </div>
-
-        <div class="ctl-row">
-          <div class="ctl-label"><span>Inner Eye Rotation Angle</span><b id="val-cinner-rot">0°</b></div>
-          <div class="m3-slider"><div class="m3-track-active"></div><div class="m3-track-inactive"></div><div class="m3-thumb"></div>
-            <input id="rng-cinner-rot" type="range" min="0" max="360" value="0">
-          </div>
-        </div>
-      </div>
-
-      <!-- TAB 3: CENTER LOGO & PHOTO WITH FUNKY SHAPE MASK + SAFE ZONE -->
-      <div class="tab-panel" id="panel-logo">
-        <div class="sec-title">
-          <span>Center Logo or Masked Photo</span>
-          <span class="badge" id="active-icon-badge">None</span>
-        </div>
-
-        <label class="upload-drop">
-          <span>Upload Photo / Logo from Device</span>
-          <span class="pill-mini-btn" style="pointer-events:none">Upload</span>
-          <input type="file" id="logo-upload" accept="image/*">
-        </label>
-
-        <div class="ctl-row inline" id="upload-mode-row" style="display:none">
-          <span style="font-size:0.84rem">Uploaded Image Style</span>
-          <div class="sub-pills">
-            <button class="sub-pill is-active" data-upmode="photo" type="button">Funky Mask</button>
-            <button class="sub-pill" data-upmode="logo" type="button">Simple Logo</button>
-          </div>
-        </div>
-
-        <div class="sub-pills" id="icon-cats">
-          <button class="sub-pill is-active" data-cat="social" type="button">Socials</button>
-          <button class="sub-pill" data-cat="brand" type="button">Brands</button>
-          <button class="sub-pill" data-cat="general" type="button">Rounded</button>
-          <button class="sub-pill" id="btn-remove-icon" type="button" style="background:var(--ter-c);color:var(--on-ter-c)">Remove</button>
-        </div>
-
-        <div class="search-pill">
-          <svg viewBox="0 0 24 24"><path d="M10.5 3a7.5 7.5 0 1 0 4.6 13.4l4.2 4.2a1 1 0 0 0 1.4-1.4l-4.2-4.2A7.5 7.5 0 0 0 10.5 3Zm0 2a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11Z"/></svg>
-          <input id="icon-search" type="search" placeholder="Search 3,000+ icons (instagram, upi, wifi, github)...">
-        </div>
-
-        <div class="icon-grid" id="icon-grid"></div>
-
-        <div class="ctl-row inline">
-          <span style="font-size:0.84rem">Show Funky Shape Frame Around Logo</span>
-          <button class="m3-switch" id="sw-badge-bg" type="button" role="switch" aria-checked="true"></button>
-        </div>
-
-        <div class="sec-title">
-          <span>Funky Mask / Badge Shape (35 Shapes)</span>
-          <span class="badge" id="badge-shape-label">Squircle</span>
-        </div>
-        <div class="shape-grid" id="badge-shapes-grid"></div>
-
-        <div class="ctl-row">
-          <div class="ctl-label"><span>Logo / Mask Size</span><b id="val-logo-size">22%</b></div>
-          <div class="m3-slider"><div class="m3-track-active"></div><div class="m3-track-inactive"></div><div class="m3-thumb"></div>
-            <input id="rng-logo-size" type="range" min="14" max="30" value="22">
-          </div>
-        </div>
-
-        <div class="ctl-row">
-          <div class="ctl-label"><span>Safe Clear Margin (No-Touch Zone)</span><b id="val-logo-pad">1.2</b></div>
-          <div class="m3-slider"><div class="m3-track-active"></div><div class="m3-track-inactive"></div><div class="m3-thumb"></div>
-            <input id="rng-logo-pad" type="range" min="6" max="24" value="12">
-          </div>
-        </div>
-
-        <div class="ctl-row">
-          <div class="ctl-label"><span>Badge / Shape Rotation Angle</span><b id="val-badge-rot">0°</b></div>
-          <div class="m3-slider"><div class="m3-track-active"></div><div class="m3-track-inactive"></div><div class="m3-thumb"></div>
-            <input id="rng-badge-rot" type="range" min="0" max="360" value="0">
-          </div>
-        </div>
-      </div>
-
-      <!-- TAB 4: MATERIAL YOU DYNAMIC COLORS & PER-ELEMENT WHEEL POPUP -->
-      <div class="tab-panel" id="panel-colors">
-        <div class="sec-title">
-          <span>Material You Dynamic Theme</span>
-          <span class="badge" id="editing-mode-badge">Editing Light QR</span>
-        </div>
-
-        <div class="theme-seed-card">
-          <div class="seed-row">
-            <button class="seed-pill-trigger color-chip" id="seed-wheel-trigger" type="button">
-              <span class="color-dot" id="dot-seed" style="background:#78527c"></span>
-              <span class="color-meta">
-                <strong>Seed Color Wheel</strong>
-                <small id="lbl-seed">#78527C</small>
-              </span>
+        <section class="qr-card" aria-label="QR Code Preview">
+          <div class="qr-mode-bar" role="group" aria-label="QR Light and Dark Mode">
+            <button class="seg-btn" id="qr-mode-light" type="button" aria-pressed="true">
+              <svg viewBox="0 0 24 24"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10ZM2 13h2a1 1 0 0 0 0-2H2a1 1 0 0 0 0 2Zm18 0h2a1 1 0 0 0 0-2h-2a1 1 0 0 0 0 2ZM11 2v2a1 1 0 0 0 2 0V2a1 1 0 0 0-2 0Zm0 18v2a1 1 0 0 0 2 0v-2a1 1 0 0 0-2 0Z"/></svg>
+              Light QR
             </button>
-            <button class="pill-mini-btn" id="apply-m3-to-qr" type="button">Sync QR</button>
+            <button class="seg-btn" id="qr-mode-dark" type="button" aria-pressed="false">
+              <svg viewBox="0 0 24 24"><path d="M11.6 3.2c.9-.1 1.5.9 1 1.7a6.4 6.4 0 0 0 6.5 9.5c.9-.2 1.7.6 1.4 1.5A9 9 0 1 1 11.6 3.2Z"/></svg>
+              Dark QR
+            </button>
           </div>
-          <div class="m3-palette-strip" id="m3-palette-strip"></div>
-          <div class="swatch-row" id="m3-seed-presets"></div>
-        </div>
 
-        <div class="sec-title" style="margin-top:2px">
-          <span>Tap Any Element to Open Color Wheel</span>
-          <span class="badge">Custom</span>
-        </div>
-
-        <div class="ctl-row inline">
-          <span style="font-size:0.84rem">Use Gradient on Dots</span>
-          <button class="m3-switch" id="sw-gradient" type="button" role="switch" aria-checked="true"></button>
-        </div>
-
-        <div class="color-grid" id="element-color-grid">
-          <button class="color-chip" data-color-key="fg1" data-color-title="Dot Primary Color" type="button">
-            <span class="color-dot" id="dot-fg1"></span>
-            <span class="color-meta"><strong>Dot Color 1</strong><small id="lbl-fg1">#78527C</small></span>
-          </button>
-          <button class="color-chip" id="wrap-fg2" data-color-key="fg2" data-color-title="Dot Gradient Color 2" type="button">
-            <span class="color-dot" id="dot-fg2"></span>
-            <span class="color-meta"><strong>Dot Color 2</strong><small id="lbl-fg2">#3F5C96</small></span>
-          </button>
-          <button class="color-chip" data-color-key="cornerOuterColor" data-color-title="Corner Outer Box Color" type="button">
-            <span class="color-dot" id="dot-cornerOuterColor"></span>
-            <span class="color-meta"><strong>Corner Box</strong><small id="lbl-cornerOuterColor">#78527C</small></span>
-          </button>
-          <button class="color-chip" data-color-key="cornerInnerColor" data-color-title="Corner Inner Eye Color" type="button">
-            <span class="color-dot" id="dot-cornerInnerColor"></span>
-            <span class="color-meta"><strong>Inner Eye</strong><small id="lbl-cornerInnerColor">#5D3862</small></span>
-          </button>
-          <button class="color-chip" data-color-key="borderColor" data-color-title="Outer Border Color" type="button">
-            <span class="color-dot" id="dot-borderColor"></span>
-            <span class="color-meta"><strong>Outer Border</strong><small id="lbl-borderColor">#78527C</small></span>
-          </button>
-          <button class="color-chip" data-color-key="bg" data-color-title="QR Background Color" type="button">
-            <span class="color-dot" id="dot-bg"></span>
-            <span class="color-meta"><strong>Background</strong><small id="lbl-bg">#FFFFFF</small></span>
-          </button>
-          <button class="color-chip" data-color-key="iconFg" data-color-title="Center Logo Color" type="button">
-            <span class="color-dot" id="dot-iconFg"></span>
-            <span class="color-meta"><strong>Center Logo</strong><small id="lbl-iconFg">#5D3862</small></span>
-          </button>
-          <button class="color-chip" data-color-key="iconBg" data-color-title="Logo Badge Shape Color" type="button">
-            <span class="color-dot" id="dot-iconBg"></span>
-            <span class="color-meta"><strong>Logo Badge</strong><small id="lbl-iconBg">#F5C5F7</small></span>
-          </button>
-        </div>
-
-        <div class="ctl-row inline">
-          <span style="font-size:0.84rem">Separate Corner Box Colors</span>
-          <button class="m3-switch" id="sw-corner-color" type="button" role="switch" aria-checked="true"></button>
-        </div>
-
-        <div class="ctl-row inline">
-          <span style="font-size:0.84rem">Transparent Background</span>
-          <button class="m3-switch" id="sw-transparent" type="button" role="switch" aria-checked="false"></button>
-        </div>
-
-        <div class="ctl-row" id="wrap-grad-angle">
-          <div class="ctl-label"><span>Gradient Angle</span><b id="val-grad-angle">135°</b></div>
-          <div class="m3-slider"><div class="m3-track-active"></div><div class="m3-track-inactive"></div><div class="m3-thumb"></div>
-            <input id="rng-grad-angle" type="range" min="0" max="360" value="135">
+          <div class="qr-square-stage" id="qr-stage">
+            <div id="qr-svg-host"></div>
           </div>
-        </div>
+
+          <div class="qr-actions">
+            <button class="btn btn-fill" id="dl-png" type="button">
+              <svg viewBox="0 0 24 24"><path d="M12 3a1 1 0 0 1 1 1v9.6l2.8-2.8a1 1 0 1 1 1.4 1.4l-4.5 4.5a1 1 0 0 1-1.4 0l-4.5-4.5a1 1 0 1 1 1.4-1.4L11 13.6V4a1 1 0 0 1 1-1ZM5 19a1 1 0 0 1 1-1h12a1 1 0 1 1 0 2H6a1 1 0 0 1-1-1Z"/></svg>
+              Save PNG
+            </button>
+            <button class="btn btn-tonal" id="dl-svg" type="button">
+              <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6Zm1 7V3.5L19.5 9H15Z"/></svg>
+              Save SVG
+            </button>
+          </div>
+
+          <div class="qr-actions-sub">
+            <button class="btn btn-ter" id="dl-both" type="button">
+              <svg viewBox="0 0 24 24"><path d="M12 3a1 1 0 0 1 1 1v7.6l2.3-2.3a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 1 1 1.4-1.4L11 11.6V4a1 1 0 0 1 1-1ZM4 16a1 1 0 0 1 1-1h14a1 1 0 1 1 0 2H5a1 1 0 0 1-1-1Zm2 4a1 1 0 0 1 1-1h10a1 1 0 1 1 0 2H7a1 1 0 0 1-1-1Z"/></svg>
+              Download Light + Dark
+            </button>
+            <button class="btn btn-tonal sq" id="btn-share" type="button" title="Share QR" aria-label="Share QR">
+              <svg viewBox="0 0 24 24"><path d="M18 16a3 3 0 0 0-2.4 1.2l-6.7-3.4a3 3 0 0 0 0-1.6l6.7-3.4A3 3 0 1 0 15 7a3 3 0 0 0 .1.7L8.4 11a3 3 0 1 0 0 2l6.7 3.3a3 3 0 1 0 2.9-.3Z"/></svg>
+            </button>
+            <button class="btn btn-tonal sq" id="btn-random" type="button" title="Randomize Style" aria-label="Randomize Style">
+              <svg viewBox="0 0 24 24"><path d="M19.5 4.5 18 8l-3.5 1.5L18 11l1.5 3.5L21 11l3.5-1.5L21 8l-1.5-3.5ZM9 6 7 11l-5 2 5 2 2 5 2-5 5-2-5-2-2-5Z"/></svg>
+            </button>
+          </div>
+        </section>
       </div>
 
-      <!-- TAB 5: EXTRA SETTINGS -->
-      <div class="tab-panel" id="panel-more">
-        <div class="sec-title"><span>Error Correction Level</span></div>
-        <div class="sub-pills" id="ec-pills">
-          <button class="sub-pill" data-ec="L" type="button">L (7%)</button>
-          <button class="sub-pill" data-ec="M" type="button">M (15%)</button>
-          <button class="sub-pill" data-ec="Q" type="button">Q (25%)</button>
-          <button class="sub-pill is-active" data-ec="H" type="button">H (30% Best)</button>
-        </div>
+      <!-- RIGHT COLUMN: Pill Tab Dock + Customization Workspace -->
+      <div class="studio-right">
+        <nav class="tab-dock" role="tablist" aria-label="Customization Tabs">
+          <button class="tab-pill" role="tab" data-tab="dots" aria-selected="true">
+            <svg viewBox="0 0 24 24"><circle cx="7" cy="7" r="3"/><circle cx="17" cy="7" r="3"/><circle cx="7" cy="17" r="3"/><circle cx="17" cy="17" r="3"/></svg>
+            Dots &amp; Layout
+          </button>
+          <button class="tab-pill" role="tab" data-tab="corners" aria-selected="false">
+            <svg viewBox="0 0 24 24"><path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm2 4v10h10V7H7Zm3 3h4v4h-4v-4Z"/></svg>
+            Corners &amp; Border
+          </button>
+          <button class="tab-pill" role="tab" data-tab="logo" aria-selected="false">
+            <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm-1 5h2v4h4v2h-4v4h-2v-4H7v-2h4V7Z"/></svg>
+            Center Logo
+          </button>
+          <button class="tab-pill" role="tab" data-tab="colors" aria-selected="false">
+            <svg viewBox="0 0 24 24"><path d="M12 2.5 5.6 9a9 9 0 1 0 12.8 0L12 2.5Z"/></svg>
+            Colors
+          </button>
+          <button class="tab-pill" role="tab" data-tab="more" aria-selected="false">
+            <svg viewBox="0 0 24 24"><path d="M4 17h5a1 1 0 0 1 0 2H4a1 1 0 0 1 0-2Zm0-12h9a1 1 0 0 1 0 2H4a1 1 0 0 1 0-2Zm10 15a1 1 0 0 1-1-1v-4a1 1 0 0 1 2 0v1h5a1 1 0 0 1 0 2h-5v1a1 1 0 0 1-1 1ZM8 14a1 1 0 0 1-1-1v-1H4a1 1 0 0 1 0-2h3V9a1 1 0 0 1 2 0v4a1 1 0 0 1-1 1Zm4-2a1 1 0 0 1 1-1h7a1 1 0 0 1 0 2h-7a1 1 0 0 1-1-1Zm5-3a1 1 0 0 1-1-1V4a1 1 0 0 1 2 0v1h2a1 1 0 0 1 0 2h-2v1a1 1 0 0 1-1 1Z"/></svg>
+            More
+          </button>
+        </nav>
 
-        <div class="ctl-row">
-          <div class="ctl-label"><span>Quiet Zone Margin</span><b id="val-margin">2</b></div>
-          <div class="m3-slider"><div class="m3-track-active"></div><div class="m3-track-inactive"></div><div class="m3-thumb"></div>
-            <input id="rng-margin" type="range" min="1" max="6" value="2">
+        <section class="panel-card">
+          <!-- TAB 1: DOT LAYOUTS + 35 MATERIAL 3 EXPRESSIVE SHAPES -->
+          <div class="tab-panel is-active" id="panel-dots">
+            <div class="sec-title">
+              <span>QR Pattern Layout</span>
+              <span class="badge" id="layout-label">Expressive</span>
+            </div>
+            <div class="layout-grid" id="dot-layout-grid"></div>
+
+            <!-- Shown only when Expressive Shapes layout is selected -->
+            <div id="expressive-dots-wrap" style="display:flex;flex-direction:column;gap:12px">
+              <div class="sec-title">
+                <span>35 Material 3 Expressive Shapes</span>
+                <span class="badge" id="dot-shape-label">Square</span>
+              </div>
+              <div class="shape-grid" id="dot-shapes-grid"></div>
+
+              <div class="ctl-row">
+                <div class="ctl-label"><span>Shape Rotation Angle</span><b id="val-dot-rot">0°</b></div>
+                <div class="m3-slider"><div class="m3-track-active"></div><div class="m3-track-inactive"></div><div class="m3-thumb"></div>
+                  <input id="rng-dot-rot" type="range" min="0" max="360" value="0">
+                </div>
+              </div>
+            </div>
+
+            <!-- Roundness control for Classic / Fluid / Bars / Classy / Square -->
+            <div class="ctl-row" id="dot-roundness-row">
+              <div class="ctl-label"><span>Module Roundness (Sharp → Pill/Circle)</span><b id="val-dot-radius">36%</b></div>
+              <div class="m3-slider"><div class="m3-track-active"></div><div class="m3-track-inactive"></div><div class="m3-thumb"></div>
+                <input id="rng-dot-radius" type="range" min="0" max="50" value="36">
+              </div>
+            </div>
+
+            <div class="ctl-row">
+              <div class="ctl-label"><span>Dot / Pattern Scale</span><b id="val-dot-scale">92%</b></div>
+              <div class="m3-slider"><div class="m3-track-active"></div><div class="m3-track-inactive"></div><div class="m3-thumb"></div>
+                <input id="rng-dot-scale" type="range" min="62" max="106" value="92">
+              </div>
+            </div>
           </div>
-        </div>
 
-        <div class="sec-title"><span>Export PNG Resolution</span></div>
-        <div class="sub-pills" id="res-pills">
-          <button class="sub-pill" data-res="512" type="button">512px</button>
-          <button class="sub-pill is-active" data-res="1024" type="button">1024px (HD)</button>
-          <button class="sub-pill" data-res="2048" type="button">2048px (4K)</button>
-        </div>
+          <!-- TAB 2: CORNERS (35 OUTLINE SHAPES + 35 INNER EYES) & OUTER BORDER -->
+          <div class="tab-panel" id="panel-corners">
+            <div class="sec-title">
+              <span>Corner Outer Box (35 Outline Shapes)</span>
+              <span class="badge" id="couter-label">Slider Rounded</span>
+            </div>
+            <div class="sub-pills" id="couter-mode-pills">
+              <button class="sub-pill is-active" data-comode="slider" type="button">Custom Rounded Box</button>
+              <button class="sub-pill" data-comode="shape" type="button">35 Expressive Outlines</button>
+            </div>
 
-        <button class="btn btn-ter" id="btn-reset" type="button" style="width:100%">Reset All Styles to Default</button>
+            <div class="ctl-row" id="couter-radius-row">
+              <div class="ctl-label"><span>Outer Box Corner Radius (Square → Circle)</span><b id="val-couter-radius">55%</b></div>
+              <div class="m3-slider"><div class="m3-track-active"></div><div class="m3-track-inactive"></div><div class="m3-thumb"></div>
+                <input id="rng-couter-radius" type="range" min="0" max="100" value="55">
+              </div>
+            </div>
+
+            <div id="couter-shapes-wrap" style="display:none;flex-direction:column;gap:12px">
+              <div class="shape-grid" id="corner-outer-grid"></div>
+              <div class="ctl-row">
+                <div class="ctl-label"><span>Outer Box Rotation Angle</span><b id="val-couter-rot">0°</b></div>
+                <div class="m3-slider"><div class="m3-track-active"></div><div class="m3-track-inactive"></div><div class="m3-thumb"></div>
+                  <input id="rng-couter-rot" type="range" min="0" max="360" value="0">
+                </div>
+              </div>
+            </div>
+
+            <div class="sec-title" style="margin-top:4px">
+              <span>Corner Inner Eye (35 Expressive Shapes)</span>
+              <span class="badge" id="cinner-label">Square</span>
+            </div>
+            <div class="shape-grid" id="corner-inner-grid"></div>
+
+            <div class="ctl-row">
+              <div class="ctl-label"><span>Inner Eye Roundness (When Square Selected)</span><b id="val-cinner-radius">60%</b></div>
+              <div class="m3-slider"><div class="m3-track-active"></div><div class="m3-track-inactive"></div><div class="m3-thumb"></div>
+                <input id="rng-cinner-radius" type="range" min="0" max="100" value="60">
+              </div>
+            </div>
+
+            <div class="ctl-row">
+              <div class="ctl-label"><span>Inner Eye Rotation Angle</span><b id="val-cinner-rot">0°</b></div>
+              <div class="m3-slider"><div class="m3-track-active"></div><div class="m3-track-inactive"></div><div class="m3-thumb"></div>
+                <input id="rng-cinner-rot" type="range" min="0" max="360" value="0">
+              </div>
+            </div>
+
+            <div class="sec-title" style="margin-top:4px">
+              <span>Outer Card Border</span>
+              <span class="badge" id="border-style-badge">Solid</span>
+            </div>
+            <div class="sub-pills" id="border-styles">
+              <button class="sub-pill" data-bstyle="none" type="button">None</button>
+              <button class="sub-pill is-active" data-bstyle="solid" type="button">Solid</button>
+              <button class="sub-pill" data-bstyle="dashed" type="button">Dashed</button>
+              <button class="sub-pill" data-bstyle="dotted" type="button">Dotted</button>
+              <button class="sub-pill" data-bstyle="double" type="button">Double</button>
+              <button class="sub-pill" data-bstyle="gradient" type="button">Gradient</button>
+            </div>
+
+            <div class="ctl-row">
+              <div class="ctl-label"><span>Card &amp; Border Corner Radius</span><b id="val-border-radius">16%</b></div>
+              <div class="m3-slider"><div class="m3-track-active"></div><div class="m3-track-inactive"></div><div class="m3-thumb"></div>
+                <input id="rng-border-radius" type="range" min="0" max="50" value="16">
+              </div>
+            </div>
+
+            <div class="ctl-row">
+              <div class="ctl-label"><span>Border Thickness</span><b id="val-border-width">1.2</b></div>
+              <div class="m3-slider"><div class="m3-track-active"></div><div class="m3-track-inactive"></div><div class="m3-thumb"></div>
+                <input id="rng-border-width" type="range" min="0" max="30" value="12">
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 3: CENTER LOGO, CATEGORIZED BROWSER POPUP & PHOTO MASK -->
+          <div class="tab-panel" id="panel-logo">
+            <div class="sec-title">
+              <span>Center Logo or Masked Photo</span>
+              <span class="badge" id="active-icon-badge">None</span>
+            </div>
+
+            <div class="logo-action-row">
+              <label class="upload-drop">
+                <svg viewBox="0 0 24 24"><path d="M11 16V7.85l-2.6 2.6L7 9l5-5 5 5-1.4 1.45-2.6-2.6V16h-2Zm-5 4a2 2 0 0 1-2-2v-3h2v3h12v-3h2v3a2 2 0 0 1-2 2H6Z"/></svg>
+                <span>Upload Photo</span>
+                <input type="file" id="logo-upload" accept="image/*">
+              </label>
+              <button class="btn btn-fill" id="open-logo-browser" type="button">
+                <svg viewBox="0 0 24 24"><path d="M4 4h7v7H4V4Zm9 0h7v7h-7V4ZM4 13h7v7H4v-7Zm9 0h7v7h-7v-7Z"/></svg>
+                Browse Logos
+              </button>
+            </div>
+
+            <!-- Active Selected Logo/Photo Pill -->
+            <div class="active-logo-bar" id="active-logo-bar">
+              <div class="active-logo-info">
+                <span class="active-logo-thumb" id="active-logo-thumb"></span>
+                <span id="active-logo-name">No logo selected</span>
+              </div>
+              <button class="pill-mini-btn" id="btn-remove-icon" type="button" style="background:var(--ter-c);color:var(--on-ter-c)">Remove</button>
+            </div>
+
+            <!-- Upload Display Mode (Only when user uploaded a photo/logo) -->
+            <div class="ctl-row inline" id="upload-mode-row" style="display:none">
+              <span style="font-size:0.84rem">Uploaded Image Style</span>
+              <div class="sub-pills">
+                <button class="sub-pill is-active" data-upmode="photo" type="button">Funky Mask</button>
+                <button class="sub-pill" data-upmode="logo" type="button">Simple Logo</button>
+              </div>
+            </div>
+
+            <!-- Quick Search Bar (Fixed single-letter & prefix search!) -->
+            <div class="search-pill">
+              <svg viewBox="0 0 24 24"><path d="M10.5 3a7.5 7.5 0 1 0 4.6 13.4l4.2 4.2a1 1 0 0 0 1.4-1.4l-4.2-4.2A7.5 7.5 0 0 0 10.5 3Zm0 2a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11Z"/></svg>
+              <input id="icon-search" type="search" placeholder="Search logos (try 'd' for Discord, Dribbble...)">
+            </div>
+
+            <div class="icon-grid" id="icon-grid"></div>
+
+            <div class="ctl-row inline">
+              <span style="font-size:0.84rem">Show Funky Shape Frame Behind Logo</span>
+              <button class="m3-switch" id="sw-badge-bg" type="button" role="switch" aria-checked="true"></button>
+            </div>
+
+            <div class="sec-title">
+              <span>Funky Mask / Badge Shape (35 Shapes)</span>
+              <span class="badge" id="badge-shape-label">4-sided cookie</span>
+            </div>
+            <div class="shape-grid" id="badge-shapes-grid"></div>
+
+            <div class="ctl-row">
+              <div class="ctl-label"><span>Logo / Mask Size</span><b id="val-logo-size">22%</b></div>
+              <div class="m3-slider"><div class="m3-track-active"></div><div class="m3-track-inactive"></div><div class="m3-thumb"></div>
+                <input id="rng-logo-size" type="range" min="14" max="30" value="22">
+              </div>
+            </div>
+
+            <div class="ctl-row">
+              <div class="ctl-label"><span>Safe Clear Margin (No-Touch Zone)</span><b id="val-logo-pad">1.2</b></div>
+              <div class="m3-slider"><div class="m3-track-active"></div><div class="m3-track-inactive"></div><div class="m3-thumb"></div>
+                <input id="rng-logo-pad" type="range" min="6" max="24" value="12">
+              </div>
+            </div>
+
+            <div class="ctl-row">
+              <div class="ctl-label"><span>Badge / Mask Rotation Angle</span><b id="val-badge-rot">0°</b></div>
+              <div class="m3-slider"><div class="m3-track-active"></div><div class="m3-track-inactive"></div><div class="m3-thumb"></div>
+                <input id="rng-badge-rot" type="range" min="0" max="360" value="0">
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 4: MATERIAL YOU DYNAMIC COLORS & PER-ELEMENT WHEEL POPUP -->
+          <div class="tab-panel" id="panel-colors">
+            <div class="sec-title">
+              <span>Material You Dynamic Theme</span>
+              <span class="badge" id="editing-mode-badge">Editing Light QR</span>
+            </div>
+
+            <div class="theme-seed-card">
+              <div class="seed-row">
+                <button class="seed-pill-trigger color-chip" id="seed-wheel-trigger" type="button">
+                  <span class="color-dot" id="dot-seed" style="background:#78527c"></span>
+                  <span class="color-meta">
+                    <strong>Seed Color Wheel</strong>
+                    <small id="lbl-seed">#78527C</small>
+                  </span>
+                </button>
+                <button class="pill-mini-btn" id="apply-m3-to-qr" type="button">Sync QR</button>
+              </div>
+              <div class="m3-palette-strip" id="m3-palette-strip"></div>
+              <div class="swatch-row" id="m3-seed-presets"></div>
+            </div>
+
+            <div class="sec-title" style="margin-top:2px">
+              <span>Tap Any Element to Pick Custom Color</span>
+              <span class="badge">Color Wheel</span>
+            </div>
+
+            <div class="ctl-row inline">
+              <span style="font-size:0.84rem">Use Gradient on Dots</span>
+              <button class="m3-switch" id="sw-gradient" type="button" role="switch" aria-checked="true"></button>
+            </div>
+
+            <div class="color-grid" id="element-color-grid">
+              <button class="color-chip" data-color-key="fg1" data-color-title="Dot Primary Color" type="button">
+                <span class="color-dot" id="dot-fg1"></span>
+                <span class="color-meta"><strong>Dot Color 1</strong><small id="lbl-fg1">#78527C</small></span>
+              </button>
+              <button class="color-chip" id="wrap-fg2" data-color-key="fg2" data-color-title="Dot Gradient Color 2" type="button">
+                <span class="color-dot" id="dot-fg2"></span>
+                <span class="color-meta"><strong>Dot Color 2</strong><small id="lbl-fg2">#3F5C96</small></span>
+              </button>
+              <button class="color-chip" data-color-key="cornerOuterColor" data-color-title="Corner Outer Box Color" type="button">
+                <span class="color-dot" id="dot-cornerOuterColor"></span>
+                <span class="color-meta"><strong>Corner Box</strong><small id="lbl-cornerOuterColor">#78527C</small></span>
+              </button>
+              <button class="color-chip" data-color-key="cornerInnerColor" data-color-title="Corner Inner Eye Color" type="button">
+                <span class="color-dot" id="dot-cornerInnerColor"></span>
+                <span class="color-meta"><strong>Inner Eye</strong><small id="lbl-cornerInnerColor">#5D3862</small></span>
+              </button>
+              <button class="color-chip" data-color-key="borderColor" data-color-title="Outer Border Color" type="button">
+                <span class="color-dot" id="dot-borderColor"></span>
+                <span class="color-meta"><strong>Outer Border</strong><small id="lbl-borderColor">#78527C</small></span>
+              </button>
+              <button class="color-chip" data-color-key="bg" data-color-title="QR Background Color" type="button">
+                <span class="color-dot" id="dot-bg"></span>
+                <span class="color-meta"><strong>Background</strong><small id="lbl-bg">#FFFFFF</small></span>
+              </button>
+              <button class="color-chip" data-color-key="iconFg" data-color-title="Center Logo Color" type="button">
+                <span class="color-dot" id="dot-iconFg"></span>
+                <span class="color-meta"><strong>Center Logo</strong><small id="lbl-iconFg">#5D3862</small></span>
+              </button>
+              <button class="color-chip" data-color-key="iconBg" data-color-title="Logo Badge Shape Color" type="button">
+                <span class="color-dot" id="dot-iconBg"></span>
+                <span class="color-meta"><strong>Logo Badge</strong><small id="lbl-iconBg">#F5C5F7</small></span>
+              </button>
+            </div>
+
+            <div class="ctl-row inline">
+              <span style="font-size:0.84rem">Separate Corner Box Colors</span>
+              <button class="m3-switch" id="sw-corner-color" type="button" role="switch" aria-checked="true"></button>
+            </div>
+
+            <div class="ctl-row inline">
+              <span style="font-size:0.84rem">Transparent Background</span>
+              <button class="m3-switch" id="sw-transparent" type="button" role="switch" aria-checked="false"></button>
+            </div>
+
+            <div class="ctl-row" id="wrap-grad-angle">
+              <div class="ctl-label"><span>Gradient Angle</span><b id="val-grad-angle">135°</b></div>
+              <div class="m3-slider"><div class="m3-track-active"></div><div class="m3-track-inactive"></div><div class="m3-thumb"></div>
+                <input id="rng-grad-angle" type="range" min="0" max="360" value="135">
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 5: EXTRA SETTINGS -->
+          <div class="tab-panel" id="panel-more">
+            <div class="sec-title"><span>Error Correction Level</span></div>
+            <div class="sub-pills" id="ec-pills">
+              <button class="sub-pill" data-ec="L" type="button">L (7%)</button>
+              <button class="sub-pill" data-ec="M" type="button">M (15%)</button>
+              <button class="sub-pill" data-ec="Q" type="button">Q (25%)</button>
+              <button class="sub-pill is-active" data-ec="H" type="button">H (30% Best)</button>
+            </div>
+
+            <div class="ctl-row">
+              <div class="ctl-label"><span>Quiet Zone Margin</span><b id="val-margin">2</b></div>
+              <div class="m3-slider"><div class="m3-track-active"></div><div class="m3-track-inactive"></div><div class="m3-thumb"></div>
+                <input id="rng-margin" type="range" min="1" max="6" value="2">
+              </div>
+            </div>
+
+            <div class="sec-title"><span>Export PNG Resolution</span></div>
+            <div class="sub-pills" id="res-pills">
+              <button class="sub-pill" data-res="512" type="button">512px</button>
+              <button class="sub-pill is-active" data-res="1024" type="button">1024px (HD)</button>
+              <button class="sub-pill" data-res="2048" type="button">2048px (4K)</button>
+            </div>
+
+            <button class="btn btn-ter" id="btn-reset" type="button" style="width:100%">Reset All Styles to Default</button>
+          </div>
+        </section>
       </div>
-    </section>
+    </div>
   </div>
 
-  <!-- BOUNCY SPRING-PHYSICS COLOR WHEEL POPUP DIALOG -->
+  <!-- BOUNCY COLOR WHEEL POPUP DIALOG -->
   <dialog class="m3-dialog" id="color-dlg" aria-labelledby="color-dlg-title">
     <div class="dlg-inner">
       <div class="dlg-head">
@@ -1281,26 +1336,36 @@
           <svg viewBox="0 0 24 24"><path d="M18.3 5.71a1.1 1.1 0 0 0-1.56 0L12 10.45 7.26 5.71a1.1 1.1 0 0 0-1.56 1.56L10.45 12l-4.74 4.74a1.1 1.1 0 1 0 1.56 1.56L12 13.55l4.74 4.74a1.1 1.1 0 0 0 1.56-1.56L13.55 12l4.74-4.74a1.1 1.1 0 0 0 0-1.55Z"/></svg>
         </button>
       </div>
-
       <div class="wheel-stage" id="wheel-stage">
         <canvas id="color-wheel-canvas" width="240" height="240"></canvas>
         <div class="wheel-thumb" id="wheel-thumb"></div>
       </div>
-
       <div class="ctl-row">
         <div class="ctl-label"><span>Lightness / Shade</span><b id="val-wheel-light">48%</b></div>
         <div class="m3-slider"><div class="m3-track-active"></div><div class="m3-track-inactive"></div><div class="m3-thumb"></div>
           <input id="rng-wheel-light" type="range" min="6" max="98" value="48">
         </div>
       </div>
-
       <div class="dlg-hex-row">
         <span class="color-dot" id="dlg-preview-dot"></span>
         <input type="text" id="dlg-hex-input" value="#78527C" maxlength="7" aria-label="Hex color">
         <button class="pill-mini-btn" id="dlg-done-btn" type="button">Done</button>
       </div>
-
       <div class="swatch-row" id="dlg-quick-swatches"></div>
+    </div>
+  </dialog>
+
+  <!-- BOUNCY CATEGORIZED LOGO BROWSER POPUP DIALOG -->
+  <dialog class="m3-dialog wide" id="logo-browser-dlg" aria-labelledby="logo-browser-title">
+    <div class="dlg-inner">
+      <div class="dlg-head">
+        <h3 id="logo-browser-title">Browse Logos by Category</h3>
+        <button class="dlg-close" id="close-logo-browser" type="button" aria-label="Close">
+          <svg viewBox="0 0 24 24"><path d="M18.3 5.71a1.1 1.1 0 0 0-1.56 0L12 10.45 7.26 5.71a1.1 1.1 0 0 0-1.56 1.56L10.45 12l-4.74 4.74a1.1 1.1 0 1 0 1.56 1.56L12 13.55l4.74 4.74a1.1 1.1 0 0 0 1.56-1.56L13.55 12l4.74-4.74a1.1 1.1 0 0 0 0-1.55Z"/></svg>
+        </button>
+      </div>
+      <div class="sub-pills" id="browser-cat-pills"></div>
+      <div class="logo-browser-body" id="logo-browser-body"></div>
     </div>
   </dialog>
 
@@ -1314,11 +1379,11 @@
       const vibe = (p) => { if (canVibrate && !reduceMotion) { try { navigator.vibrate(p); } catch {} } };
 
       /* =====================================================================
-         1. SUB-STEPPED MATERIAL 3 EXPRESSIVE SPRING PHYSICS (From Portfolio)
+         1. SUB-STEPPED MATERIAL 3 EXPRESSIVE SPRING PHYSICS
          ===================================================================== */
       const PILL_SEL = '.btn:not(.sq), .tab-pill, .sub-pill, .pill-mini-btn:not(.ghost), .seg-btn, .color-chip, .upload-drop';
       const CIRCLE_SEL = '.ic-btn, .btn.sq, .pill-mini-btn.ghost, .dlg-close';
-      const CARD_SEL = '.shape-item, .icon-card';
+      const CARD_SEL = '.shape-item, .icon-card, .layout-card';
       const SPRING_SEL = `${PILL_SEL}, ${CIRCLE_SEL}, ${CARD_SEL}`;
       const springMap = new WeakMap();
       let sizeEpoch = 0;
@@ -1327,17 +1392,9 @@
       function getSpring(el) {
         let st = springMap.get(el);
         if (!st) {
-          const isCircle = el.matches(CIRCLE_SEL);
-          const isCard = el.matches(CARD_SEL);
+          const isCircle = el.matches(CIRCLE_SEL), isCard = el.matches(CARD_SEL);
           const restR = isCard ? 18 : Math.max(16, Math.round((el.offsetHeight || (isCircle ? 44 : 46)) / 2));
-          st = {
-            isCircle, isCard, restR, epoch: sizeEpoch,
-            r: restR, vr: 0, targetR: restR,
-            sx: 1, vsx: 0, targetSx: 1,
-            sy: 1, vsy: 0, targetSy: 1,
-            raf: 0, last: 0, holdTimer: 0, pressedAt: 0,
-            hovered: false, pressed: false
-          };
+          st = { isCircle, isCard, restR, epoch: sizeEpoch, r: restR, vr: 0, targetR: restR, sx: 1, vsx: 0, targetSx: 1, sy: 1, vsy: 0, targetSy: 1, raf: 0, last: 0, holdTimer: 0, pressedAt: 0, hovered: false, pressed: false };
           springMap.set(el, st);
         } else if (st.epoch !== sizeEpoch && !st.isCard) {
           st.restR = Math.max(16, Math.round((el.offsetHeight || (st.isCircle ? 44 : 46)) / 2));
@@ -1348,10 +1405,9 @@
 
       function runSpring(el, st) {
         if (reduceMotion) {
-          st.r = st.targetR; st.sx = st.targetSx; st.sy = st.targetSy;
-          st.vr = st.vsx = st.vsy = 0;
-          if (!st.isCard) el.style.borderRadius = `${st.r.toFixed(2)}px`;
-          el.style.transform = (st.sx === 1 && st.sy === 1) ? '' : `scale3d(${st.sx.toFixed(4)}, ${st.sy.toFixed(4)}, 1)`;
+          st.r = st.targetR; st.sx = st.targetSx; st.sy = st.targetSy; st.vr = st.vsx = st.vsy = 0;
+          if (!st.isCard) el.style.borderRadius = '';
+          el.style.transform = (st.sx === 1 && st.sy === 1) ? '' : `scale3d(${st.sx.toFixed(4)},${st.sy.toFixed(4)},1)`;
           return;
         }
         if (st.raf) return;
@@ -1363,32 +1419,21 @@
           const kR = st.pressed ? 210 : 155, dR = st.pressed ? 16.5 : 13.5;
           const kS = st.pressed ? 245 : 185, dS = st.pressed ? 16.5 : 11.2;
           while (frameDt > 0) {
-            const dt = Math.min(0.004, frameDt);
-            frameDt -= dt;
-            if (!st.isCard) {
-              st.vr += ((st.targetR - st.r) * kR - st.vr * dR) * dt;
-              st.r += st.vr * dt;
-            }
-            st.vsx += ((st.targetSx - st.sx) * kS - st.vsx * dS) * dt;
-            st.sx += st.vsx * dt;
-            st.vsy += ((st.targetSy - st.sy) * kS - st.vsy * dS) * dt;
-            st.sy += st.vsy * dt;
+            const dt = Math.min(0.004, frameDt); frameDt -= dt;
+            if (!st.isCard) { st.vr += ((st.targetR - st.r) * kR - st.vr * dR) * dt; st.r += st.vr * dt; }
+            st.vsx += ((st.targetSx - st.sx) * kS - st.vsx * dS) * dt; st.sx += st.vsx * dt;
+            st.vsy += ((st.targetSy - st.sy) * kS - st.vsy * dS) * dt; st.sy += st.vsy * dt;
           }
           if (!st.isCard) el.style.borderRadius = `${Math.max(8, Math.min(st.restR + 2, st.r)).toFixed(2)}px`;
-          el.style.transform = `scale3d(${st.sx.toFixed(4)}, ${st.sy.toFixed(4)}, 1)`;
+          el.style.transform = `scale3d(${st.sx.toFixed(4)},${st.sy.toFixed(4)},1)`;
           const doneR = st.isCard || (Math.abs(st.targetR - st.r) < 0.05 && Math.abs(st.vr) < 0.25);
           const doneX = Math.abs(st.targetSx - st.sx) < 0.0005 && Math.abs(st.vsx) < 0.006;
           const doneY = Math.abs(st.targetSy - st.sy) < 0.0005 && Math.abs(st.vsy) < 0.006;
           if (doneR && doneX && doneY) {
-            st.r = st.targetR; st.sx = st.targetSx; st.sy = st.targetSy;
-            st.vr = st.vsx = st.vsy = 0;
+            st.r = st.targetR; st.sx = st.targetSx; st.sy = st.targetSy; st.vr = st.vsx = st.vsy = 0;
             if (!st.isCard) el.style.borderRadius = '';
-            el.style.transform = '';
-            el.style.willChange = '';
-            st.raf = 0;
-          } else {
-            st.raf = requestAnimationFrame(step);
-          }
+            el.style.transform = ''; el.style.willChange = ''; st.raf = 0;
+          } else st.raf = requestAnimationFrame(step);
         };
         st.raf = requestAnimationFrame(step);
       }
@@ -1396,18 +1441,14 @@
       function syncSpringTarget(el) {
         const st = getSpring(el);
         if (st.isCard) {
-          st.targetSx = st.pressed ? 0.91 : (st.hovered ? 1.03 : 1);
-          st.targetSy = st.pressed ? 0.91 : (st.hovered ? 1.03 : 1);
+          st.targetSx = st.pressed ? 0.90 : (st.hovered ? 1.035 : 1);
+          st.targetSy = st.pressed ? 0.90 : (st.hovered ? 1.035 : 1);
         } else if (st.pressed) {
-          st.targetR = st.isCircle ? 11 : 11;
-          st.targetSx = st.isCircle ? 0.90 : 0.958;
-          st.targetSy = st.isCircle ? 0.90 : 0.928;
+          st.targetR = 11; st.targetSx = st.isCircle ? 0.90 : 0.958; st.targetSy = st.isCircle ? 0.90 : 0.928;
         } else if (st.hovered) {
-          st.targetR = st.isCircle ? 16 : 18;
-          st.targetSx = 1.015; st.targetSy = 1.015;
+          st.targetR = st.isCircle ? 16 : 18; st.targetSx = 1.015; st.targetSy = 1.015;
         } else {
-          st.targetR = st.restR;
-          st.targetSx = 1; st.targetSy = 1;
+          st.targetR = st.restR; st.targetSx = 1; st.targetSy = 1;
         }
         runSpring(el, st);
       }
@@ -1415,61 +1456,51 @@
       let activeSpringEl = null;
       function releaseActive(immediate = false) {
         if (!activeSpringEl) return;
-        const el = activeSpringEl;
-        activeSpringEl = null;
+        const el = activeSpringEl; activeSpringEl = null;
         const st = getSpring(el);
         const minHold = immediate ? 0 : Math.max(0, 120 - (performance.now() - st.pressedAt));
         clearTimeout(st.holdTimer);
         const finish = () => {
           st.pressed = false;
-          if (!reduceMotion) { st.vsx += st.isCard ? 0.22 : 0.28; st.vsy += st.isCard ? 0.24 : 0.34; }
+          if (!reduceMotion) { st.vsx += st.isCard ? 0.24 : 0.28; st.vsy += st.isCard ? 0.26 : 0.34; }
           syncSpringTarget(el);
         };
-        if (minHold > 0) st.holdTimer = setTimeout(finish, minHold);
-        else finish();
+        if (minHold > 0) st.holdTimer = setTimeout(finish, minHold); else finish();
       }
 
       document.addEventListener('pointerdown', (e) => {
         const el = e.target.closest?.(SPRING_SEL);
         if (!el) return;
-        releaseActive(true);
-        activeSpringEl = el;
-        const st = getSpring(el);
-        clearTimeout(st.holdTimer);
-        st.pressed = true;
-        st.pressedAt = performance.now();
-        syncSpringTarget(el);
+        releaseActive(true); activeSpringEl = el;
+        const st = getSpring(el); clearTimeout(st.holdTimer);
+        st.pressed = true; st.pressedAt = performance.now(); syncSpringTarget(el);
       }, { passive: true });
       document.addEventListener('pointerover', (e) => {
         if (e.pointerType !== 'mouse') return;
         const el = e.target.closest?.(SPRING_SEL);
         if (!el) return;
-        const st = getSpring(el);
-        if (!st.hovered) { st.hovered = true; syncSpringTarget(el); }
+        const st = getSpring(el); if (!st.hovered) { st.hovered = true; syncSpringTarget(el); }
       });
       document.addEventListener('pointerout', (e) => {
         if (e.pointerType !== 'mouse') return;
         const el = e.target.closest?.(SPRING_SEL);
         if (!el || (e.relatedTarget && el.contains(e.relatedTarget))) return;
-        const st = getSpring(el);
-        if (st.hovered) { st.hovered = false; syncSpringTarget(el); }
+        const st = getSpring(el); if (st.hovered) { st.hovered = false; syncSpringTarget(el); }
       });
       ['pointerup', 'pointercancel'].forEach(ev => window.addEventListener(ev, () => releaseActive(false), { passive: true }));
       window.addEventListener('scroll', () => releaseActive(true), { passive: true });
 
       /* =====================================================================
-         2. TRUE M3 ROUNDED-TRACK SLIDERS + HAPTICS (From Portfolio)
+         2. TRUE M3 ROUNDED-TRACK SLIDERS + HAPTICS
          ===================================================================== */
       function paintM3Slider(input) {
         const wrap = input.closest('.m3-slider');
         if (!wrap) return;
         const min = parseFloat(input.min || '0'), max = parseFloat(input.max || '100'), val = parseFloat(input.value || '0');
         const pct = Math.max(0, Math.min(100, ((val - min) / Math.max(1e-6, max - min)) * 100));
-        const act = wrap.querySelector('.m3-track-active');
-        const inact = wrap.querySelector('.m3-track-inactive');
-        const thumb = wrap.querySelector('.m3-thumb');
-        if (act) act.style.width = `max(0px, calc(${pct}% - 7px))`;
-        if (inact) inact.style.width = `max(0px, calc(${100 - pct}% - 7px))`;
+        const act = wrap.querySelector('.m3-track-active'), inact = wrap.querySelector('.m3-track-inactive'), thumb = wrap.querySelector('.m3-thumb');
+        if (act) act.style.width = pct < 2 ? '0px' : `calc(${pct}% - 6px)`;
+        if (inact) inact.style.width = pct > 98 ? '0px' : `calc(${100 - pct}% - 6px)`;
         if (thumb) thumb.style.left = `${pct}%`;
       }
 
@@ -1480,8 +1511,7 @@
         inp.addEventListener('input', () => {
           paintM3Slider(inp);
           const min = parseFloat(inp.min || '0'), max = parseFloat(inp.max || '100'), val = parseFloat(inp.value || '0');
-          const notch = Math.round(((val - min) / Math.max(1e-6, max - min)) * 20);
-          const now = performance.now();
+          const notch = Math.round(((val - min) / Math.max(1e-6, max - min)) * 20), now = performance.now();
           if (val <= min || val >= max) { if (notch !== lastNotch) { vibe([14, 16, 6]); lastNotch = notch; lastTick = now; } }
           else if (notch !== lastNotch && now - lastTick > 28) { vibe(5); lastNotch = notch; lastTick = now; }
         });
@@ -1491,14 +1521,12 @@
       });
 
       /* =====================================================================
-         3. MATERIAL YOU COLOR ENGINE (HSL Tonal Palette)
+         3. MATERIAL YOU COLOR ENGINE
          ===================================================================== */
       function hexToHsl(hex) {
         hex = (hex || '#78527c').replace('#', '');
         if (hex.length === 3) hex = hex.replace(/./g, '$&$&');
-        const r = parseInt(hex.slice(0, 2), 16) / 255;
-        const g = parseInt(hex.slice(2, 4), 16) / 255;
-        const b = parseInt(hex.slice(4, 6), 16) / 255;
+        const r = parseInt(hex.slice(0, 2), 16) / 255, g = parseInt(hex.slice(2, 4), 16) / 255, b = parseInt(hex.slice(4, 6), 16) / 255;
         const max = Math.max(r, g, b), min = Math.min(r, g, b);
         let h = 0, s = 0, l = (max + min) / 2;
         if (max !== min) {
@@ -1516,76 +1544,48 @@
 
       function hslToHex(h, s, l) {
         h = ((h % 360) + 360) % 360;
-        s = Math.max(0, Math.min(100, s)) / 100;
-        l = Math.max(0, Math.min(100, l)) / 100;
-        const c = (1 - Math.abs(2 * l - 1)) * s;
-        const x = c * (1 - Math.abs(((h / 60) % 2) - 1));
-        const m = l - c / 2;
+        s = Math.max(0, Math.min(100, s)) / 100; l = Math.max(0, Math.min(100, l)) / 100;
+        const c = (1 - Math.abs(2 * l - 1)) * s, x = c * (1 - Math.abs(((h / 60) % 2) - 1)), m = l - c / 2;
         let r = 0, g = 0, b = 0;
-        if (h < 60)      { r = c; g = x; b = 0; }
-        else if (h < 120){ r = x; g = c; b = 0; }
-        else if (h < 180){ r = 0; g = c; b = x; }
-        else if (h < 240){ r = 0; g = x; b = c; }
-        else if (h < 300){ r = x; g = 0; b = c; }
-        else             { r = c; g = 0; b = x; }
+        if (h < 60) { r = c; g = x; } else if (h < 120) { r = x; g = c; }
+        else if (h < 180) { g = c; b = x; } else if (h < 240) { g = x; b = c; }
+        else if (h < 300) { r = x; b = c; } else { r = c; b = x; }
         const toHex = v => Math.round((v + m) * 255).toString(16).padStart(2, '0');
         return `#${toHex(r)}${toHex(g)}${toHex(b)}`;
       }
 
       function generateMaterialYouTokens(seedHex, isDark) {
         const [h, rawS] = hexToHsl(seedHex);
-        const s = Math.max(24, Math.min(74, rawS));
-        const terH = (h + 52) % 360;
-        const secS = Math.max(14, s * 0.48);
-        const neuS = Math.min(16, s * 0.24);
+        const s = Math.max(24, Math.min(74, rawS)), terH = (h + 52) % 360, secS = Math.max(14, s * 0.48), neuS = Math.min(16, s * 0.24);
         if (!isDark) {
           return {
-            bg: hslToHex(h, neuS, 98),
-            ink: hslToHex(h, neuS * 0.9, 17),
-            inkMuted: hslToHex(h, neuS * 0.7, 38),
-            surfLow: hslToHex(h, neuS * 1.1, 95.5),
-            surf: hslToHex(h, neuS * 1.15, 93.5),
-            surfHigh: hslToHex(h, neuS * 1.15, 90.5),
-            surfHighest: hslToHex(h, neuS * 1.15, 87),
-            line: hslToHex(h, neuS * 0.7, 48),
-            lineSoft: hslToHex(h, neuS * 0.8, 76),
-            pri: hslToHex(h, s, 39),
-            onPri: '#ffffff',
-            priC: hslToHex(h, Math.min(82, s * 1.15), 88),
-            onPriC: hslToHex(h, s, 22),
-            secC: hslToHex(h, secS * 1.15, 89),
-            onSecC: hslToHex(h, secS, 26),
-            terC: hslToHex(terH, Math.min(75, s), 88),
-            onTerC: hslToHex(terH, s * 0.9, 25),
+            bg: hslToHex(h, neuS, 98), ink: hslToHex(h, neuS * 0.9, 17), inkMuted: hslToHex(h, neuS * 0.7, 38),
+            surfLow: hslToHex(h, neuS * 1.1, 95.5), surf: hslToHex(h, neuS * 1.15, 93.5),
+            surfHigh: hslToHex(h, neuS * 1.15, 90.5), surfHighest: hslToHex(h, neuS * 1.15, 87),
+            line: hslToHex(h, neuS * 0.7, 48), lineSoft: hslToHex(h, neuS * 0.8, 76),
+            pri: hslToHex(h, s, 39), onPri: '#ffffff', priC: hslToHex(h, Math.min(82, s * 1.15), 88), onPriC: hslToHex(h, s, 22),
+            secC: hslToHex(h, secS * 1.15, 89), onSecC: hslToHex(h, secS, 26),
+            terC: hslToHex(terH, Math.min(75, s), 88), onTerC: hslToHex(terH, s * 0.9, 25),
             qrAccent2: hslToHex((h + 38) % 360, s, 40)
           };
         }
         return {
-          bg: hslToHex(h, neuS, 7.5),
-          ink: hslToHex(h, neuS * 0.9, 91),
-          inkMuted: hslToHex(h, neuS * 0.7, 70),
-          surfLow: hslToHex(h, neuS * 1.1, 10.5),
-          surf: hslToHex(h, neuS * 1.1, 13),
-          surfHigh: hslToHex(h, neuS * 1.1, 16.5),
-          surfHighest: hslToHex(h, neuS * 1.1, 20.5),
-          line: hslToHex(h, neuS * 0.7, 52),
-          lineSoft: hslToHex(h, neuS * 0.8, 30),
-          pri: hslToHex(h, Math.min(78, s * 1.08), 80),
-          onPri: hslToHex(h, s, 20),
-          priC: hslToHex(h, s * 0.85, 30),
-          onPriC: hslToHex(h, Math.min(82, s * 1.1), 90),
-          secC: hslToHex(h, secS, 24),
-          onSecC: hslToHex(h, secS, 86),
-          terC: hslToHex(terH, s * 0.75, 29),
-          onTerC: hslToHex(terH, Math.min(78, s), 90),
+          bg: hslToHex(h, neuS, 7.5), ink: hslToHex(h, neuS * 0.9, 91), inkMuted: hslToHex(h, neuS * 0.7, 70),
+          surfLow: hslToHex(h, neuS * 1.1, 10.5), surf: hslToHex(h, neuS * 1.1, 13),
+          surfHigh: hslToHex(h, neuS * 1.1, 16.5), surfHighest: hslToHex(h, neuS * 1.1, 20.5),
+          line: hslToHex(h, neuS * 0.7, 52), lineSoft: hslToHex(h, neuS * 0.8, 30),
+          pri: hslToHex(h, Math.min(78, s * 1.08), 80), onPri: hslToHex(h, s, 20),
+          priC: hslToHex(h, s * 0.85, 30), onPriC: hslToHex(h, Math.min(82, s * 1.1), 90),
+          secC: hslToHex(h, secS, 24), onSecC: hslToHex(h, secS, 86),
+          terC: hslToHex(terH, s * 0.75, 29), onTerC: hslToHex(terH, Math.min(78, s), 90),
           qrAccent2: hslToHex((h + 38) % 360, Math.min(78, s), 76)
         };
       }
 
       /* =====================================================================
-         4. 35 MATERIAL 3 EXPRESSIVE FUNKY SHAPES
+         4. EXACT 35 GOOGLE MATERIAL 3 EXPRESSIVE SHAPES (Normalized [-1, 1])
          ===================================================================== */
-      function polarPath(fn, pts = 48, scale = 0.94) {
+      function polarPath(fn, pts = 64, scale = 0.95) {
         const coords = [];
         for (let i = 0; i < pts; i++) {
           const t = (Math.PI * 2 * i) / pts;
@@ -1602,179 +1602,240 @@
         return d + 'Z';
       }
 
-      const wave = (lobes, amp, phase = Math.PI / 2) => polarPath(t => (1 + amp * Math.cos(lobes * (t + phase))) / (1 + amp), 48, 0.96);
-      const star = (pts, inner) => {
+      const wave = (lobes, amp, phase = Math.PI / 2, pts = 64) =>
+        polarPath(t => (1 + amp * Math.cos(lobes * (t + phase))) / (1 + amp), pts, 0.96);
+
+      const sharpStar = (pts, inner) => {
         const c = [];
         for (let i = 0; i < pts * 2; i++) {
           const a = (Math.PI * i) / pts - Math.PI / 2;
-          const r = i % 2 === 0 ? 0.96 : inner;
+          const r = i % 2 === 0 ? 0.97 : inner;
           c.push([r * Math.cos(a), r * Math.sin(a)]);
         }
         return 'M' + c.map(p => `${p[0].toFixed(3)},${p[1].toFixed(3)}`).join('L') + 'Z';
       };
-      const softPoly = (n, round = 0.12, rot = -Math.PI / 2) => polarPath(t => {
+
+      const softPoly = (n, round = 0.14, rot = -Math.PI / 2) => polarPath(t => {
         const sector = (2 * Math.PI) / n;
         const a = (((t - rot) % sector) + sector) % sector - sector / 2;
         return (Math.cos(sector / 2) / Math.cos(a)) * (1 - round) + round;
-      }, 48, 0.92);
-      const superEllipse = (p) => polarPath(t => 1 / Math.pow(Math.pow(Math.abs(Math.cos(t)), p) + Math.pow(Math.abs(Math.sin(t)), p), 1 / p), 40, 0.94);
+      }, 64, 0.93);
 
       function roundedRectPath(x, y, w, h, r) {
         r = Math.max(0, Math.min(r, Math.min(w, h) / 2));
-        if (r <= 0.001) return `M${x},${y} h${w} v${h} h-${w} z`;
+        if (r <= 0.001) return `M${x.toFixed(3)},${y.toFixed(3)} h${w.toFixed(3)} v${h.toFixed(3)} h${(-w).toFixed(3)} z`;
         return `M${(x + r).toFixed(3)},${y.toFixed(3)} h${(w - 2 * r).toFixed(3)} ` +
                `a${r.toFixed(3)},${r.toFixed(3)} 0 0 1 ${r.toFixed(3)},${r.toFixed(3)} ` +
-               `v${(h - 2 * r).toFixed(3)} a${r.toFixed(3)},${r.toFixed(3)} 0 0 1 -${r.toFixed(3)},${r.toFixed(3)} ` +
-               `h-${(w - 2 * r).toFixed(3)} a${r.toFixed(3)},${r.toFixed(3)} 0 0 1 -${r.toFixed(3)},-${r.toFixed(3)} ` +
-               `v-${(h - 2 * r).toFixed(3)} a${r.toFixed(3)},${r.toFixed(3)} 0 0 1 ${r.toFixed(3)},-${r.toFixed(3)} z`;
+               `v${(h - 2 * r).toFixed(3)} a${r.toFixed(3)},${r.toFixed(3)} 0 0 1 ${(-r).toFixed(3)},${r.toFixed(3)} ` +
+               `h${(-(w - 2 * r)).toFixed(3)} a${r.toFixed(3)},${r.toFixed(3)} 0 0 1 ${(-r).toFixed(3)},${(-r).toFixed(3)} ` +
+               `v${(-(h - 2 * r)).toFixed(3)} a${r.toFixed(3)},${r.toFixed(3)} 0 0 1 ${r.toFixed(3)},${(-r).toFixed(3)} z`;
       }
 
+      function rotatedPath(d, deg) {
+        const rad = (deg * Math.PI) / 180, cs = Math.cos(rad), sn = Math.sin(rad);
+        return d;
+      }
+
+      // Helper: tilted ellipse / pill via polar
+      const tiltedOval = (rx, ry, deg) => {
+        const rad = (deg * Math.PI) / 180, cs = Math.cos(rad), sn = Math.sin(rad);
+        const pts = 48, coords = [];
+        for (let i = 0; i < pts; i++) {
+          const t = (Math.PI * 2 * i) / pts;
+          const lx = rx * Math.cos(t), ly = ry * Math.sin(t);
+          coords.push([lx * cs - ly * sn, lx * sn + ly * cs]);
+        }
+        return 'M' + coords.map(p => `${p[0].toFixed(3)},${p[1].toFixed(3)}`).join('L') + 'Z';
+      };
+
+      const tiltedPill = (w, h, deg) => {
+        const rad = (deg * Math.PI) / 180, cs = Math.cos(rad), sn = Math.sin(rad);
+        const r = h / 2, half = w / 2 - r, pts = 24, coords = [];
+        for (let i = 0; i <= pts; i++) {
+          const a = -Math.PI / 2 + (Math.PI * i) / pts;
+          const lx = half + r * Math.cos(a), ly = r * Math.sin(a);
+          coords.push([lx * cs - ly * sn, lx * sn + ly * cs]);
+        }
+        for (let i = 0; i <= pts; i++) {
+          const a = Math.PI / 2 + (Math.PI * i) / pts;
+          const lx = -half + r * Math.cos(a), ly = r * Math.sin(a);
+          coords.push([lx * cs - ly * sn, lx * sn + ly * cs]);
+        }
+        return 'M' + coords.map(p => `${p[0].toFixed(3)},${p[1].toFixed(3)}`).join('L') + 'Z';
+      };
+
+      // Exact 35 Material 3 Expressive Shapes matching the official reference sheet
       const M3_SHAPES = [
-        { id: 'rounded',   name: 'Rounded',   d: roundedRectPath(-0.92, -0.92, 1.84, 1.84, 0.55) },
-        { id: 'circle',    name: 'Circle',    d: polarPath(() => 1, 32, 0.92) },
-        { id: 'squircle',  name: 'Squircle',  d: superEllipse(4) },
-        { id: 'square',    name: 'Square',    d: 'M-0.92,-0.92 H0.92 V0.92 H-0.92 Z' },
-        { id: 'clover4',   name: 'Clover 4',  d: wave(4, 0.16, 0) },
-        { id: 'clover8',   name: 'Clover 8',  d: wave(8, 0.11, 0) },
-        { id: 'blossom6',  name: 'Blossom 6', d: wave(6, 0.14) },
-        { id: 'petal9',    name: 'Petal 9',   d: wave(9, 0.08) },
-        { id: 'sun8',      name: 'Sunny 8',   d: wave(8, 0.16) },
-        { id: 'cookie4',   name: 'Cookie 4',  d: wave(4, 0.10, Math.PI / 4) },
-        { id: 'cookie6',   name: 'Cookie 6',  d: wave(6, 0.09, 0) },
-        { id: 'cookie7',   name: 'Cookie 7',  d: wave(7, 0.09) },
-        { id: 'cookie9',   name: 'Cookie 9',  d: wave(9, 0.11) },
-        { id: 'scallop12', name: 'Cookie 12', d: wave(12, 0.07) },
-        { id: 'star4',     name: 'Sparkle 4', d: polarPath(t => 0.54 + 0.44 * Math.pow(Math.abs(Math.cos(2 * t)), 1.8), 48, 0.98) },
-        { id: 'star5',     name: 'Star 5',    d: star(5, 0.48) },
-        { id: 'star6',     name: 'Star 6',    d: star(6, 0.54) },
-        { id: 'star8',     name: 'Burst 8',   d: star(8, 0.62) },
-        { id: 'star10',    name: 'Star 10',   d: wave(10, 0.13) },
-        { id: 'diamond',   name: 'Diamond',   d: 'M0,-0.96 L0.96,0 L0,0.96 L-0.96,0 Z' },
-        { id: 'soft-dia',  name: 'Soft Dia',  d: superEllipse(1.45) },
-        { id: 'gem7',      name: 'Gem 7',     d: softPoly(7, 0.14) },
-        { id: 'triangle',  name: 'Triangle',  d: softPoly(3, 0.18) },
-        { id: 'pentagon',  name: 'Pentagon',  d: softPoly(5, 0.15) },
-        { id: 'hexagon',   name: 'Hexagon',   d: softPoly(6, 0.12) },
-        { id: 'octagon',   name: 'Octagon',   d: softPoly(8, 0.10) },
-        { id: 'pill-h',    name: 'Pill H',    d: roundedRectPath(-0.94, -0.58, 1.88, 1.16, 0.58) },
-        { id: 'pill-v',    name: 'Pill V',    d: roundedRectPath(-0.58, -0.94, 1.16, 1.88, 0.58) },
-        { id: 'arch',      name: 'Arch',      d: 'M-0.88,0.88 V-0.05 A0.88,0.88 0 0 1 0.88,-0.05 V0.88 Q0.88,0.88 0.65,0.88 H-0.65 Z' },
-        { id: 'slanted',   name: 'Slanted',   d: 'M-0.48,-0.88 H0.78 Q0.96,-0.88 0.90,-0.68 L0.58,0.68 Q0.52,0.88 0.34,0.88 H-0.78 Q-0.96,0.88 -0.90,0.68 L-0.58,-0.68 Q-0.52,-0.88 -0.48,-0.88 Z' },
-        { id: 'leaf',      name: 'Leaf',      d: 'M-0.88,-0.88 H0.12 A0.76,0.76 0 0 1 0.88,-0.12 V0.88 H-0.12 A0.76,0.76 0 0 1 -0.88,0.12 Z' },
-        { id: 'teardrop',  name: 'Drop',      d: 'M0,-0.95 C0.58,-0.32 0.88,0.02 0.88,0.34 A0.88,0.88 0 0 1 -0.88,0.34 C-0.88,0.02 -0.58,-0.32 0,-0.95 Z' },
-        { id: 'heart',     name: 'Heart',     d: 'M0,0.86 C-0.95,0.28 -0.98,-0.45 -0.48,-0.78 C-0.16,-0.98 0,-0.65 0,-0.46 C0,-0.65 0.16,-0.98 0.48,-0.78 C0.98,-0.45 0.95,0.28 0,0.86 Z' },
-        { id: 'plus',      name: 'Soft Plus', d: 'M-0.34,-0.92 H0.34 Q0.44,-0.92 0.44,-0.44 H0.92 V0.34 Q0.92,0.44 0.44,0.44 V0.92 H-0.34 Q-0.44,0.92 -0.44,0.44 H-0.92 V-0.34 Q-0.92,-0.44 -0.44,-0.44 V-0.92 Z' },
-        { id: 'cushion',   name: 'Cushion',   d: 'M-0.85,-0.85 Q0,-0.64 0.85,-0.85 Q0.64,0 0.85,0.85 Q0,0.64 -0.85,0.85 Q-0.64,0 -0.85,-0.85 Z' }
+        // Row 1
+        { id: 'circle',        name: 'Circle',          d: polarPath(() => 1, 48, 0.94) },
+        { id: 'square',        name: 'Square',          d: roundedRectPath(-0.92, -0.92, 1.84, 1.84, 0.46) },
+        { id: 'slanted',       name: 'Slanted',         d: 'M-0.52,-0.88 H0.74 Q0.94,-0.88 0.89,-0.64 L0.66,0.64 Q0.61,0.88 0.39,0.88 H-0.74 Q-0.94,0.88 -0.89,0.64 L-0.66,-0.64 Q-0.61,-0.88 -0.52,-0.88 Z' },
+        { id: 'arch',          name: 'Arch',            d: 'M-0.88,0.72 V-0.02 A0.88,0.88 0 0 1 0.88,-0.02 V0.72 Q0.88,0.90 0.70,0.90 H-0.70 Q-0.88,0.90 -0.88,0.72 Z' },
+        { id: 'semicircle',    name: 'Semicircle',      d: 'M-0.94,0.34 A0.94,0.94 0 0 1 0.94,0.34 Q0.94,0.52 0.76,0.52 H-0.76 Q-0.94,0.52 -0.94,0.34 Z' },
+        { id: 'oval',          name: 'Oval',            d: tiltedOval(0.96, 0.64, -40) },
+        { id: 'pill',          name: 'Pill',            d: tiltedPill(1.88, 1.24, -40) },
+        // Row 2
+        { id: 'triangle',      name: 'Triangle',        d: softPoly(3, 0.16, -Math.PI / 2) },
+        { id: 'arrow',         name: 'Arrow',           d: 'M0,-0.92 C0.18,-0.92 0.34,-0.74 0.84,0.40 C0.94,0.64 0.78,0.88 0.52,0.80 C0.24,0.72 0.12,0.68 0,0.68 C-0.12,0.68 -0.24,0.72 -0.52,0.80 C-0.78,0.88 -0.94,0.64 -0.84,0.40 C-0.34,-0.74 -0.18,-0.92 0,-0.92 Z' },
+        { id: 'fan',           name: 'Fan',             d: 'M-0.88,-0.72 Q-0.88,-0.90 -0.70,-0.90 A1.60,1.60 0 0 1 0.90,0.70 Q0.90,0.88 0.72,0.88 H-0.66 Q-0.88,0.88 -0.88,0.66 Z' },
+        { id: 'diamond',       name: 'Diamond',         d: 'M0,-0.96 Q0.14,-0.96 0.24,-0.80 L0.74,-0.16 Q0.84,0 0.74,0.16 L0.24,0.80 Q0.14,0.96 0,0.96 Q-0.14,0.96 -0.24,0.80 L-0.74,0.16 Q-0.84,0 -0.74,-0.16 L-0.24,-0.80 Q-0.14,-0.96 0,-0.96 Z' },
+        { id: 'clamshell',     name: 'Clamshell',       d: 'M-0.46,-0.70 H0.46 Q0.62,-0.70 0.72,-0.54 L0.90,-0.16 Q0.96,0 0.90,0.16 L0.72,0.54 Q0.62,0.70 0.46,0.70 H-0.46 Q-0.62,0.70 -0.72,0.54 L-0.90,0.16 Q-0.96,0 -0.90,-0.16 L-0.72,-0.54 Q-0.62,-0.70 -0.46,-0.70 Z' },
+        { id: 'pentagon',      name: 'Pentagon',        d: softPoly(5, 0.14, -Math.PI / 2) },
+        { id: 'gem',           name: 'Gem',             d: softPoly(6, 0.13, -Math.PI / 2) },
+        // Row 3
+        { id: 'sunny',         name: 'Sunny',           d: wave(8, 0.095, 0) },
+        { id: 'very-sunny',    name: 'Very sunny',      d: wave(8, 0.165, 0) },
+        { id: 'cookie-4',      name: '4-sided cookie',  d: wave(4, 0.105, Math.PI / 4) },
+        { id: 'cookie-6',      name: '6-sided cookie',  d: wave(6, 0.065, Math.PI / 2) },
+        { id: 'cookie-7',      name: '7-sided cookie',  d: wave(7, 0.065, Math.PI / 2) },
+        { id: 'cookie-9',      name: '9-sided cookie',  d: wave(9, 0.060, Math.PI / 2) },
+        { id: 'cookie-12',     name: '12-sided cookie', d: wave(12, 0.055, 0, 72) },
+        // Row 4
+        { id: 'clover-4',      name: '4-leaf clover',   d: wave(4, 0.16, Math.PI / 4) },
+        { id: 'clover-8',      name: '8-leaf clover',   d: wave(8, 0.075, Math.PI / 8) },
+        { id: 'burst',         name: 'Burst',           d: sharpStar(12, 0.68) },
+        { id: 'soft-burst',    name: 'Soft burst',      d: wave(10, 0.155, 0, 80) },
+        { id: 'boom',          name: 'Boom',            d: sharpStar(15, 0.48) },
+        { id: 'soft-boom',     name: 'Soft boom',       d: polarPath(t => 0.56 + 0.42 * Math.pow(0.5 + 0.5 * Math.cos(16 * t), 1.3), 96, 0.97) },
+        { id: 'flower',        name: 'Flower',          d: polarPath(t => 0.62 + 0.36 * Math.pow(0.5 + 0.5 * Math.cos(8 * t), 0.75), 80, 0.96) },
+        // Row 5
+        { id: 'puffy',         name: 'Puffy',           d: polarPath(t => { const c = Math.cos(t), s = Math.sin(t); const base = 1 / Math.hypot(c / 0.98, s / 0.76); return base * (0.90 + 0.10 * Math.cos(10 * t)); }, 80, 0.96) },
+        { id: 'puffy-diamond', name: 'Puffy diamond',   d: polarPath(t => 0.62 + 0.36 * Math.pow(0.5 + 0.5 * Math.cos(4 * t), 1.25), 72, 0.96) },
+        { id: 'ghost-ish',     name: 'Ghost-ish',       d: 'M-0.86,0.52 V-0.06 A0.86,0.86 0 0 1 0.86,-0.06 V0.52 C0.86,0.84 0.46,0.92 0.22,0.74 C0.08,0.64 -0.08,0.64 -0.22,0.74 C-0.46,0.92 -0.86,0.84 -0.86,0.52 Z' },
+        { id: 'pixel-circle',  name: 'Pixel circle',    d: 'M-0.44,-0.92 H0.44 V-0.76 H0.68 V-0.60 H0.84 V-0.36 H0.94 V0.36 H0.84 V0.60 H0.68 V0.76 H0.44 V0.92 H-0.44 V0.76 H-0.68 V0.60 H-0.84 V0.36 H-0.94 V-0.36 H-0.84 V-0.60 H-0.68 V-0.76 H-0.44 Z' },
+        { id: 'pixel-triangle',name: 'Pixel triangle',  d: 'M-0.84,-0.92 H-0.42 V-0.70 H-0.14 V-0.48 H0.20 V-0.28 H0.54 V-0.12 H0.86 V0.12 H0.54 V0.28 H0.20 V0.48 H-0.14 V0.70 H-0.42 V0.92 H-0.84 Z' },
+        { id: 'bun',           name: 'Bun',             d: 'M-0.48,-0.92 H0.48 C0.78,-0.92 0.94,-0.68 0.94,-0.44 C0.94,-0.22 0.80,-0.08 0.62,0 C0.80,0.08 0.94,0.22 0.94,0.44 C0.94,0.68 0.78,0.92 0.48,0.92 H-0.48 C-0.78,0.92 -0.94,0.68 -0.94,0.44 C-0.94,0.22 -0.80,0.08 -0.62,0 C-0.80,-0.08 -0.94,-0.22 -0.94,-0.44 C-0.94,-0.68 -0.78,-0.92 -0.48,-0.92 Z' },
+        { id: 'heart',         name: 'Heart',           d: 'M0,0.88 C-0.96,0.28 -1.00,-0.46 -0.48,-0.80 C-0.16,-1.00 0,-0.66 0,-0.46 C0,-0.66 0.16,-1.00 0.48,-0.80 C1.00,-0.46 0.96,0.28 0,0.88 Z' }
       ];
       const SHAPE_MAP = Object.fromEntries(M3_SHAPES.map(s => [s.id, s]));
 
-      const CORNER_FRAMES = [
-        { id: 'custom-round', name: 'Slider Rnd' },
-        { id: 'circle',       name: 'Circle' },
-        { id: 'squircle',     name: 'Squircle' },
-        { id: 'square',       name: 'Square' },
-        { id: 'leaf',         name: 'Leaf' },
-        { id: 'leaf-inv',     name: 'Leaf Alt' },
-        { id: 'clover4',      name: 'Clover' },
-        { id: 'arch',         name: 'Arch' },
-        { id: 'cushion',      name: 'Cushion' },
-        { id: 'octagon',      name: 'Octagon' }
+      /* =====================================================================
+         5. QR DOT LAYOUT STYLES
+         ===================================================================== */
+      const DOT_LAYOUTS = [
+        { id: 'shapes',     name: 'Expressive',  sub: '35 Funky Shapes',   icon: '<circle cx="7" cy="7" r="3.4"/><rect x="13.6" y="3.6" width="6.8" height="6.8" rx="2.2"/><polygon points="7,13.6 10.6,20.4 3.4,20.4"/><circle cx="17" cy="17" r="3.4"/>' },
+        { id: 'connected',  name: 'Classic',     sub: 'Connected Blocks',  icon: '<path d="M4 4h10v6H10v4h4v6H4v-6h4v-4H4V4zm12 0h4v10h-4V4zm0 12h4v4h-4v-4z"/>' },
+        { id: 'fluid',      name: 'Fluid',       sub: 'Organic Liquid',    icon: '<path d="M7 4a3 3 0 0 0-3 3v3a3 3 0 0 0 3 3h3v4a3 3 0 0 0 3 3h4a3 3 0 0 0 3-3v-4a3 3 0 0 0-3-3h-3V7a3 3 0 0 0-3-3H7z"/>' },
+        { id: 'bars-h',     name: 'H-Pills',     sub: 'Horizontal Bars',   icon: '<rect x="3" y="4" width="12" height="4.2" rx="2.1"/><rect x="17" y="4" width="4" height="4.2" rx="2.1"/><rect x="3" y="10" width="6" height="4.2" rx="2.1"/><rect x="11" y="10" width="10" height="4.2" rx="2.1"/><rect x="3" y="16" width="18" height="4.2" rx="2.1"/>' },
+        { id: 'bars-v',     name: 'V-Pills',     sub: 'Vertical Bars',     icon: '<rect x="4" y="3" width="4.2" height="12" rx="2.1"/><rect x="4" y="17" width="4.2" height="4" rx="2.1"/><rect x="10" y="3" width="4.2" height="6" rx="2.1"/><rect x="10" y="11" width="4.2" height="10" rx="2.1"/><rect x="16" y="3" width="4.2" height="18" rx="2.1"/>' },
+        { id: 'classy',     name: 'Classy',      sub: 'Leaf Diagonals',    icon: '<path d="M4 4h4a2 2 0 0 1 2 2v4H6a2 2 0 0 1-2-2V4zm10 0h4a2 2 0 0 1 2 2v4h-4a2 2 0 0 1-2-2V4zM4 14h4a2 2 0 0 1 2 2v4H6a2 2 0 0 1-2-2v-4zm10 0h4a2 2 0 0 1 2 2v4h-4a2 2 0 0 1-2-2v-4z"/>' }
       ];
 
       /* =====================================================================
-         5. ICON CATALOG (Simple Icons + Material Symbols Rounded via Iconify)
+         6. EXPANDED CATEGORIZED ICON CATALOG (120+ Popular Icons)
          ===================================================================== */
-      const ICON_CATALOG = {
-        social: [
-          { id: 'simple-icons:instagram', name: 'Instagram' }, { id: 'simple-icons:facebook',  name: 'Facebook' },
-          { id: 'simple-icons:whatsapp',  name: 'WhatsApp' },  { id: 'simple-icons:telegram',  name: 'Telegram' },
-          { id: 'simple-icons:youtube',   name: 'YouTube' },   { id: 'simple-icons:x',         name: 'X' },
-          { id: 'simple-icons:linkedin',  name: 'LinkedIn' },  { id: 'simple-icons:discord',   name: 'Discord' },
-          { id: 'simple-icons:reddit',    name: 'Reddit' },    { id: 'simple-icons:tiktok',    name: 'TikTok' },
-          { id: 'simple-icons:snapchat',  name: 'Snapchat' },  { id: 'simple-icons:pinterest', name: 'Pinterest' },
-          { id: 'simple-icons:threads',   name: 'Threads' },   { id: 'simple-icons:twitch',    name: 'Twitch' },
-          { id: 'simple-icons:spotify',   name: 'Spotify' },   { id: 'simple-icons:bluesky',   name: 'Bluesky' },
-          { id: 'simple-icons:mastodon',  name: 'Mastodon' },  { id: 'simple-icons:pixelfed',  name: 'Pixelfed' },
-          { id: 'simple-icons:anilist',   name: 'AniList' },   { id: 'simple-icons:dribbble',  name: 'Dribbble' }
-        ],
-        brand: [
-          { id: 'simple-icons:github',    name: 'GitHub' },    { id: 'simple-icons:gitlab',    name: 'GitLab' },
-          { id: 'simple-icons:vercel',    name: 'Vercel' },    { id: 'simple-icons:google',    name: 'Google' },
-          { id: 'simple-icons:apple',     name: 'Apple' },     { id: 'simple-icons:microsoft', name: 'Microsoft' },
-          { id: 'simple-icons:amazon',    name: 'Amazon' },    { id: 'simple-icons:netflix',   name: 'Netflix' },
-          { id: 'simple-icons:figma',     name: 'Figma' },     { id: 'simple-icons:notion',    name: 'Notion' },
-          { id: 'simple-icons:canva',     name: 'Canva' },     { id: 'simple-icons:googlepay', name: 'GPay' },
-          { id: 'simple-icons:phonepe',   name: 'PhonePe' },   { id: 'simple-icons:paytm',     name: 'Paytm' },
-          { id: 'simple-icons:paypal',    name: 'PayPal' },    { id: 'simple-icons:openai',    name: 'OpenAI' },
-          { id: 'simple-icons:android',   name: 'Android' },   { id: 'simple-icons:steam',     name: 'Steam' },
-          { id: 'simple-icons:zomato',    name: 'Zomato' },    { id: 'simple-icons:swiggy',    name: 'Swiggy' }
-        ],
-        general: [
-          { id: 'material-symbols:language',               name: 'Website' }, { id: 'material-symbols:link-rounded',           name: 'Link' },
-          { id: 'material-symbols:mail-rounded',           name: 'Email' },   { id: 'material-symbols:call-rounded',           name: 'Phone' },
-          { id: 'material-symbols:location-on-rounded',    name: 'Location'}, { id: 'material-symbols:wifi-rounded',           name: 'Wi-Fi' },
-          { id: 'material-symbols:person-rounded',         name: 'Profile' }, { id: 'material-symbols:home-rounded',           name: 'Home' },
-          { id: 'material-symbols:shopping-bag-rounded',   name: 'Shop' },    { id: 'material-symbols:storefront-rounded',     name: 'Store' },
-          { id: 'material-symbols:currency-rupee-rounded', name: 'UPI' },     { id: 'material-symbols:music-note-rounded',     name: 'Music' },
-          { id: 'material-symbols:photo-camera-rounded',   name: 'Photo' },   { id: 'material-symbols:play-circle-rounded',    name: 'Video' },
-          { id: 'material-symbols:calendar-month-rounded', name: 'Event' },   { id: 'material-symbols:restaurant-rounded',     name: 'Menu' },
-          { id: 'material-symbols:favorite-rounded',       name: 'Heart' },   { id: 'material-symbols:star-rounded',           name: 'Star' },
-          { id: 'material-symbols:code-rounded',           name: 'Code' },    { id: 'material-symbols:lock-rounded',           name: 'Secure' }
-        ]
-      };
+      const ICON_CATEGORIES = [
+        {
+          id: 'social', label: 'Social Media',
+          items: [
+            { id: 'simple-icons:instagram', name: 'Instagram' }, { id: 'simple-icons:facebook', name: 'Facebook' },
+            { id: 'simple-icons:whatsapp', name: 'WhatsApp' },   { id: 'simple-icons:telegram', name: 'Telegram' },
+            { id: 'simple-icons:youtube', name: 'YouTube' },     { id: 'simple-icons:x', name: 'X (Twitter)' },
+            { id: 'simple-icons:discord', name: 'Discord' },     { id: 'simple-icons:dribbble', name: 'Dribbble' },
+            { id: 'simple-icons:linkedin', name: 'LinkedIn' },   { id: 'simple-icons:reddit', name: 'Reddit' },
+            { id: 'simple-icons:tiktok', name: 'TikTok' },       { id: 'simple-icons:snapchat', name: 'Snapchat' },
+            { id: 'simple-icons:pinterest', name: 'Pinterest' }, { id: 'simple-icons:threads', name: 'Threads' },
+            { id: 'simple-icons:twitch', name: 'Twitch' },       { id: 'simple-icons:bluesky', name: 'Bluesky' },
+            { id: 'simple-icons:mastodon', name: 'Mastodon' },   { id: 'simple-icons:pixelfed', name: 'Pixelfed' },
+            { id: 'simple-icons:anilist', name: 'AniList' },     { id: 'simple-icons:messenger', name: 'Messenger' },
+            { id: 'simple-icons:signal', name: 'Signal' },       { id: 'simple-icons:behance', name: 'Behance' },
+            { id: 'simple-icons:medium', name: 'Medium' },       { id: 'simple-icons:quora', name: 'Quora' }
+          ]
+        },
+        {
+          id: 'tech', label: 'Tech & Brands',
+          items: [
+            { id: 'simple-icons:github', name: 'GitHub' },       { id: 'simple-icons:gitlab', name: 'GitLab' },
+            { id: 'simple-icons:vercel', name: 'Vercel' },       { id: 'simple-icons:google', name: 'Google' },
+            { id: 'simple-icons:apple', name: 'Apple' },         { id: 'simple-icons:microsoft', name: 'Microsoft' },
+            { id: 'simple-icons:docker', name: 'Docker' },       { id: 'simple-icons:dropbox', name: 'Dropbox' },
+            { id: 'simple-icons:devdotto', name: 'DEV.to' },     { id: 'simple-icons:digitalocean', name: 'DigitalOcean' },
+            { id: 'simple-icons:figma', name: 'Figma' },         { id: 'simple-icons:notion', name: 'Notion' },
+            { id: 'simple-icons:canva', name: 'Canva' },         { id: 'simple-icons:openai', name: 'OpenAI' },
+            { id: 'simple-icons:android', name: 'Android' },     { id: 'simple-icons:linux', name: 'Linux' },
+            { id: 'simple-icons:steam', name: 'Steam' },         { id: 'simple-icons:netflix', name: 'Netflix' },
+            { id: 'simple-icons:spotify', name: 'Spotify' },     { id: 'simple-icons:soundcloud', name: 'SoundCloud' }
+          ]
+        },
+        {
+          id: 'payments', label: 'Payments & Shopping',
+          items: [
+            { id: 'simple-icons:googlepay', name: 'Google Pay' },{ id: 'simple-icons:phonepe', name: 'PhonePe' },
+            { id: 'simple-icons:paytm', name: 'Paytm' },         { id: 'simple-icons:paypal', name: 'PayPal' },
+            { id: 'simple-icons:stripe', name: 'Stripe' },       { id: 'simple-icons:razorpay', name: 'Razorpay' },
+            { id: 'simple-icons:amazon', name: 'Amazon' },       { id: 'simple-icons:flipkart', name: 'Flipkart' },
+            { id: 'simple-icons:shopify', name: 'Shopify' },     { id: 'simple-icons:zomato', name: 'Zomato' },
+            { id: 'simple-icons:swiggy', name: 'Swiggy' },       { id: 'simple-icons:uber', name: 'Uber' },
+            { id: 'material-symbols:currency-rupee-rounded', name: 'UPI / Rupee' },
+            { id: 'material-symbols:shopping-bag-rounded', name: 'Shop' },
+            { id: 'material-symbols:storefront-rounded', name: 'Store' },
+            { id: 'material-symbols:credit-card-rounded', name: 'Card' }
+          ]
+        },
+        {
+          id: 'general', label: 'Rounded UI & Everyday',
+          items: [
+            { id: 'material-symbols:language', name: 'Website' },              { id: 'material-symbols:link-rounded', name: 'Link' },
+            { id: 'material-symbols:mail-rounded', name: 'Email' },            { id: 'material-symbols:call-rounded', name: 'Phone' },
+            { id: 'material-symbols:location-on-rounded', name: 'Location' },  { id: 'material-symbols:wifi-rounded', name: 'Wi-Fi' },
+            { id: 'material-symbols:download-rounded', name: 'Download' },     { id: 'material-symbols:description-rounded', name: 'Document' },
+            { id: 'material-symbols:dashboard-rounded', name: 'Dashboard' },   { id: 'material-symbols:person-rounded', name: 'Profile' },
+            { id: 'material-symbols:home-rounded', name: 'Home' },             { id: 'material-symbols:music-note-rounded', name: 'Music' },
+            { id: 'material-symbols:photo-camera-rounded', name: 'Camera' },   { id: 'material-symbols:play-circle-rounded', name: 'Video' },
+            { id: 'material-symbols:calendar-month-rounded', name: 'Event' },  { id: 'material-symbols:restaurant-rounded', name: 'Menu' },
+            { id: 'material-symbols:local-cafe-rounded', name: 'Cafe' },       { id: 'material-symbols:favorite-rounded', name: 'Heart' },
+            { id: 'material-symbols:star-rounded', name: 'Star' },             { id: 'material-symbols:school-rounded', name: 'Education' },
+            { id: 'material-symbols:code-rounded', name: 'Code' },             { id: 'material-symbols:lock-rounded', name: 'Secure' },
+            { id: 'material-symbols:share-rounded', name: 'Share' },           { id: 'material-symbols:verified-rounded', name: 'Verified' }
+          ]
+        }
+      ];
+      const ALL_LOCAL_ICONS = ICON_CATEGORIES.flatMap(c => c.items);
 
       /* =====================================================================
-         6. DUAL LIGHT / DARK QR STATE
+         7. DUAL LIGHT / DARK QR STATE
          ===================================================================== */
       function buildQrPalette(seedHex, mode) {
         const t = generateMaterialYouTokens(seedHex, mode === 'dark');
-        if (mode === 'light') {
-          return {
-            fg1: t.pri, fg2: t.qrAccent2,
-            cornerOuterColor: t.pri, cornerInnerColor: t.onPriC,
-            borderColor: t.pri, bg: '#ffffff',
-            iconFg: t.onPriC, iconBg: t.priC
-          };
-        }
-        return {
-          fg1: t.pri, fg2: t.qrAccent2,
-          cornerOuterColor: t.pri, cornerInnerColor: t.onPriC,
-          borderColor: t.pri, bg: t.bg,
-          iconFg: t.onPriC, iconBg: t.priC
-        };
+        return mode === 'light'
+          ? { fg1: t.pri, fg2: t.qrAccent2, cornerOuterColor: t.pri, cornerInnerColor: t.onPriC, borderColor: t.pri, bg: '#ffffff', iconFg: t.onPriC, iconBg: t.priC }
+          : { fg1: t.pri, fg2: t.qrAccent2, cornerOuterColor: t.pri, cornerInnerColor: t.onPriC, borderColor: t.pri, bg: t.bg, iconFg: t.onPriC, iconBg: t.priC };
       }
 
-      const savedPrefs = (() => { try { return JSON.parse(localStorage.getItem('m3-qr-studio-v3') || '{}'); } catch { return {}; } })();
+      const savedPrefs = (() => { try { return JSON.parse(localStorage.getItem('m3-qr-studio-v4') || '{}'); } catch { return {}; } })();
       const initialSeed = savedPrefs.seedColor || '#78527c';
 
       const state = {
         theme: root.getAttribute('data-theme') || 'light',
         seedColor: initialSeed,
-        qrMode: 'light', // 'light' | 'dark'
+        qrMode: 'light',
         palettes: {
           light: buildQrPalette(initialSeed, 'light'),
           dark:  buildQrPalette(initialSeed, 'dark')
         },
         text: 'https://anis-mondal.vercel.app',
 
-        // Dots
-        dotShape: 'rounded',
-        dotRadiusPct: 36,
+        // Dot Layout & Shapes
+        dotLayout: 'shapes', // shapes | connected | fluid | bars-h | bars-v | classy
+        dotShape: 'square',
+        dotRadiusPct: 36,    // 0..50
         dotRot: 0,
         dotScale: 0.92,
+
+        // Corners (Outer Box + Inner Eye)
+        cornerOuterMode: 'slider', // 'slider' | 'shape'
+        cornerOuterShape: 'cookie-4',
+        cornerOuterRadiusPct: 55,
+        cornerOuterRot: 0,
+        cornerInner: 'square',
+        cornerInnerRadiusPct: 60,
+        cornerInnerRot: 0,
+        useCornerColor: true,
 
         // Outer Card Border
         borderStyle: 'solid',
         borderRadiusPct: 16,
         borderWidth: 1.2,
-
-        // Corner Finder Patterns
-        cornerOuter: 'custom-round',
-        cornerOuterRadiusPct: 55,
-        cornerInner: 'rounded',
-        cornerInnerRadiusPct: 60,
-        cornerInnerRot: 0,
-        useCornerColor: true,
 
         // Shared Color Toggles
         useGradient: true,
@@ -1783,13 +1844,14 @@
 
         // Center Logo / Photo
         iconType: 'none',     // 'none' | 'iconify' | 'upload'
-        uploadMode: 'photo',  // 'photo' (masked in funky shape) | 'logo' (clean logo + optional badge)
+        uploadMode: 'photo',  // 'photo' | 'logo'
         iconId: '',
+        iconLabel: '',
         iconSvgInner: '',
         iconViewBox: '0 0 24 24',
         iconDataUrl: '',
         showBadgeBg: true,
-        badgeShape: 'squircle',
+        badgeShape: 'cookie-4',
         badgeRot: 0,
         logoSize: 0.22,
         logoPad: 1.2,
@@ -1811,8 +1873,16 @@
         t._tm = setTimeout(() => t.classList.remove('show'), 2200);
       }
 
+      function bounceQrStage() {
+        if (reduceMotion) return;
+        const stg = document.getElementById('qr-stage');
+        stg.classList.remove('pop-bounce');
+        void stg.offsetWidth;
+        stg.classList.add('pop-bounce');
+      }
+
       /* =====================================================================
-         7. APPLY MATERIAL YOU DYNAMIC THEME & SYNC COLOR CHIPS
+         8. MATERIAL YOU DYNAMIC THEME & COLOR CHIPS
          ===================================================================== */
       function syncColorChips() {
         const pal = curPal();
@@ -1820,8 +1890,7 @@
         document.getElementById('lbl-seed').textContent = state.seedColor.toUpperCase();
         document.getElementById('editing-mode-badge').textContent = state.qrMode === 'dark' ? 'Editing Dark QR' : 'Editing Light QR';
         for (const key of ['fg1', 'fg2', 'cornerOuterColor', 'cornerInnerColor', 'borderColor', 'bg', 'iconFg', 'iconBg']) {
-          const dot = document.getElementById('dot-' + key);
-          const lbl = document.getElementById('lbl-' + key);
+          const dot = document.getElementById('dot-' + key), lbl = document.getElementById('lbl-' + key);
           if (dot) dot.style.background = pal[key];
           if (lbl) lbl.textContent = pal[key].toUpperCase();
         }
@@ -1835,14 +1904,11 @@
           '--bg': t.bg, '--ink': t.ink, '--ink-muted': t.inkMuted,
           '--surf-low': t.surfLow, '--surf': t.surf, '--surf-high': t.surfHigh, '--surf-highest': t.surfHighest,
           '--line': t.line, '--line-soft': t.lineSoft,
-          '--pri': t.pri, '--on-pri': t.onPri,
-          '--pri-c': t.priC, '--on-pri-c': t.onPriC,
-          '--sec-c': t.secC, '--on-sec-c': t.onSecC,
-          '--ter-c': t.terC, '--on-ter-c': t.onTerC
+          '--pri': t.pri, '--on-pri': t.onPri, '--pri-c': t.priC, '--on-pri-c': t.onPriC,
+          '--sec-c': t.secC, '--on-sec-c': t.onSecC, '--ter-c': t.terC, '--on-ter-c': t.onTerC
         };
         for (const [k, v] of Object.entries(map)) root.style.setProperty(k, v);
         document.getElementById('meta-theme').content = t.bg;
-
         document.getElementById('m3-palette-strip').innerHTML = [
           { bg: t.pri, fg: t.onPri, lbl: 'Pri' },
           { bg: t.priC, fg: t.onPriC, lbl: 'Pri-C' },
@@ -1857,52 +1923,40 @@
           renderQR();
         }
         syncColorChips();
-        try { localStorage.setItem('m3-qr-studio-v3', JSON.stringify({ theme: state.theme, seedColor: state.seedColor })); } catch {}
+        try { localStorage.setItem('m3-qr-studio-v4', JSON.stringify({ theme: state.theme, seedColor: state.seedColor })); } catch {}
       }
 
       /* =====================================================================
-         8. TRUE SVG SHAPE-MORPHING SUN <-> MOON ENGINE (Copied from Portfolio)
+         9. SUN <-> MOON SHAPE-MORPHING HEADER BUTTON + RADIAL TRANSITION
          ===================================================================== */
       const themeBtn = document.getElementById('theme-btn');
       const tmSvg = themeBtn?.querySelector('.morph-theme-svg');
       const tmBody = document.getElementById('tm-body');
       const tmBodyWrap = document.getElementById('tm-body-wrap');
       const tmRayRects = [...document.querySelectorAll('#tm-rays rect')];
-      const TM_ANGLES = [0, 45, 90, 135, 180, 225, 270, 315];
-      const TM_N = 72;
-      const TM_TILT = -33 * Math.PI / 180;
+      const TM_ANGLES = [0, 45, 90, 135, 180, 225, 270, 315], TM_N = 72, TM_TILT = -33 * Math.PI / 180;
 
       const TM_SUN_PTS = Array.from({ length: TM_N }, (_, i) => {
         const a = TM_TILT + (Math.PI * 2 * i) / TM_N;
         return [12 + 4.15 * Math.cos(a), 12 + 4.15 * Math.sin(a)];
       });
       const TM_MOON_PTS = (() => {
-        const R = 9.5, rCut = 6.5, d = 7.65, tipR = 1.30;
-        const a = R - tipR, b = rCut + tipR;
+        const R = 9.5, rCut = 6.5, d = 7.65, tipR = 1.30, a = R - tipR, b = rCut + tipR;
         const fx = (d * d + a * a - b * b) / (2 * d), fy = Math.sqrt(a * a - fx * fx);
         const angOut = Math.atan2(fy, fx), angIn = Math.atan2(fy, fx - d);
         const tx = d + rCut * Math.cos(angIn), ty = rCut * Math.sin(angIn);
         const aFilIn = Math.atan2(ty - fy, tx - fx);
         let da = ((angOut - aFilIn) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
         if (da > Math.PI) da -= Math.PI * 2;
-        const segs = [
-          [d, 0, rCut, Math.PI, angIn],
-          [fx, fy, tipR, aFilIn, aFilIn + da],
-          [0, 0, R, angOut, Math.PI * 2 - angOut],
-          [fx, -fy, tipR, -angOut, -angOut + da],
-          [d, 0, rCut, Math.PI * 2 - angIn, Math.PI]
-        ];
-        const lens = segs.map(s => Math.abs(s[4] - s[3]) * s[2]);
-        const total = lens.reduce((s, v) => s + v, 0);
+        const segs = [[d,0,rCut,Math.PI,angIn],[fx,fy,tipR,aFilIn,aFilIn+da],[0,0,R,angOut,Math.PI*2-angOut],[fx,-fy,tipR,-angOut,-angOut+da],[d,0,rCut,Math.PI*2-angIn,Math.PI]];
+        const lens = segs.map(s => Math.abs(s[4] - s[3]) * s[2]), total = lens.reduce((s, v) => s + v, 0);
         const cosT = Math.cos(TM_TILT), sinT = Math.sin(TM_TILT), pts = [];
         for (let i = 0; i < TM_N; i++) {
-          const target = (i / TM_N) * total;
-          let acc = 0;
+          const target = (i / TM_N) * total; let acc = 0;
           for (let j = 0; j < segs.length; j++) {
             const [cx, cy, r, a0, a1] = segs[j], L = lens[j];
             if (target <= acc + L + 1e-6 || j === segs.length - 1) {
-              const u = L > 0 ? Math.min(1, Math.max(0, (target - acc) / L)) : 0;
-              const ang = a0 + (a1 - a0) * u;
+              const u = L > 0 ? Math.min(1, Math.max(0, (target - acc) / L)) : 0, ang = a0 + (a1 - a0) * u;
               const x = cx + r * Math.cos(ang), y = cy + r * Math.sin(ang);
               pts.push([12 + x * cosT - y * sinT + 0.45, 12 + x * sinT + y * cosT - 0.1]);
               break;
@@ -1917,49 +1971,36 @@
         let d = `M${pts[0][0].toFixed(2)},${pts[0][1].toFixed(2)}`;
         for (let i = 0; i < TM_N; i++) {
           const a = pts[(i + TM_N - 1) % TM_N], b = pts[i], c = pts[(i + 1) % TM_N], e = pts[(i + 2) % TM_N];
-          d += `C${(b[0] + (c[0] - a[0]) / 6).toFixed(2)},${(b[1] + (c[1] - a[1]) / 6).toFixed(2)} ` +
-               `${(c[0] - (e[0] - b[0]) / 6).toFixed(2)},${(c[1] - (e[1] - b[1]) / 6).toFixed(2)} ` +
-               `${c[0].toFixed(2)},${c[1].toFixed(2)}`;
+          d += `C${(b[0]+(c[0]-a[0])/6).toFixed(2)},${(b[1]+(c[1]-a[1])/6).toFixed(2)} ${(c[0]-(e[0]-b[0])/6).toFixed(2)},${(c[1]-(e[1]-b[1])/6).toFixed(2)} ${c[0].toFixed(2)},${c[1].toFixed(2)}`;
         }
         return d + 'Z';
       }
 
-      let tmP = state.theme === 'dark' ? 0 : 1, tmV = 0, tmTarget = tmP;
-      let tmDip = 0, tmDipV = 0, tmScale = 1, tmScaleV = 0, tmRaf = 0, tmLast = 0;
-
+      let tmP = state.theme === 'dark' ? 0 : 1, tmV = 0, tmTarget = tmP, tmDip = 0, tmDipV = 0, tmScale = 1, tmScaleV = 0, tmRaf = 0, tmLast = 0;
       function renderSunMoon(p, dipY = 0, scale = 1) {
-        const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
-        const smooth = t => t * t * (3 - 2 * t);
+        const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v)), smooth = t => t * t * (3 - 2 * t);
         if (tmSvg) tmSvg.style.transform = `translate3d(0,${clamp(dipY,-1.2,2.2).toFixed(2)}px,0) scale(${clamp(scale,0.8,1.18).toFixed(4)})`;
         const m = clamp(p, -0.12, 1.12);
-        const curPts = TM_SUN_PTS.map((sPt, i) => [sPt[0] + (TM_MOON_PTS[i][0] - sPt[0]) * m, sPt[1] + (TM_MOON_PTS[i][1] - sPt[1]) * m]);
-        tmBody.setAttribute('d', tmPtsToPath(curPts));
+        tmBody.setAttribute('d', tmPtsToPath(TM_SUN_PTS.map((sPt, i) => [sPt[0] + (TM_MOON_PTS[i][0] - sPt[0]) * m, sPt[1] + (TM_MOON_PTS[i][1] - sPt[1]) * m])));
         tmBodyWrap.setAttribute('transform', `rotate(${((1 - p) * -44).toFixed(2)} 12 12)`);
-
-        const sRaw = clamp((0.76 - p) / 0.76, 0, 1.22);
-        const s = sRaw <= 1 ? smooth(sRaw) : 1 + (sRaw - 1) * 0.65;
+        const sRaw = clamp((0.76 - p) / 0.76, 0, 1.22), s = sRaw <= 1 ? smooth(sRaw) : 1 + (sRaw - 1) * 0.65;
         const stretch = sRaw <= 1 ? smooth(clamp((sRaw - 0.28) / 0.72, 0, 1)) : 1 + (sRaw - 1) * 0.6;
         const thick = s <= 0.02 ? 0 : 2.1 * Math.min(1.10, Math.pow(Math.max(0, s), 0.52));
-        const pillLen = thick + 1.65 * Math.max(0, stretch);
-        const orbitMid = 3.2 + 5.45 * s, rayRotDeg = p * 54;
-
+        const pillLen = thick + 1.65 * Math.max(0, stretch), orbitMid = 3.2 + 5.45 * s, rayRotDeg = p * 54;
         tmRayRects.forEach((rc, i) => {
           if (thick <= 0.08) { rc.style.opacity = '0'; rc.setAttribute('width', '0'); rc.setAttribute('height', '0'); }
           else {
             const deg = TM_ANGLES[i] + rayRotDeg, rad = deg * Math.PI / 180;
-            const cx = 12 + Math.cos(rad) * orbitMid, cy = 12 + Math.sin(rad) * orbitMid;
             rc.style.opacity = String(Math.min(1, s * 2.2));
             rc.setAttribute('x', (-pillLen / 2).toFixed(2)); rc.setAttribute('y', (-thick / 2).toFixed(2));
             rc.setAttribute('width', pillLen.toFixed(2)); rc.setAttribute('height', thick.toFixed(2));
             rc.setAttribute('rx', (thick / 2).toFixed(2)); rc.setAttribute('ry', (thick / 2).toFixed(2));
-            rc.setAttribute('transform', `translate(${cx.toFixed(2)} ${cy.toFixed(2)}) rotate(${deg.toFixed(2)})`);
+            rc.setAttribute('transform', `translate(${(12 + Math.cos(rad) * orbitMid).toFixed(2)} ${(12 + Math.sin(rad) * orbitMid).toFixed(2)}) rotate(${deg.toFixed(2)})`);
           }
         });
       }
-
       function stepSunMoon(now) {
-        let frameDt = Math.min(0.036, Math.max(0.002, (now - tmLast) / 1000));
-        tmLast = now;
+        let frameDt = Math.min(0.036, Math.max(0.002, (now - tmLast) / 1000)); tmLast = now;
         while (frameDt > 0) {
           const dt = Math.min(0.004, frameDt); frameDt -= dt;
           tmV += ((tmTarget - tmP) * 110 - tmV * 9.8) * dt; tmP += tmV * dt;
@@ -1968,11 +2009,9 @@
         }
         renderSunMoon(tmP, tmDip, tmScale);
         if (Math.abs(tmTarget - tmP) < 0.0005 && Math.abs(tmV) < 0.003 && Math.abs(tmDip) < 0.02 && Math.abs(1 - tmScale) < 0.0008) {
-          tmP = tmTarget; tmV = tmDip = tmDipV = tmScaleV = 0; tmScale = 1;
-          renderSunMoon(tmP, 0, 1); tmRaf = 0;
+          tmP = tmTarget; tmV = tmDip = tmDipV = tmScaleV = 0; tmScale = 1; renderSunMoon(tmP, 0, 1); tmRaf = 0;
         } else tmRaf = requestAnimationFrame(stepSunMoon);
       }
-
       function morphThemeIcon(isDark) {
         tmTarget = isDark ? 0 : 1;
         if (reduceMotion) { tmP = tmTarget; renderSunMoon(tmP, 0, 1); return; }
@@ -1987,10 +2026,8 @@
         vibe(10);
         const commit = (useAnim) => {
           if (useAnim) root.classList.add('theme-anim');
-          state.theme = nextTheme;
-          root.setAttribute('data-theme', state.theme);
-          applyMaterialYouTheme(state.seedColor, false);
-          morphThemeIcon(state.theme === 'dark');
+          state.theme = nextTheme; root.setAttribute('data-theme', state.theme);
+          applyMaterialYouTheme(state.seedColor, false); morphThemeIcon(state.theme === 'dark');
           if (useAnim) setTimeout(() => root.classList.remove('theme-anim'), 330);
         };
         if (reduceMotion || typeof document.startViewTransition !== 'function') { commit(true); return; }
@@ -1999,12 +2036,9 @@
         const x = (e && e.clientX > 0) ? e.clientX : rect.left + rect.width / 2;
         const y = (e && e.clientY > 0) ? e.clientY : rect.top + rect.height / 2;
         const endR = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
-        const soft = Math.max(170, Math.min(300, endR * 0.26));
-        const totalR = endR + soft, DURATION = 820;
-        root.style.setProperty('--vt-x', `${x.toFixed(1)}px`);
-        root.style.setProperty('--vt-y', `${y.toFixed(1)}px`);
-        root.style.setProperty('--vt-soft', `${soft.toFixed(1)}px`);
-        root.style.setProperty('--vt-r', '0px');
+        const soft = Math.max(170, Math.min(300, endR * 0.26)), totalR = endR + soft, DURATION = 820;
+        root.style.setProperty('--vt-x', `${x.toFixed(1)}px`); root.style.setProperty('--vt-y', `${y.toFixed(1)}px`);
+        root.style.setProperty('--vt-soft', `${soft.toFixed(1)}px`); root.style.setProperty('--vt-r', '0px');
         root.setAttribute('data-vt-theme', '1');
         const vt = document.startViewTransition(() => commit(false));
         vt.ready.then(() => {
@@ -2021,7 +2055,7 @@
       });
 
       /* =====================================================================
-         9. BOUNCY COLOR WHEEL POPUP MODAL (For Seed & Every QR Element)
+         10. BOUNCY COLOR WHEEL POPUP MODAL
          ===================================================================== */
       const colorDlg = document.getElementById('color-dlg');
       const wheelCanvas = document.getElementById('color-wheel-canvas');
@@ -2030,26 +2064,18 @@
       const rngWheelLight = document.getElementById('rng-wheel-light');
       const dlgHexInput = document.getElementById('dlg-hex-input');
       const dlgPreviewDot = document.getElementById('dlg-preview-dot');
-
-      let activeColorTarget = 'seed'; // 'seed' or key in curPal()
-      let wheelHue = 290, wheelSat = 34, wheelLight = 48;
+      let activeColorTarget = 'seed', wheelHue = 290, wheelSat = 34, wheelLight = 48;
 
       function drawColorWheel(lightness) {
-        const ctx = wheelCanvas.getContext('2d');
-        const w = wheelCanvas.width, h = wheelCanvas.height, cx = w / 2, cy = h / 2, rad = w / 2;
+        const ctx = wheelCanvas.getContext('2d'), w = wheelCanvas.width, h = wheelCanvas.height, cx = w / 2, cy = h / 2, rad = w / 2;
         const img = ctx.createImageData(w, h), d = img.data;
         for (let y = 0; y < h; y++) {
           for (let x = 0; x < w; x++) {
             const dx = x - cx, dy = y - cy, dist = Math.hypot(dx, dy);
             if (dist > rad) continue;
-            const ang = (Math.atan2(dy, dx) * 180 / Math.PI + 360) % 360;
-            const sat = (dist / rad) * 100;
-            const hex = hslToHex(ang, sat, lightness);
+            const hex = hslToHex((Math.atan2(dy, dx) * 180 / Math.PI + 360) % 360, (dist / rad) * 100, lightness);
             const idx = (y * w + x) * 4;
-            d[idx]     = parseInt(hex.slice(1, 3), 16);
-            d[idx + 1] = parseInt(hex.slice(3, 5), 16);
-            d[idx + 2] = parseInt(hex.slice(5, 7), 16);
-            d[idx + 3] = 255;
+            d[idx] = parseInt(hex.slice(1,3),16); d[idx+1] = parseInt(hex.slice(3,5),16); d[idx+2] = parseInt(hex.slice(5,7),16); d[idx+3] = 255;
           }
         }
         ctx.putImageData(img, 0, 0);
@@ -2058,30 +2084,18 @@
       function updateWheelVisuals(hex) {
         const [h, s, l] = hexToHsl(hex);
         wheelHue = h; wheelSat = s; wheelLight = Math.max(6, Math.min(98, Math.round(l)));
-        rngWheelLight.value = wheelLight;
-        document.getElementById('val-wheel-light').textContent = wheelLight + '%';
-        paintM3Slider(rngWheelLight);
-        drawColorWheel(wheelLight);
+        rngWheelLight.value = wheelLight; document.getElementById('val-wheel-light').textContent = wheelLight + '%';
+        paintM3Slider(rngWheelLight); drawColorWheel(wheelLight);
         const r = Math.min(1, s / 100) * 50, rad = (h * Math.PI) / 180;
-        wheelThumb.style.left = (50 + r * Math.cos(rad)) + '%';
-        wheelThumb.style.top  = (50 + r * Math.sin(rad)) + '%';
-        wheelThumb.style.background = hex;
-        dlgPreviewDot.style.background = hex;
-        dlgHexInput.value = hex.toUpperCase();
+        wheelThumb.style.left = (50 + r * Math.cos(rad)) + '%'; wheelThumb.style.top = (50 + r * Math.sin(rad)) + '%';
+        wheelThumb.style.background = hex; dlgPreviewDot.style.background = hex; dlgHexInput.value = hex.toUpperCase();
       }
 
       function commitWheelColor(hex) {
         if (!/^#[0-9a-fA-F]{6}$/.test(hex)) return;
-        wheelThumb.style.background = hex;
-        dlgPreviewDot.style.background = hex;
-        dlgHexInput.value = hex.toUpperCase();
-        if (activeColorTarget === 'seed') {
-          applyMaterialYouTheme(hex, false);
-        } else {
-          curPal()[activeColorTarget] = hex.toLowerCase();
-          syncColorChips();
-          renderQR();
-        }
+        wheelThumb.style.background = hex; dlgPreviewDot.style.background = hex; dlgHexInput.value = hex.toUpperCase();
+        if (activeColorTarget === 'seed') applyMaterialYouTheme(hex, false);
+        else { curPal()[activeColorTarget] = hex.toLowerCase(); syncColorChips(); renderQR(); }
       }
 
       function openColorWheelModal(targetKey, title) {
@@ -2089,25 +2103,20 @@
         document.getElementById('color-dlg-title').textContent = title;
         const currentHex = targetKey === 'seed' ? state.seedColor : curPal()[targetKey];
         updateWheelVisuals(currentHex);
-        // Quick swatches: Material You palette + Black/White
         const t = generateMaterialYouTokens(state.seedColor, state.qrMode === 'dark');
         const quick = [t.pri, t.qrAccent2, t.priC, t.onPriC, t.terC, '#ffffff', '#110d11', '#000000'];
         document.getElementById('dlg-quick-swatches').innerHTML = quick.map(c =>
           `<button class="swatch" data-qcol="${c}" style="background:${c};border-color:${c.toLowerCase() === currentHex.toLowerCase() ? 'var(--ink)' : 'rgba(128,128,128,0.28)'}" type="button" aria-label="${c}"></button>`
         ).join('');
-        vibe(8);
-        colorDlg.showModal();
+        vibe(8); colorDlg.showModal();
       }
 
       function pickWheelPointer(e) {
-        const rect = wheelStage.getBoundingClientRect();
-        const cx = rect.left + rect.width / 2, cy = rect.top + rect.height / 2, maxR = rect.width / 2;
+        const rect = wheelStage.getBoundingClientRect(), cx = rect.left + rect.width / 2, cy = rect.top + rect.height / 2, maxR = rect.width / 2;
         let dx = e.clientX - cx, dy = e.clientY - cy, dist = Math.hypot(dx, dy);
         if (dist > maxR) { dx = (dx / dist) * maxR; dy = (dy / dist) * maxR; dist = maxR; }
-        wheelHue = (Math.atan2(dy, dx) * 180 / Math.PI + 360) % 360;
-        wheelSat = (dist / maxR) * 100;
-        wheelThumb.style.left = (50 + (dx / rect.width) * 100) + '%';
-        wheelThumb.style.top  = (50 + (dy / rect.height) * 100) + '%';
+        wheelHue = (Math.atan2(dy, dx) * 180 / Math.PI + 360) % 360; wheelSat = (dist / maxR) * 100;
+        wheelThumb.style.left = (50 + (dx / rect.width) * 100) + '%'; wheelThumb.style.top = (50 + (dy / rect.height) * 100) + '%';
         commitWheelColor(hslToHex(wheelHue, wheelSat, wheelLight));
       }
 
@@ -2116,71 +2125,38 @@
       wheelStage.addEventListener('pointermove', e => { if (wheelDrag) pickWheelPointer(e); });
       wheelStage.addEventListener('pointerup', () => { wheelDrag = false; });
       wheelStage.addEventListener('pointercancel', () => { wheelDrag = false; });
-
       rngWheelLight.addEventListener('input', () => {
-        wheelLight = Number(rngWheelLight.value);
-        document.getElementById('val-wheel-light').textContent = wheelLight + '%';
-        drawColorWheel(wheelLight);
-        commitWheelColor(hslToHex(wheelHue, wheelSat, wheelLight));
+        wheelLight = Number(rngWheelLight.value); document.getElementById('val-wheel-light').textContent = wheelLight + '%';
+        drawColorWheel(wheelLight); commitWheelColor(hslToHex(wheelHue, wheelSat, wheelLight));
       });
       dlgHexInput.addEventListener('change', () => {
-        let v = dlgHexInput.value.trim();
-        if (!v.startsWith('#')) v = '#' + v;
+        let v = dlgHexInput.value.trim(); if (!v.startsWith('#')) v = '#' + v;
         if (/^#[0-9a-fA-F]{6}$/.test(v)) { updateWheelVisuals(v); commitWheelColor(v); }
       });
       document.getElementById('dlg-quick-swatches').addEventListener('click', e => {
-        const btn = e.target.closest('[data-qcol]');
-        if (!btn) return;
-        vibe(7);
-        updateWheelVisuals(btn.dataset.qcol);
-        commitWheelColor(btn.dataset.qcol);
+        const btn = e.target.closest('[data-qcol]'); if (!btn) return;
+        vibe(7); updateWheelVisuals(btn.dataset.qcol); commitWheelColor(btn.dataset.qcol);
       });
       ['close-color-dlg', 'dlg-done-btn'].forEach(id => document.getElementById(id).addEventListener('click', () => colorDlg.close()));
       colorDlg.addEventListener('click', e => { if (e.target === colorDlg) colorDlg.close(); });
 
       /* =====================================================================
-         10. QR SVG GENERATOR (Guaranteed Safe-Zone + Rotation + Dual Mode)
+         11. QR SVG RENDERER (6 Layouts + 35 Shapes + 35 Corner Outlines)
          ===================================================================== */
       function isFinder(r, c, n) {
         return (r < 7 && c < 7) || (r < 7 && c >= n - 7) || (r >= n - 7 && c < 7);
       }
 
-      function buildCornerOuterPath(x, y, style, radiusPct) {
-        const s = 7, i = 5;
-        if (style === 'custom-round') {
-          const r = (radiusPct / 100) * 3.5;
-          return roundedRectPath(x, y, 7, 7, r) + ' ' + roundedRectPath(x + 1, y + 1, 5, 5, Math.max(0, r - 1.0));
-        }
-        if (style === 'circle')   return roundedRectPath(x, y, 7, 7, 3.5) + ' ' + roundedRectPath(x + 1, y + 1, 5, 5, 2.5);
-        if (style === 'square')   return roundedRectPath(x, y, 7, 7, 0) + ' ' + roundedRectPath(x + 1, y + 1, 5, 5, 0);
-        if (style === 'squircle') return roundedRectPath(x, y, 7, 7, 2.4) + ' ' + roundedRectPath(x + 1, y + 1, 5, 5, 1.5);
-        if (style === 'leaf') {
-          const r = Math.max(0.4, (radiusPct / 100) * 3.2), ri = Math.max(0.2, r * 0.72);
-          return `M${x},${y} h${(7-r).toFixed(2)} a${r.toFixed(2)},${r.toFixed(2)} 0 0 1 ${r.toFixed(2)},${r.toFixed(2)} v${(7-r).toFixed(2)} h-${(7-r).toFixed(2)} a${r.toFixed(2)},${r.toFixed(2)} 0 0 1 -${r.toFixed(2)},-${r.toFixed(2)} z ` +
-                 `M${x+1},${y+1} h${(5-ri).toFixed(2)} a${ri.toFixed(2)},${ri.toFixed(2)} 0 0 1 ${ri.toFixed(2)},${ri.toFixed(2)} v${(5-ri).toFixed(2)} h-${(5-ri).toFixed(2)} a${ri.toFixed(2)},${ri.toFixed(2)} 0 0 1 -${ri.toFixed(2)},-${ri.toFixed(2)} z`;
-        }
-        if (style === 'leaf-inv') {
-          const r = Math.max(0.4, (radiusPct / 100) * 3.2), ri = Math.max(0.2, r * 0.72);
-          return `M${x+r},${y} h${(7-r).toFixed(2)} v${(7-r).toFixed(2)} a${r.toFixed(2)},${r.toFixed(2)} 0 0 1 -${r.toFixed(2)},${r.toFixed(2)} h-${(7-r).toFixed(2)} v-${(7-r).toFixed(2)} a${r.toFixed(2)},${r.toFixed(2)} 0 0 1 ${r.toFixed(2)},-${r.toFixed(2)} z ` +
-                 `M${x+1+ri},${y+1} h${(5-ri).toFixed(2)} v${(5-ri).toFixed(2)} a${ri.toFixed(2)},${ri.toFixed(2)} 0 0 1 -${ri.toFixed(2)},${ri.toFixed(2)} h-${(5-ri).toFixed(2)} v-${(5-ri).toFixed(2)} a${ri.toFixed(2)},${ri.toFixed(2)} 0 0 1 ${ri.toFixed(2)},-${ri.toFixed(2)} z`;
-        }
-        if (style === 'arch')    return `M${x},${y+7} v-3.6 a3.5,3.5 0 0 1 7,0 v3.6 z M${x+1},${y+6} v-2.6 a2.5,2.5 0 0 1 5,0 v2.6 z`;
-        if (style === 'octagon') {
-          const o = 1.6, oi = 1.2;
-          return `M${x+o},${y} h${s-2*o} l${o},${o} v${s-2*o} l-${o},${o} h-${s-2*o} l-${o},-${o} v-${s-2*o} z ` +
-                 `M${x+1+oi},${y+1} h${i-2*oi} l${oi},${oi} v${i-2*oi} l-${oi},${oi} h-${i-2*oi} l-${oi},-${oi} v-${i-2*oi} z`;
-        }
-        if (style === 'cushion') {
-          return `M${x+0.4},${y+0.4} Q${x+3.5},${y+1.1} ${x+6.6},${y+0.4} Q${x+5.9},${y+3.5} ${x+6.6},${y+6.6} Q${x+3.5},${y+5.9} ${x+0.4},${y+6.6} Q${x+1.1},${y+3.5} ${x+0.4},${y+0.4} Z ` +
-                 `M${x+1.3},${y+1.3} Q${x+3.5},${y+1.8} ${x+5.7},${y+1.3} Q${x+5.2},${y+3.5} ${x+5.7},${y+5.7} Q${x+3.5},${y+5.2} ${x+1.3},${y+5.7} Q${x+1.8},${y+3.5} ${x+1.3},${y+1.3} Z`;
-        }
-        if (style === 'clover4') {
-          const cx = x + 3.5, cy = y + 3.5;
-          const ring = (rad) => polarPath(t => (1 + 0.08 * Math.cos(4 * t)) / 1.08, 40, rad)
-            .replace(/([-\d.]+),([-\d.]+)/g, (_, px, py) => `${(cx + parseFloat(px)).toFixed(3)},${(cy + parseFloat(py)).toFixed(3)}`);
-          return ring(3.6) + ' ' + ring(2.55);
-        }
-        return roundedRectPath(x, y, 7, 7, 2.0) + ' ' + roundedRectPath(x + 1, y + 1, 5, 5, 1.1);
+      // Per-corner rounded rect for connected / fluid / bar / classy modules
+      function modulePathWithCorners(x, y, w, h, tl, tr, br, bl) {
+        return `M${(x + tl).toFixed(3)},${y.toFixed(3)} H${(x + w - tr).toFixed(3)} ` +
+               (tr > 0.001 ? `A${tr.toFixed(3)},${tr.toFixed(3)} 0 0 1 ${(x + w).toFixed(3)},${(y + tr).toFixed(3)} ` : '') +
+               `V${(y + h - br).toFixed(3)} ` +
+               (br > 0.001 ? `A${br.toFixed(3)},${br.toFixed(3)} 0 0 1 ${(x + w - br).toFixed(3)},${(y + h).toFixed(3)} ` : '') +
+               `H${(x + bl).toFixed(3)} ` +
+               (bl > 0.001 ? `A${bl.toFixed(3)},${bl.toFixed(3)} 0 0 1 ${x.toFixed(3)},${(y + h - bl).toFixed(3)} ` : '') +
+               `V${(y + tl).toFixed(3)} ` +
+               (tl > 0.001 ? `A${tl.toFixed(3)},${tl.toFixed(3)} 0 0 1 ${(x + tl).toFixed(3)},${y.toFixed(3)} ` : '') + 'Z';
       }
 
       function buildQrSvgString(modeOverride = null) {
@@ -2190,15 +2166,8 @@
         const content = (state.text || 'https://anis-mondal.vercel.app').trim();
 
         let qr;
-        try {
-          qr = window.qrcode(0, state.ecLevel);
-          qr.addData(content);
-          qr.make();
-        } catch {
-          qr = window.qrcode(0, 'M');
-          qr.addData(content.slice(0, 420));
-          qr.make();
-        }
+        try { qr = window.qrcode(0, state.ecLevel); qr.addData(content); qr.make(); }
+        catch { qr = window.qrcode(0, 'M'); qr.addData(content.slice(0, 420)); qr.make(); }
 
         const n = qr.getModuleCount();
         const extraPad = state.borderStyle !== 'none' ? Math.max(1.2, state.borderWidth * 1.15) : 0;
@@ -2206,90 +2175,170 @@
         const total = n + m * 2;
         const cardR = (state.borderRadiusPct / 100) * total;
 
-        // Strict No-Touch Safe Zone around Center Logo / Masked Photo
+        // Center No-Touch Safe Zone
         const hasIcon = state.iconType !== 'none' && (state.iconSvgInner || state.iconDataUrl);
         const iconModules = hasIcon ? n * state.logoSize : 0;
         const badgeR = hasIcon ? (iconModules / 2) + (state.showBadgeBg ? 0.55 : 0.25) : 0;
-        // Add module half-diagonal (~0.72) + user safe pad so NO dot corner can touch the logo or badge
         const safeClearRadius = hasIcon ? badgeR + state.logoPad + 0.55 : 0;
         const centerMod = n / 2;
 
+        // Build clean boolean matrix of active data modules
+        const active = Array.from({ length: n }, () => new Uint8Array(n));
+        for (let r = 0; r < n; r++) {
+          for (let c = 0; c < n; c++) {
+            if (!qr.isDark(r, c) || isFinder(r, c, n)) continue;
+            if (hasIcon && Math.hypot((c + 0.5) - centerMod, (r + 0.5) - centerMod) < safeClearRadius) continue;
+            active[r][c] = 1;
+          }
+        }
+        const isOn = (r, c) => r >= 0 && c >= 0 && r < n && c < n && active[r][c] === 1;
+
         const rad = (state.gradAngle * Math.PI) / 180;
-        const x1 = (50 - 50 * Math.cos(rad)).toFixed(1) + '%';
-        const y1 = (50 - 50 * Math.sin(rad)).toFixed(1) + '%';
-        const x2 = (50 + 50 * Math.cos(rad)).toFixed(1) + '%';
-        const y2 = (50 + 50 * Math.sin(rad)).toFixed(1) + '%';
+        const x1 = (50 - 50 * Math.cos(rad)).toFixed(1) + '%', y1 = (50 - 50 * Math.sin(rad)).toFixed(1) + '%';
+        const x2 = (50 + 50 * Math.cos(rad)).toFixed(1) + '%', y2 = (50 + 50 * Math.sin(rad)).toFixed(1) + '%';
 
         const dotFill = state.useGradient ? 'url(#qr-grad)' : pal.fg1;
         const cOuterFill = state.useCornerColor ? pal.cornerOuterColor : dotFill;
         const cInnerFill = state.useCornerColor ? pal.cornerInnerColor : dotFill;
 
-        const dotPathD = (state.dotShape === 'rounded' || state.dotShape === 'square')
-          ? roundedRectPath(-0.92, -0.92, 1.84, 1.84, (state.dotRadiusPct / 50) * 0.92)
-          : (SHAPE_MAP[state.dotShape] || SHAPE_MAP.rounded).d;
-
-        const innerEyeD = (state.cornerInner === 'rounded' || state.cornerInner === 'square')
-          ? roundedRectPath(-0.96, -0.96, 1.92, 1.92, (state.cornerInnerRadiusPct / 100) * 0.96)
-          : (SHAPE_MAP[state.cornerInner] || SHAPE_MAP.rounded).d;
-
-        const halfScale = 0.5 * state.dotScale;
-        const dotRotAttr = state.dotRot ? ` rotate(${state.dotRot})` : '';
-        const eyeRotAttr = state.cornerInnerRot ? ` rotate(${state.cornerInnerRot})` : '';
-
+        // Generate Data Dots based on selected Layout Style
         let dotsMarkup = '';
-        for (let r = 0; r < n; r++) {
-          for (let c = 0; c < n; c++) {
-            if (!qr.isDark(r, c) || isFinder(r, c, n)) continue;
-            if (hasIcon && Math.hypot((c + 0.5) - centerMod, (r + 0.5) - centerMod) < safeClearRadius) continue;
-            dotsMarkup += `<use href="#m3-dot" transform="translate(${(m + c + 0.5).toFixed(2)},${(m + r + 0.5).toFixed(2)})${dotRotAttr} scale(${halfScale.toFixed(3)})"/>`;
+        const dotPathD = state.dotShape === 'square'
+          ? roundedRectPath(-0.92, -0.92, 1.84, 1.84, (state.dotRadiusPct / 50) * 0.92)
+          : (SHAPE_MAP[state.dotShape] || SHAPE_MAP.square).d;
+
+        if (state.dotLayout === 'shapes') {
+          const halfScale = 0.5 * state.dotScale;
+          const rotAttr = state.dotRot ? ` rotate(${state.dotRot})` : '';
+          for (let r = 0; r < n; r++) {
+            for (let c = 0; c < n; c++) {
+              if (!active[r][c]) continue;
+              dotsMarkup += `<use href="#m3-dot" transform="translate(${(m + c + 0.5).toFixed(2)},${(m + r + 0.5).toFixed(2)})${rotAttr} scale(${halfScale.toFixed(3)})"/>`;
+            }
           }
+        } else if (state.dotLayout === 'bars-h') {
+          const h = Math.min(1, state.dotScale), dy = (1 - h) / 2;
+          const rMax = (state.dotRadiusPct / 50) * (h / 2);
+          let pathD = '';
+          for (let r = 0; r < n; r++) {
+            let c = 0;
+            while (c < n) {
+              if (!active[r][c]) { c++; continue; }
+              let start = c;
+              while (c < n && active[r][c]) c++;
+              const w = (c - start) - (1 - Math.min(1, state.dotScale));
+              const dx = (1 - Math.min(1, state.dotScale)) / 2;
+              pathD += roundedRectPath(m + start + dx, m + r + dy, Math.max(h, w), h, rMax);
+            }
+          }
+          dotsMarkup = `<path d="${pathD}"/>`;
+        } else if (state.dotLayout === 'bars-v') {
+          const w = Math.min(1, state.dotScale), dx = (1 - w) / 2;
+          const rMax = (state.dotRadiusPct / 50) * (w / 2);
+          let pathD = '';
+          for (let c = 0; c < n; c++) {
+            let r = 0;
+            while (r < n) {
+              if (!active[r][c]) { r++; continue; }
+              let start = r;
+              while (r < n && active[r][c]) r++;
+              const h = (r - start) - (1 - Math.min(1, state.dotScale));
+              const dy = (1 - Math.min(1, state.dotScale)) / 2;
+              pathD += roundedRectPath(m + c + dx, m + start + dy, w, Math.max(w, h), rMax);
+            }
+          }
+          dotsMarkup = `<path d="${pathD}"/>`;
+        } else if (state.dotLayout === 'connected' || state.dotLayout === 'fluid') {
+          const rVal = (state.dotRadiusPct / 50) * 0.49;
+          const ov = 0.025; // tiny overlap prevents hairline gaps
+          let pathD = '';
+          for (let r = 0; r < n; r++) {
+            for (let c = 0; c < n; c++) {
+              if (!active[r][c]) continue;
+              const top = isOn(r - 1, c), bot = isOn(r + 1, c), lft = isOn(r, c - 1), rgt = isOn(r, c + 1);
+              const tl = (!top && !lft) ? rVal : 0;
+              const tr = (!top && !rgt) ? rVal : 0;
+              const br = (!bot && !rgt) ? rVal : 0;
+              const bl = (!bot && !lft) ? rVal : 0;
+              pathD += modulePathWithCorners(m + c - ov, m + r - ov, 1 + 2 * ov, 1 + 2 * ov, tl, tr, br, bl);
+
+              // Fluid concave inner corner fillets
+              if (state.dotLayout === 'fluid' && rVal > 0.08) {
+                const fr = Math.min(0.42, rVal * 0.82);
+                const x0 = m + c, y0 = m + r;
+                if (top && lft && !isOn(r - 1, c - 1)) pathD += `M${x0},${y0} H${(x0-fr).toFixed(3)} A${fr.toFixed(3)},${fr.toFixed(3)} 0 0 0 ${x0},${(y0-fr).toFixed(3)} Z`;
+                if (top && rgt && !isOn(r - 1, c + 1)) pathD += `M${x0+1},${y0} V${(y0-fr).toFixed(3)} A${fr.toFixed(3)},${fr.toFixed(3)} 0 0 0 ${(x0+1+fr).toFixed(3)},${y0} Z`;
+                if (bot && rgt && !isOn(r + 1, c + 1)) pathD += `M${x0+1},${y0+1} H${(x0+1+fr).toFixed(3)} A${fr.toFixed(3)},${fr.toFixed(3)} 0 0 0 ${x0+1},${(y0+1+fr).toFixed(3)} Z`;
+                if (bot && lft && !isOn(r + 1, c - 1)) pathD += `M${x0},${y0+1} V${(y0+1+fr).toFixed(3)} A${fr.toFixed(3)},${fr.toFixed(3)} 0 0 0 ${(x0-fr).toFixed(3)},${y0+1} Z`;
+              }
+            }
+          }
+          dotsMarkup = `<path d="${pathD}"/>`;
+        } else if (state.dotLayout === 'classy') {
+          const s = Math.min(1.02, state.dotScale), off = (1 - s) / 2;
+          const rVal = (state.dotRadiusPct / 50) * (s * 0.49);
+          let pathD = '';
+          for (let r = 0; r < n; r++) {
+            for (let c = 0; c < n; c++) {
+              if (!active[r][c]) continue;
+              pathD += modulePathWithCorners(m + c + off, m + r + off, s, s, rVal, 0, rVal, 0);
+            }
+          }
+          dotsMarkup = `<path d="${pathD}"/>`;
         }
 
+        // 3 Big Corner Finder Boxes (Custom Rounded OR Any of the 35 Expressive Outline Shapes!)
+        const innerEyeD = state.cornerInner === 'square'
+          ? roundedRectPath(-0.94, -0.94, 1.88, 1.88, (state.cornerInnerRadiusPct / 100) * 0.94)
+          : (SHAPE_MAP[state.cornerInner] || SHAPE_MAP.square).d;
+
+        const eyeRotAttr = state.cornerInnerRot ? ` rotate(${state.cornerInnerRot})` : '';
+        const outerRotAttr = state.cornerOuterRot ? ` rotate(${state.cornerOuterRot})` : '';
+        const outerShapeD = (SHAPE_MAP[state.cornerOuterShape] || SHAPE_MAP['cookie-4']).d;
         const corners = [[m, m], [m + n - 7, m], [m, m + n - 7]];
         let cornersMarkup = '';
+
         for (const [cx, cy] of corners) {
-          cornersMarkup += `<path fill-rule="evenodd" fill="${cOuterFill}" d="${buildCornerOuterPath(cx, cy, state.cornerOuter, state.cornerOuterRadiusPct)}"/>`;
+          if (state.cornerOuterMode === 'slider') {
+            const r = (state.cornerOuterRadiusPct / 100) * 3.5;
+            const d = roundedRectPath(cx, cy, 7, 7, r) + ' ' + roundedRectPath(cx + 1, cy + 1, 5, 5, Math.max(0, r - 1.0));
+            cornersMarkup += `<path fill-rule="evenodd" fill="${cOuterFill}" d="${d}"/>`;
+          } else {
+            // Any of the 35 Expressive Shapes rendered as a crisp hollow outline frame!
+            cornersMarkup += `<path d="${outerShapeD}" fill="none" stroke="${cOuterFill}" stroke-width="0.33" stroke-linejoin="round" stroke-linecap="round" transform="translate(${(cx + 3.5).toFixed(2)},${(cy + 3.5).toFixed(2)})${outerRotAttr} scale(3.04)"/>`;
+          }
           cornersMarkup += `<use href="#m3-eye" fill="${cInnerFill}" transform="translate(${(cx + 3.5).toFixed(2)},${(cy + 3.5).toFixed(2)})${eyeRotAttr} scale(1.52)"/>`;
         }
 
+        // Center Logo / Photo with 35 Funky Mask Shapes
         let iconMarkup = '';
         if (hasIcon) {
           const mid = total / 2;
-          const badgeD = (SHAPE_MAP[state.badgeShape] || SHAPE_MAP.squircle).d;
+          const badgeD = (SHAPE_MAP[state.badgeShape] || SHAPE_MAP['cookie-4']).d;
           const bRot = state.badgeRot ? ` rotate(${state.badgeRot})` : '';
           iconMarkup += `<g transform="translate(${mid.toFixed(2)},${mid.toFixed(2)})">`;
-
           if (state.iconType === 'iconify' && state.iconSvgInner) {
-            if (state.showBadgeBg) {
-              iconMarkup += `<path d="${badgeD}" transform="${bRot} scale(${badgeR.toFixed(3)})" fill="${pal.iconBg}"/>`;
-            }
+            if (state.showBadgeBg) iconMarkup += `<path d="${badgeD}" transform="${bRot} scale(${badgeR.toFixed(3)})" fill="${pal.iconBg}"/>`;
             const icSize = iconModules * (state.showBadgeBg ? 0.64 : 0.90);
             iconMarkup += `<svg x="${(-icSize / 2).toFixed(2)}" y="${(-icSize / 2).toFixed(2)}" width="${icSize.toFixed(2)}" height="${icSize.toFixed(2)}" viewBox="${state.iconViewBox}" fill="${pal.iconFg}" color="${pal.iconFg}">${state.iconSvgInner}</svg>`;
           } else if (state.iconType === 'upload' && state.iconDataUrl) {
             if (state.uploadMode === 'photo') {
-              // Photo cropped into Material You Funky Shape with optional outer frame
-              if (state.showBadgeBg) {
-                iconMarkup += `<path d="${badgeD}" transform="${bRot} scale(${(badgeR * 1.04).toFixed(3)})" fill="${pal.iconBg}"/>`;
-              }
-              const photoScale = state.showBadgeBg ? badgeR * 0.90 : badgeR;
-              const imgSize = photoScale * 2.04;
+              if (state.showBadgeBg) iconMarkup += `<path d="${badgeD}" transform="${bRot} scale(${(badgeR * 1.04).toFixed(3)})" fill="${pal.iconBg}"/>`;
+              const photoScale = state.showBadgeBg ? badgeR * 0.90 : badgeR, imgSize = photoScale * 2.04;
               iconMarkup += `<clipPath id="photo-funky-clip"><path d="${badgeD}" transform="${bRot} scale(${photoScale.toFixed(3)})"/></clipPath>`;
-              iconMarkup += `<image href="${state.iconDataUrl}" x="${(-imgSize / 2).toFixed(2)}" y="${(-imgSize / 2).toFixed(2)}" width="${imgSize.toFixed(2)}" height="${imgSize.toFixed(2)}" preserveAspectRatio="xMidYMid slice" clip-path="url(#photo-funky-clip)"/>`;
+              iconMarkup += `<image href="${state.iconDataUrl}" xlink:href="${state.iconDataUrl}" x="${(-imgSize / 2).toFixed(2)}" y="${(-imgSize / 2).toFixed(2)}" width="${imgSize.toFixed(2)}" height="${imgSize.toFixed(2)}" preserveAspectRatio="xMidYMid slice" clip-path="url(#photo-funky-clip)"/>`;
             } else {
-              // Simple Uploaded Logo + optional Funky Shape background
-              if (state.showBadgeBg) {
-                iconMarkup += `<path d="${badgeD}" transform="${bRot} scale(${badgeR.toFixed(3)})" fill="${pal.iconBg}"/>`;
-              }
+              if (state.showBadgeBg) iconMarkup += `<path d="${badgeD}" transform="${bRot} scale(${badgeR.toFixed(3)})" fill="${pal.iconBg}"/>`;
               const imgSize = iconModules * (state.showBadgeBg ? 0.72 : 0.94);
-              iconMarkup += `<image href="${state.iconDataUrl}" x="${(-imgSize / 2).toFixed(2)}" y="${(-imgSize / 2).toFixed(2)}" width="${imgSize.toFixed(2)}" height="${imgSize.toFixed(2)}" preserveAspectRatio="xMidYMid meet"/>`;
+              iconMarkup += `<image href="${state.iconDataUrl}" xlink:href="${state.iconDataUrl}" x="${(-imgSize / 2).toFixed(2)}" y="${(-imgSize / 2).toFixed(2)}" width="${imgSize.toFixed(2)}" height="${imgSize.toFixed(2)}" preserveAspectRatio="xMidYMid meet"/>`;
             }
           }
           iconMarkup += `</g>`;
         }
 
+        // Outer Card Background & Border
         const bw = state.borderWidth, halfBw = bw / 2, innerR = Math.max(0, cardR - halfBw);
         const bgMarkup = state.transparentBg ? '' : `<rect x="0" y="0" width="${total}" height="${total}" rx="${cardR.toFixed(2)}" ry="${cardR.toFixed(2)}" fill="${pal.bg}"/>`;
-
         let borderMarkup = '';
         if (state.borderStyle !== 'none' && bw > 0.05) {
           const strokeCol = state.borderStyle === 'gradient' ? 'url(#qr-grad)' : pal.borderColor;
@@ -2301,14 +2350,12 @@
           } else {
             const dash = state.borderStyle === 'dashed'
               ? `stroke-dasharray="${(bw * 2.2).toFixed(2)} ${(bw * 1.4).toFixed(2)}" stroke-linecap="round"`
-              : (state.borderStyle === 'dotted'
-                ? `stroke-dasharray="0.01 ${(bw * 1.75).toFixed(2)}" stroke-linecap="round"`
-                : '');
+              : (state.borderStyle === 'dotted' ? `stroke-dasharray="0.01 ${(bw * 1.75).toFixed(2)}" stroke-linecap="round"` : '');
             borderMarkup = `<rect x="${halfBw.toFixed(2)}" y="${halfBw.toFixed(2)}" width="${(total - bw).toFixed(2)}" height="${(total - bw).toFixed(2)}" rx="${innerR.toFixed(2)}" ry="${innerR.toFixed(2)}" fill="none" stroke="${strokeCol}" stroke-width="${bw.toFixed(2)}" ${dash}/>`;
           }
         }
 
-        return `<svg id="qr-export-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${total} ${total}" shape-rendering="geometricPrecision">` +
+        return `<svg id="qr-export-svg" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 ${total} ${total}" shape-rendering="geometricPrecision">` +
           `<defs>` +
             `<linearGradient id="qr-grad" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}">` +
               `<stop offset="0%" stop-color="${pal.fg1}"/><stop offset="100%" stop-color="${pal.fg2}"/>` +
@@ -2326,68 +2373,88 @@
         if (svgStr) host.innerHTML = svgStr;
         document.getElementById('qr-stage').classList.toggle('is-transparent', state.transparentBg);
       }
-
       window.__onQrLibReady = () => renderQR();
 
       /* =====================================================================
-         11. POPULATE GRIDS & BIND ALL INTERACTIONS
+         12. POPULATE GRIDS, LOGO BROWSER POPUP & BIND ALL CONTROLS
          ===================================================================== */
-      // 35 Dot Shapes
-      const dotGrid = document.getElementById('dot-shapes-grid');
-      dotGrid.innerHTML = M3_SHAPES.map(s => `
-        <button class="shape-item ${s.id === state.dotShape ? 'is-active' : ''}" data-dot="${s.id}" type="button">
-          <svg viewBox="-1.08 -1.08 2.16 2.16"><path d="${s.d}"/></svg>
-          <span>${s.name}</span>
+      // Dot Layout Cards
+      const layoutGrid = document.getElementById('dot-layout-grid');
+      layoutGrid.innerHTML = DOT_LAYOUTS.map(l => `
+        <button class="layout-card ${l.id === state.dotLayout ? 'is-active' : ''}" data-layout="${l.id}" type="button">
+          <svg viewBox="0 0 24 24">${l.icon}</svg>
+          <strong>${l.name}</strong>
+          <small>${l.sub}</small>
         </button>`).join('');
+
+      function syncLayoutUI() {
+        const isShapes = state.dotLayout === 'shapes';
+        document.getElementById('expressive-dots-wrap').style.display = isShapes ? 'flex' : 'none';
+        document.getElementById('dot-roundness-row').style.display = (!isShapes || state.dotShape === 'square') ? 'flex' : 'none';
+        const lObj = DOT_LAYOUTS.find(x => x.id === state.dotLayout);
+        if (lObj) document.getElementById('layout-label').textContent = lObj.name;
+      }
+
+      layoutGrid.addEventListener('click', e => {
+        const btn = e.target.closest('[data-layout]'); if (!btn) return;
+        state.dotLayout = btn.dataset.layout;
+        layoutGrid.querySelectorAll('.layout-card').forEach(b => b.classList.toggle('is-active', b === btn));
+        syncLayoutUI(); vibe(7); bounceQrStage(); renderQR();
+      });
+
+      // Helper to populate 35-shape grids
+      function populateShapeGrid(el, activeId, attr, outline = false) {
+        el.innerHTML = M3_SHAPES.map(s => `
+          <button class="shape-item ${outline ? 'outline-preview' : ''} ${s.id === activeId ? 'is-active' : ''}" data-${attr}="${s.id}" type="button" title="${s.name}">
+            <svg viewBox="-1.16 -1.16 2.32 2.32"><path d="${s.d}"/></svg>
+            <span>${s.name}</span>
+          </button>`).join('');
+      }
+
+      const dotGrid = document.getElementById('dot-shapes-grid');
+      populateShapeGrid(dotGrid, state.dotShape, 'dot');
       dotGrid.addEventListener('click', e => {
-        const btn = e.target.closest('[data-dot]');
-        if (!btn) return;
+        const btn = e.target.closest('[data-dot]'); if (!btn) return;
         state.dotShape = btn.dataset.dot;
         dotGrid.querySelectorAll('.shape-item').forEach(b => b.classList.toggle('is-active', b === btn));
         document.getElementById('dot-shape-label').textContent = SHAPE_MAP[state.dotShape].name;
-        vibe(6); renderQR();
+        syncLayoutUI(); vibe(6); renderQR();
       });
 
-      // Corner Outer Frames
       const cOuterGrid = document.getElementById('corner-outer-grid');
-      cOuterGrid.innerHTML = CORNER_FRAMES.map(f => `
-        <button class="shape-item ${f.id === state.cornerOuter ? 'is-active' : ''}" data-couter="${f.id}" type="button">
-          <svg viewBox="-0.5 -0.5 8 8"><path fill-rule="evenodd" d="${buildCornerOuterPath(0, 0, f.id, 55)}"/></svg>
-          <span>${f.name}</span>
-        </button>`).join('');
+      populateShapeGrid(cOuterGrid, state.cornerOuterShape, 'couter', true);
       cOuterGrid.addEventListener('click', e => {
-        const btn = e.target.closest('[data-couter]');
-        if (!btn) return;
-        state.cornerOuter = btn.dataset.couter;
+        const btn = e.target.closest('[data-couter]'); if (!btn) return;
+        state.cornerOuterShape = btn.dataset.couter;
         cOuterGrid.querySelectorAll('.shape-item').forEach(b => b.classList.toggle('is-active', b === btn));
+        document.getElementById('couter-label').textContent = SHAPE_MAP[state.cornerOuterShape].name;
         vibe(6); renderQR();
       });
 
-      // Corner Inner Eyes (35 Shapes)
+      document.getElementById('couter-mode-pills').addEventListener('click', e => {
+        const btn = e.target.closest('[data-comode]'); if (!btn) return;
+        state.cornerOuterMode = btn.dataset.comode;
+        document.querySelectorAll('#couter-mode-pills .sub-pill').forEach(b => b.classList.toggle('is-active', b === btn));
+        document.getElementById('couter-radius-row').style.display = state.cornerOuterMode === 'slider' ? 'flex' : 'none';
+        document.getElementById('couter-shapes-wrap').style.display = state.cornerOuterMode === 'shape' ? 'flex' : 'none';
+        document.getElementById('couter-label').textContent = state.cornerOuterMode === 'slider' ? 'Slider Rounded' : SHAPE_MAP[state.cornerOuterShape].name;
+        vibe(6); renderQR();
+      });
+
       const cInnerGrid = document.getElementById('corner-inner-grid');
-      cInnerGrid.innerHTML = M3_SHAPES.map(s => `
-        <button class="shape-item ${s.id === state.cornerInner ? 'is-active' : ''}" data-cinner="${s.id}" type="button">
-          <svg viewBox="-1.08 -1.08 2.16 2.16"><path d="${s.d}"/></svg>
-          <span>${s.name}</span>
-        </button>`).join('');
+      populateShapeGrid(cInnerGrid, state.cornerInner, 'cinner');
       cInnerGrid.addEventListener('click', e => {
-        const btn = e.target.closest('[data-cinner]');
-        if (!btn) return;
+        const btn = e.target.closest('[data-cinner]'); if (!btn) return;
         state.cornerInner = btn.dataset.cinner;
         cInnerGrid.querySelectorAll('.shape-item').forEach(b => b.classList.toggle('is-active', b === btn));
+        document.getElementById('cinner-label').textContent = SHAPE_MAP[state.cornerInner].name;
         vibe(6); renderQR();
       });
 
-      // 35 Funky Shapes for Center Logo / Photo Mask
       const badgeGrid = document.getElementById('badge-shapes-grid');
-      badgeGrid.innerHTML = M3_SHAPES.map(s => `
-        <button class="shape-item ${s.id === state.badgeShape ? 'is-active' : ''}" data-bshape="${s.id}" type="button">
-          <svg viewBox="-1.08 -1.08 2.16 2.16"><path d="${s.d}"/></svg>
-          <span>${s.name}</span>
-        </button>`).join('');
+      populateShapeGrid(badgeGrid, state.badgeShape, 'bshape');
       badgeGrid.addEventListener('click', e => {
-        const btn = e.target.closest('[data-bshape]');
-        if (!btn) return;
+        const btn = e.target.closest('[data-bshape]'); if (!btn) return;
         state.badgeShape = btn.dataset.bshape;
         badgeGrid.querySelectorAll('.shape-item').forEach(b => b.classList.toggle('is-active', b === btn));
         document.getElementById('badge-shape-label').textContent = SHAPE_MAP[state.badgeShape].name;
@@ -2396,12 +2463,201 @@
 
       // Outer Border Styles
       document.getElementById('border-styles').addEventListener('click', e => {
-        const btn = e.target.closest('[data-bstyle]');
-        if (!btn) return;
+        const btn = e.target.closest('[data-bstyle]'); if (!btn) return;
         state.borderStyle = btn.dataset.bstyle;
         document.querySelectorAll('#border-styles .sub-pill').forEach(b => b.classList.toggle('is-active', b === btn));
         document.getElementById('border-style-badge').textContent = btn.textContent;
         vibe(6); renderQR();
+      });
+
+      // Active Logo Bar Sync
+      function syncActiveLogoUI() {
+        const bar = document.getElementById('active-logo-bar');
+        const thumb = document.getElementById('active-logo-thumb');
+        const nameEl = document.getElementById('active-logo-name');
+        const badge = document.getElementById('active-icon-badge');
+        const upRow = document.getElementById('upload-mode-row');
+
+        if (state.iconType === 'none') {
+          bar.classList.remove('is-shown');
+          upRow.style.display = 'none';
+          badge.textContent = 'None';
+        } else if (state.iconType === 'upload') {
+          bar.classList.add('is-shown');
+          upRow.style.display = 'flex';
+          thumb.innerHTML = `<img src="${state.iconDataUrl}" alt="Uploaded" style="width:100%;height:100%;object-fit:cover">`;
+          nameEl.textContent = state.iconLabel || 'Uploaded Image';
+          badge.textContent = 'Custom Image';
+        } else if (state.iconType === 'iconify') {
+          bar.classList.add('is-shown');
+          upRow.style.display = 'none';
+          thumb.innerHTML = `<img src="${iconifyUrl(state.iconId)}" alt="${state.iconLabel}">`;
+          nameEl.textContent = state.iconLabel;
+          badge.textContent = state.iconLabel;
+        }
+        document.querySelectorAll('.icon-card').forEach(b => b.classList.toggle('is-active', state.iconType === 'iconify' && b.dataset.iconId === state.iconId));
+      }
+
+      // Iconify Helpers + Fixed Smart Search + Categorized Browser Popup
+      const iconGrid = document.getElementById('icon-grid');
+      const iconifyUrl = id => { const [p, n] = id.split(':'); return `https://api.iconify.design/${p}/${n}.svg`; };
+
+      function renderIconCards(targetEl, list) {
+        targetEl.innerHTML = list.map(ic => `
+          <button class="icon-card ${state.iconType === 'iconify' && state.iconId === ic.id ? 'is-active' : ''}" data-icon-id="${ic.id}" data-icon-name="${ic.name}" type="button">
+            <span class="ic-box"><img class="tint-mono" loading="lazy" src="${iconifyUrl(ic.id)}" alt="${ic.name}"></span>
+            <span>${ic.name}</span>
+          </button>`).join('');
+      }
+      renderIconCards(iconGrid, ICON_CATEGORIES[0].items.slice(0, 15));
+
+      async function pickIconifyLogo(id, label) {
+        try {
+          let cached = svgCache.get(id);
+          if (!cached) {
+            const res = await fetch(iconifyUrl(id));
+            if (!res.ok) throw new Error();
+            const svg = new DOMParser().parseFromString(await res.text(), 'image/svg+xml').querySelector('svg');
+            cached = { vb: svg.getAttribute('viewBox') || '0 0 24 24', inner: svg.innerHTML.replace(/fill="(?!none)[^"]*"/g, 'fill="currentColor"') };
+            svgCache.set(id, cached);
+          }
+          // Cleanly override any previously uploaded image!
+          state.iconType = 'iconify';
+          state.iconId = id;
+          state.iconLabel = label;
+          state.iconViewBox = cached.vb;
+          state.iconSvgInner = cached.inner;
+          state.iconDataUrl = '';
+          syncActiveLogoUI();
+          vibe(7); bounceQrStage(); renderQR();
+        } catch { showToast('Internet required to load icon'); }
+      }
+
+      iconGrid.addEventListener('click', e => {
+        const btn = e.target.closest('[data-icon-id]'); if (!btn) return;
+        pickIconifyLogo(btn.dataset.iconId, btn.dataset.iconName);
+      });
+
+      // Fixed Smart Search: preserves prefix/local matches (e.g. 'd' -> Discord, Dribbble, Docker, Dropbox, Download...) AND merges API results!
+      let searchTimer = 0;
+      document.getElementById('icon-search').addEventListener('input', e => {
+        const q = e.target.value.trim().toLowerCase();
+        clearTimeout(searchTimer);
+        if (!q) { renderIconCards(iconGrid, ICON_CATEGORIES[0].items.slice(0, 15)); return; }
+
+        const starts = ALL_LOCAL_ICONS.filter(i => i.name.toLowerCase().startsWith(q));
+        const contains = ALL_LOCAL_ICONS.filter(i => !i.name.toLowerCase().startsWith(q) && (i.name.toLowerCase().includes(q) || i.id.toLowerCase().includes(q)));
+        const localMatches = [...starts, ...contains];
+        renderIconCards(iconGrid, localMatches);
+
+        if (q.length >= 2) {
+          searchTimer = setTimeout(async () => {
+            try {
+              const res = await fetch(`https://api.iconify.design/search?query=${encodeURIComponent(q)}&prefixes=simple-icons,material-symbols&limit=30`);
+              if (!res.ok) return;
+              const data = await res.json();
+              if (Array.isArray(data.icons) && data.icons.length) {
+                const seen = new Set(localMatches.map(x => x.id));
+                const remote = data.icons.filter(id => !seen.has(id)).map(id => ({
+                  id, name: id.split(':')[1].replace(/-rounded$/, '').replace(/-/g, ' ')
+                }));
+                renderIconCards(iconGrid, [...localMatches, ...remote]);
+              }
+            } catch {}
+          }, 260);
+        }
+      });
+
+      // Categorized Logo Browser Popup (No search needed — scroll & pick!)
+      const logoBrowserDlg = document.getElementById('logo-browser-dlg');
+      const browserCatPills = document.getElementById('browser-cat-pills');
+      const browserBody = document.getElementById('logo-browser-body');
+
+      function renderBrowserModal(filterCat = 'all') {
+        const cats = filterCat === 'all' ? ICON_CATEGORIES : ICON_CATEGORIES.filter(c => c.id === filterCat);
+        browserBody.innerHTML = cats.map(c => `
+          <div class="logo-cat-group">
+            <div class="logo-cat-title">${c.label}</div>
+            <div class="logo-browser-grid">
+              ${c.items.map(ic => `
+                <button class="icon-card ${state.iconType === 'iconify' && state.iconId === ic.id ? 'is-active' : ''}" data-icon-id="${ic.id}" data-icon-name="${ic.name}" type="button">
+                  <span class="ic-box"><img class="tint-mono" loading="lazy" src="${iconifyUrl(ic.id)}" alt="${ic.name}"></span>
+                  <span>${ic.name}</span>
+                </button>`).join('')}
+            </div>
+          </div>`).join('');
+      }
+
+      browserCatPills.innerHTML =
+        `<button class="sub-pill is-active" data-bcat="all" type="button">All</button>` +
+        ICON_CATEGORIES.map(c => `<button class="sub-pill" data-bcat="${c.id}" type="button">${c.label}</button>`).join('');
+
+      browserCatPills.addEventListener('click', e => {
+        const btn = e.target.closest('[data-bcat]'); if (!btn) return;
+        browserCatPills.querySelectorAll('.sub-pill').forEach(b => b.classList.toggle('is-active', b === btn));
+        renderBrowserModal(btn.dataset.bcat);
+        vibe(6);
+      });
+
+      browserBody.addEventListener('click', async e => {
+        const btn = e.target.closest('[data-icon-id]'); if (!btn) return;
+        await pickIconifyLogo(btn.dataset.iconId, btn.dataset.iconName);
+        logoBrowserDlg.close();
+        showToast(`${btn.dataset.iconName} logo applied!`);
+      });
+
+      document.getElementById('open-logo-browser').addEventListener('click', () => {
+        renderBrowserModal('all');
+        browserCatPills.querySelectorAll('.sub-pill').forEach(b => b.classList.toggle('is-active', b.dataset.bcat === 'all'));
+        vibe(8);
+        logoBrowserDlg.showModal();
+      });
+      document.getElementById('close-logo-browser').addEventListener('click', () => logoBrowserDlg.close());
+      logoBrowserDlg.addEventListener('click', e => { if (e.target === logoBrowserDlg) logoBrowserDlg.close(); });
+
+      // Fixed Mobile Photo / Logo Upload (Auto-compresses to crisp 512px PNG & resets input value!)
+      document.getElementById('logo-upload').addEventListener('change', e => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const fileName = file.name.slice(0, 18);
+        e.target.value = ''; // Reset so re-uploading or switching works every time!
+
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const maxDim = 512;
+            const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+            const cw = Math.max(1, Math.round(img.width * scale)), ch = Math.max(1, Math.round(img.height * scale));
+            const c = document.createElement('canvas');
+            c.width = cw; c.height = ch;
+            c.getContext('2d').drawImage(img, 0, 0, cw, ch);
+            state.iconType = 'upload';
+            state.iconId = '';
+            state.iconSvgInner = '';
+            state.iconLabel = fileName;
+            state.iconDataUrl = c.toDataURL('image/png');
+            syncActiveLogoUI();
+            bounceQrStage(); renderQR();
+            showToast('Image added cleanly!');
+          };
+          img.onerror = () => showToast('Could not read image');
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+
+      document.getElementById('upload-mode-row').addEventListener('click', e => {
+        const btn = e.target.closest('[data-upmode]'); if (!btn) return;
+        state.uploadMode = btn.dataset.upmode;
+        document.querySelectorAll('#upload-mode-row [data-upmode]').forEach(b => b.classList.toggle('is-active', b === btn));
+        vibe(6); renderQR();
+      });
+
+      document.getElementById('btn-remove-icon').addEventListener('click', () => {
+        state.iconType = 'none'; state.iconId = ''; state.iconLabel = ''; state.iconSvgInner = ''; state.iconDataUrl = '';
+        syncActiveLogoUI(); vibe(6); renderQR();
+        showToast('Center logo removed');
       });
 
       // Light / Dark QR Switcher
@@ -2409,9 +2665,7 @@
         state.qrMode = mode;
         document.getElementById('qr-mode-light').setAttribute('aria-pressed', String(mode === 'light'));
         document.getElementById('qr-mode-dark').setAttribute('aria-pressed', String(mode === 'dark'));
-        syncColorChips();
-        vibe(8);
-        renderQR();
+        syncColorChips(); vibe(8); bounceQrStage(); renderQR();
       };
       document.getElementById('qr-mode-light').addEventListener('click', () => setQrMode('light'));
       document.getElementById('qr-mode-dark').addEventListener('click', () => setQrMode('dark'));
@@ -2425,7 +2679,7 @@
         });
       });
 
-      // Link Input + Paste + Clear
+      // Link Input
       const qrInput = document.getElementById('qr-input');
       qrInput.addEventListener('input', () => { state.text = qrInput.value; renderQR(); });
       qrInput.addEventListener('paste', () => setTimeout(() => { state.text = qrInput.value; renderQR(); }, 10));
@@ -2433,7 +2687,7 @@
       document.getElementById('btn-paste').addEventListener('click', async () => {
         try {
           const clip = await navigator.clipboard.readText();
-          if (clip) { qrInput.value = clip; state.text = clip; renderQR(); showToast('Link pasted!'); }
+          if (clip) { qrInput.value = clip; state.text = clip; renderQR(); bounceQrStage(); showToast('Link pasted!'); }
         } catch { showToast('Allow clipboard permission to paste'); }
       });
 
@@ -2442,120 +2696,20 @@
       const seedBox = document.getElementById('m3-seed-presets');
       seedBox.innerHTML = SEED_PRESETS.map(hex => `<button class="swatch" data-seed="${hex}" style="background:${hex}" type="button" aria-label="${hex}"></button>`).join('');
       seedBox.addEventListener('click', e => {
-        const btn = e.target.closest('[data-seed]');
-        if (!btn) return;
-        vibe(8);
-        applyMaterialYouTheme(btn.dataset.seed, true);
-        showToast('Material You palette applied!');
+        const btn = e.target.closest('[data-seed]'); if (!btn) return;
+        vibe(8); applyMaterialYouTheme(btn.dataset.seed, true); bounceQrStage(); showToast('Material You palette applied!');
       });
       document.getElementById('open-seed-wheel').addEventListener('click', () => openColorWheelModal('seed', 'Material You Seed Color'));
       document.getElementById('seed-wheel-trigger').addEventListener('click', () => openColorWheelModal('seed', 'Material You Seed Color'));
       document.getElementById('apply-m3-to-qr').addEventListener('click', () => {
-        vibe(9);
-        applyMaterialYouTheme(state.seedColor, true);
-        showToast('Synced Light & Dark QR to theme!');
+        vibe(9); applyMaterialYouTheme(state.seedColor, true); bounceQrStage(); showToast('Synced Light & Dark QR to theme!');
       });
       document.getElementById('element-color-grid').addEventListener('click', e => {
-        const chip = e.target.closest('[data-color-key]');
-        if (!chip) return;
+        const chip = e.target.closest('[data-color-key]'); if (!chip) return;
         openColorWheelModal(chip.dataset.colorKey, chip.dataset.colorTitle);
       });
 
-      // Icons & Uploaded Photo/Logo
-      let currentIconCat = 'social';
-      const iconGrid = document.getElementById('icon-grid');
-      const iconifyUrl = id => { const [p, n] = id.split(':'); return `https://api.iconify.design/${p}/${n}.svg`; };
-      function renderIconList(list) {
-        iconGrid.innerHTML = list.map(ic => `
-          <button class="icon-card ${state.iconId === ic.id ? 'is-active' : ''}" data-icon-id="${ic.id}" data-icon-name="${ic.name}" type="button">
-            <span class="ic-box"><img class="tint-mono" loading="lazy" src="${iconifyUrl(ic.id)}" alt="${ic.name}"></span>
-            <span>${ic.name}</span>
-          </button>`).join('');
-      }
-      renderIconList(ICON_CATALOG.social);
-
-      iconGrid.addEventListener('click', async e => {
-        const btn = e.target.closest('[data-icon-id]');
-        if (!btn) return;
-        const id = btn.dataset.iconId, label = btn.dataset.iconName;
-        try {
-          let cached = svgCache.get(id);
-          if (!cached) {
-            const res = await fetch(iconifyUrl(id));
-            if (!res.ok) throw new Error();
-            const svg = new DOMParser().parseFromString(await res.text(), 'image/svg+xml').querySelector('svg');
-            cached = { vb: svg.getAttribute('viewBox') || '0 0 24 24', inner: svg.innerHTML.replace(/fill="(?!none)[^"]*"/g, 'fill="currentColor"') };
-            svgCache.set(id, cached);
-          }
-          state.iconType = 'iconify'; state.iconId = id;
-          state.iconViewBox = cached.vb; state.iconSvgInner = cached.inner;
-          document.getElementById('upload-mode-row').style.display = 'none';
-          document.getElementById('active-icon-badge').textContent = label;
-          iconGrid.querySelectorAll('.icon-card').forEach(b => b.classList.toggle('is-active', b.dataset.iconId === id));
-          vibe(7); renderQR();
-        } catch { showToast('Internet required to load icon'); }
-      });
-
-      document.getElementById('icon-cats').addEventListener('click', e => {
-        const btn = e.target.closest('[data-cat]');
-        if (!btn) return;
-        currentIconCat = btn.dataset.cat;
-        document.querySelectorAll('#icon-cats [data-cat]').forEach(b => b.classList.toggle('is-active', b === btn));
-        document.getElementById('icon-search').value = '';
-        renderIconList(ICON_CATALOG[currentIconCat]);
-      });
-
-      document.getElementById('btn-remove-icon').addEventListener('click', () => {
-        state.iconType = 'none'; state.iconId = ''; state.iconSvgInner = ''; state.iconDataUrl = '';
-        document.getElementById('upload-mode-row').style.display = 'none';
-        document.getElementById('active-icon-badge').textContent = 'None';
-        iconGrid.querySelectorAll('.icon-card').forEach(b => b.classList.remove('is-active'));
-        vibe(6); renderQR();
-      });
-
-      let searchTimer = 0;
-      document.getElementById('icon-search').addEventListener('input', e => {
-        const q = e.target.value.trim().toLowerCase();
-        if (!q) { renderIconList(ICON_CATALOG[currentIconCat]); return; }
-        const allLocal = [...ICON_CATALOG.social, ...ICON_CATALOG.brand, ...ICON_CATALOG.general];
-        renderIconList(allLocal.filter(i => i.name.toLowerCase().includes(q) || i.id.toLowerCase().includes(q)));
-        clearTimeout(searchTimer);
-        searchTimer = setTimeout(async () => {
-          try {
-            const res = await fetch(`https://api.iconify.design/search?query=${encodeURIComponent(q)}&prefixes=simple-icons,material-symbols&limit=25`);
-            if (!res.ok) return;
-            const data = await res.json();
-            if (Array.isArray(data.icons) && data.icons.length) {
-              renderIconList(data.icons.map(id => ({ id, name: id.split(':')[1].replace(/-rounded$/, '').replace(/-/g, ' ') })));
-            }
-          } catch {}
-        }, 320);
-      });
-
-      document.getElementById('logo-upload').addEventListener('change', e => {
-        const file = e.target.files?.[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = () => {
-          state.iconType = 'upload'; state.iconId = ''; state.iconDataUrl = reader.result;
-          document.getElementById('upload-mode-row').style.display = 'flex';
-          document.getElementById('active-icon-badge').textContent = file.name.slice(0, 14);
-          iconGrid.querySelectorAll('.icon-card').forEach(b => b.classList.remove('is-active'));
-          renderQR();
-          showToast('Image added to center!');
-        };
-        reader.readAsDataURL(file);
-      });
-
-      document.getElementById('upload-mode-row').addEventListener('click', e => {
-        const btn = e.target.closest('[data-upmode]');
-        if (!btn) return;
-        state.uploadMode = btn.dataset.upmode;
-        document.querySelectorAll('#upload-mode-row [data-upmode]').forEach(b => b.classList.toggle('is-active', b === btn));
-        vibe(6); renderQR();
-      });
-
-      // Sliders Binding
+      // Bind Sliders
       const bindRange = (id, labelId, fmt, fn) => {
         const el = document.getElementById(id);
         el.addEventListener('input', () => {
@@ -2564,30 +2718,19 @@
           fn(v); renderQR();
         });
       };
-      bindRange('rng-dot-radius', 'val-dot-radius', v => v + '%', v => {
-        state.dotRadiusPct = v;
-        if (state.dotShape !== 'rounded' && state.dotShape !== 'square') {
-          state.dotShape = 'rounded';
-          dotGrid.querySelectorAll('.shape-item').forEach(b => b.classList.toggle('is-active', b.dataset.dot === 'rounded'));
-          document.getElementById('dot-shape-label').textContent = 'Rounded';
-        }
-      });
+      bindRange('rng-dot-radius', 'val-dot-radius', v => v + '%', v => state.dotRadiusPct = v);
       bindRange('rng-dot-rot', 'val-dot-rot', v => v + '°', v => state.dotRot = v);
       bindRange('rng-dot-scale', 'val-dot-scale', v => v + '%', v => state.dotScale = v / 100);
       bindRange('rng-border-radius', 'val-border-radius', v => v + '%', v => state.borderRadiusPct = v);
       bindRange('rng-border-width', 'val-border-width', v => (v / 10).toFixed(1), v => state.borderWidth = v / 10);
-      bindRange('rng-couter-radius', 'val-couter-radius', v => v + '%', v => {
-        state.cornerOuterRadiusPct = v;
-        if (!['custom-round', 'leaf', 'leaf-inv'].includes(state.cornerOuter)) {
-          state.cornerOuter = 'custom-round';
-          cOuterGrid.querySelectorAll('.shape-item').forEach(b => b.classList.toggle('is-active', b.dataset.couter === 'custom-round'));
-        }
-      });
+      bindRange('rng-couter-radius', 'val-couter-radius', v => v + '%', v => state.cornerOuterRadiusPct = v);
+      bindRange('rng-couter-rot', 'val-couter-rot', v => v + '°', v => state.cornerOuterRot = v);
       bindRange('rng-cinner-radius', 'val-cinner-radius', v => v + '%', v => {
         state.cornerInnerRadiusPct = v;
-        if (state.cornerInner !== 'rounded' && state.cornerInner !== 'square') {
-          state.cornerInner = 'rounded';
-          cInnerGrid.querySelectorAll('.shape-item').forEach(b => b.classList.toggle('is-active', b.dataset.cinner === 'rounded'));
+        if (state.cornerInner !== 'square') {
+          state.cornerInner = 'square';
+          cInnerGrid.querySelectorAll('.shape-item').forEach(b => b.classList.toggle('is-active', b.dataset.cinner === 'square'));
+          document.getElementById('cinner-label').textContent = 'Square';
         }
       });
       bindRange('rng-cinner-rot', 'val-cinner-rot', v => v + '°', v => state.cornerInnerRot = v);
@@ -2616,15 +2759,13 @@
       bindSwitch('sw-transparent', v => state.transparentBg = v);
 
       document.getElementById('ec-pills').addEventListener('click', e => {
-        const btn = e.target.closest('[data-ec]');
-        if (!btn) return;
+        const btn = e.target.closest('[data-ec]'); if (!btn) return;
         state.ecLevel = btn.dataset.ec;
         document.querySelectorAll('#ec-pills .sub-pill').forEach(b => b.classList.toggle('is-active', b === btn));
         renderQR();
       });
       document.getElementById('res-pills').addEventListener('click', e => {
-        const btn = e.target.closest('[data-res]');
-        if (!btn) return;
+        const btn = e.target.closest('[data-res]'); if (!btn) return;
         state.exportRes = Number(btn.dataset.res);
         document.querySelectorAll('#res-pills .sub-pill').forEach(b => b.classList.toggle('is-active', b === btn));
       });
@@ -2632,25 +2773,32 @@
       // Randomize & Reset
       document.getElementById('btn-random').addEventListener('click', () => {
         const seed = hslToHex(Math.floor(Math.random() * 360), 58, 46);
+        state.dotLayout = DOT_LAYOUTS[Math.floor(Math.random() * DOT_LAYOUTS.length)].id;
         state.dotShape = M3_SHAPES[Math.floor(Math.random() * M3_SHAPES.length)].id;
-        state.cornerOuter = CORNER_FRAMES[Math.floor(Math.random() * CORNER_FRAMES.length)].id;
+        state.cornerOuterMode = Math.random() > 0.4 ? 'shape' : 'slider';
+        state.cornerOuterShape = M3_SHAPES[Math.floor(Math.random() * M3_SHAPES.length)].id;
         state.cornerInner = M3_SHAPES[Math.floor(Math.random() * M3_SHAPES.length)].id;
+
+        layoutGrid.querySelectorAll('.layout-card').forEach(b => b.classList.toggle('is-active', b.dataset.layout === state.dotLayout));
         dotGrid.querySelectorAll('.shape-item').forEach(b => b.classList.toggle('is-active', b.dataset.dot === state.dotShape));
-        cOuterGrid.querySelectorAll('.shape-item').forEach(b => b.classList.toggle('is-active', b.dataset.couter === state.cornerOuter));
+        cOuterGrid.querySelectorAll('.shape-item').forEach(b => b.classList.toggle('is-active', b.dataset.couter === state.cornerOuterShape));
         cInnerGrid.querySelectorAll('.shape-item').forEach(b => b.classList.toggle('is-active', b.dataset.cinner === state.cornerInner));
+        document.querySelectorAll('#couter-mode-pills .sub-pill').forEach(b => b.classList.toggle('is-active', b.dataset.comode === state.cornerOuterMode));
+        document.getElementById('couter-radius-row').style.display = state.cornerOuterMode === 'slider' ? 'flex' : 'none';
+        document.getElementById('couter-shapes-wrap').style.display = state.cornerOuterMode === 'shape' ? 'flex' : 'none';
         document.getElementById('dot-shape-label').textContent = SHAPE_MAP[state.dotShape].name;
-        vibe([10, 20, 10]);
-        applyMaterialYouTheme(seed, true);
+        document.getElementById('couter-label').textContent = state.cornerOuterMode === 'slider' ? 'Slider Rounded' : SHAPE_MAP[state.cornerOuterShape].name;
+        document.getElementById('cinner-label').textContent = SHAPE_MAP[state.cornerInner].name;
+        syncLayoutUI();
+        vibe([10, 20, 10]); applyMaterialYouTheme(seed, true); bounceQrStage();
         showToast('Randomized expressive style!');
       });
 
       document.getElementById('btn-reset').addEventListener('click', () => {
-        vibe([12, 24, 16]);
-        localStorage.removeItem('m3-qr-studio-v3');
-        location.reload();
+        vibe([12, 24, 16]); localStorage.removeItem('m3-qr-studio-v4'); location.reload();
       });
 
-      // Export Helpers (PNG, SVG, Dual Light+Dark, Mobile Share)
+      // Exports (PNG, SVG, Dual Light+Dark, Share)
       function svgToPngBlob(svgStr, size) {
         return new Promise((resolve, reject) => {
           const sized = svgStr.replace('<svg ', `<svg width="${size}" height="${size}" `);
@@ -2678,8 +2826,7 @@
       }
 
       document.getElementById('dl-svg').addEventListener('click', () => {
-        const svgStr = buildQrSvgString(state.qrMode);
-        if (!svgStr) return;
+        const svgStr = buildQrSvgString(state.qrMode); if (!svgStr) return;
         triggerDownload(new Blob([svgStr], { type: 'image/svg+xml;charset=utf-8' }), `m3-qr-${state.qrMode}-${Date.now()}.svg`);
         showToast(`Saved ${state.qrMode} SVG!`);
       });
@@ -2715,9 +2862,11 @@
         } catch {}
       });
 
-      // Ambient Blob Paths & Initial Boot
-      document.getElementById('amb-p1').setAttribute('d', SHAPE_MAP.petal9.d);
-      document.getElementById('amb-p2').setAttribute('d', SHAPE_MAP.blossom6.d);
+      // Boot
+      document.getElementById('amb-p1').setAttribute('d', SHAPE_MAP['cookie-9'].d);
+      document.getElementById('amb-p2').setAttribute('d', SHAPE_MAP['clover-4'].d);
+      syncLayoutUI();
+      syncActiveLogoUI();
       applyMaterialYouTheme(state.seedColor, true);
     })();
   </script>
