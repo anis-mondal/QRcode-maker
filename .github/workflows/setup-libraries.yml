@@ -1,0 +1,39 @@
+name: One-Time Setup — Install Libraries & Vendor Assets
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  install-libraries:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install QR, Material You & Icon Libraries (One-Time)
+        run: |
+          npm init -y
+          npm install qrcode-generator @material/material-color-utilities simple-icons @iconify-json/simple-icons @iconify-json/material-symbols
+
+      - name: Copy Lightweight Browser Bundles to vendor/
+        run: |
+          mkdir -p vendor
+          cp node_modules/qrcode-generator/qrcode.js vendor/qrcode.js
+          echo '{"installed":["qrcode-generator","@material/material-color-utilities","simple-icons","@iconify-json/simple-icons","@iconify-json/material-symbols"]}' > vendor/manifest.json
+
+      - name: Commit Vendor Files & Package Lock to Repo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add package.json package-lock.json vendor/
+          git diff --staged --quiet || git commit -m "chore: one-time install of QR, Material You & icon libraries"
+          git push
+          
