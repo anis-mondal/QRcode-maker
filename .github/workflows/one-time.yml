@@ -1,4 +1,4 @@
-name: One-Time Setup — README SVG Cards & MIT License
+name: One-Time Setup — Expressive README Cards, Logo & MIT License
 
 on:
   workflow_dispatch:
@@ -7,7 +7,7 @@ permissions:
   contents: write
 
 jobs:
-  update-readme-and-license:
+  build-expressive-readme:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -18,198 +18,301 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Generate Material 3 README SVGs, README.md & MIT LICENSE
+      - name: Generate Expressive Material 3 README SVGs, Logo, README.md & MIT LICENSE
         run: |
           python3 - << 'PYEOF'
+          import math
           from pathlib import Path
 
           OUT = Path("assets/readme")
           OUT.mkdir(parents=True, exist_ok=True)
 
-          THEMES = {
+          # Cross-platform crisp sans-serif stack (renders cleanly in GitHub web, iOS, Android & Linux)
+          FONT = "'Google Sans', 'Segoe UI', system-ui, -apple-system, Roboto, 'DejaVu Sans', sans-serif"
+
+          # Rich Multi-Tone Material 3 Expressive Palettes (Light & Dark)
+          PALETTES = {
               "light": {
-                  "bg": "#fff7fa",
-                  "surf": "#f7eaf3",
-                  "surf_high": "#f1e5ee",
-                  "pri": "#78527c",
-                  "on_pri": "#fff7fa",
-                  "pri_c": "#f5c5f7",
-                  "on_pri_c": "#5d3862",
-                  "sec_c": "#f4dbf2",
-                  "on_sec_c": "#5c495c",
-                  "ter_c": "#ffd9df",
-                  "on_ter_c": "#693843",
-                  "ink": "#352d35",
-                  "muted": "#665c65",
-                  "stroke": "#e2d4df",
-                  "blue_bg": "#d6e2ff",
-                  "blue_fg": "#1c3567",
-                  "green_bg": "#b6f1c3",
-                  "green_fg": "#124825",
-                  "orange_bg": "#ffdbca",
-                  "orange_fg": "#5c280e",
-                  "teal_bg": "#a8f0e9",
-                  "teal_fg": "#004f4a",
+                  "bg": "#fff8fb",
+                  "ink": "#2d242e",
+                  "muted": "#615463",
+                  "stroke": "#e6d8e4",
+                  "hero_a": "#f8e8f9",
+                  "hero_b": "#e5efff",
+                  "hero_pri": "#744480",
+                  "hero_on_pri": "#ffffff",
+                  "hero_chip_bg": "#f3c7fa",
+                  "hero_chip_fg": "#53255e",
+                  # Card 1: Berry / Lavender
+                  "c1_bg": "#f8e8f9", "c1_blob": "#efbdf7", "c1_acc": "#7b3f8c", "c1_on": "#ffffff", "c1_ink": "#381c40", "c1_mut": "#684870",
+                  # Card 2: Emerald / Mint
+                  "c2_bg": "#e3f7eb", "c2_blob": "#aeecc6", "c2_acc": "#1b6e44", "c2_on": "#ffffff", "c2_ink": "#0f3822", "c2_mut": "#36634b",
+                  # Card 3: Cobalt / Sky
+                  "c3_bg": "#e4efff", "c3_blob": "#b8d4ff", "c3_acc": "#27549e", "c3_on": "#ffffff", "c3_ink": "#13294d", "c3_mut": "#3f5882",
+                  # Card 4: Peach / Terracotta
+                  "c4_bg": "#ffede5", "c4_blob": "#ffc8b0", "c4_acc": "#9e4620", "c4_on": "#ffffff", "c4_ink": "#4a1e0b", "c4_mut": "#784934",
+                  # Card 5: Teal / Aqua
+                  "c5_bg": "#dff6f4", "c5_blob": "#9fe5de", "c5_acc": "#0d6b64", "c5_on": "#ffffff", "c5_ink": "#063632", "c5_mut": "#32635f",
+                  # Card 6: Rose / Coral
+                  "c6_bg": "#ffe8ee", "c6_blob": "#ffb8cb", "c6_acc": "#993252", "c6_on": "#ffffff", "c6_ink": "#4a1224", "c6_mut": "#784052",
+                  # Card 7: Amber / Honey
+                  "c7_bg": "#fff3d9", "c7_blob": "#ffdc94", "c7_acc": "#855a00", "c7_on": "#ffffff", "c7_ink": "#3d2800", "c7_mut": "#6e531e",
               },
               "dark": {
-                  "bg": "#110d11",
-                  "surf": "#1e181e",
-                  "surf_high": "#251f25",
-                  "pri": "#e0bbe1",
-                  "on_pri": "#4e3252",
-                  "pri_c": "#644667",
-                  "on_pri_c": "#fed7ff",
-                  "sec_c": "#463647",
-                  "on_sec_c": "#d3bdd2",
-                  "ter_c": "#693843",
-                  "on_ter_c": "#ffd9df",
-                  "ink": "#f0e1ec",
-                  "muted": "#b4a7b1",
-                  "stroke": "#3d333d",
-                  "blue_bg": "#2d467a",
-                  "blue_fg": "#d6e2ff",
-                  "green_bg": "#205230",
-                  "green_fg": "#b6f1c3",
-                  "orange_bg": "#73391d",
-                  "orange_fg": "#ffdbca",
-                  "teal_bg": "#00544f",
-                  "teal_fg": "#a8f0e9",
+                  "bg": "#141016",
+                  "ink": "#f4e6f5",
+                  "muted": "#b8a8ba",
+                  "stroke": "#3a303d",
+                  "hero_a": "#251a29",
+                  "hero_b": "#192233",
+                  "hero_pri": "#e6b4f0",
+                  "hero_on_pri": "#431a4d",
+                  "hero_chip_bg": "#593063",
+                  "hero_chip_fg": "#fbd8ff",
+                  # Card 1: Berry / Lavender
+                  "c1_bg": "#261a2b", "c1_blob": "#4c2c57", "c1_acc": "#e6b4f0", "c1_on": "#3b1745", "c1_ink": "#f9e3fc", "c1_mut": "#cbaecf",
+                  # Card 2: Emerald / Mint
+                  "c2_bg": "#15261d", "c2_blob": "#214f36", "c2_acc": "#8ce0ae", "c2_on": "#0a361e", "c2_ink": "#d9f7e5", "c2_mut": "#9ec7af",
+                  # Card 3: Cobalt / Sky
+                  "c3_bg": "#162033", "c3_blob": "#264070", "c3_acc": "#a8c7fa", "c3_on": "#0e274d", "c3_ink": "#e0ecff", "c3_mut": "#a4badb",
+                  # Card 4: Peach / Terracotta
+                  "c4_bg": "#2b1c16", "c4_blob": "#5c3322", "c4_acc": "#ffb596", "c4_on": "#4a1d0a", "c4_ink": "#ffe6db", "c4_mut": "#d6b09f",
+                  # Card 5: Teal / Aqua
+                  "c5_bg": "#132625", "c5_blob": "#1c4d49", "c5_acc": "#84dbd2", "c5_on": "#053632", "c5_ink": "#d6f7f4", "c5_mut": "#99c7c2",
+                  # Card 6: Rose / Coral
+                  "c6_bg": "#2b1720", "c6_blob": "#59253a", "c6_acc": "#ffb0c6", "c6_on": "#4d1125", "c6_ink": "#ffe0e9", "c6_mut": "#d6a7b5",
+                  # Card 7: Amber / Honey
+                  "c7_bg": "#262013", "c7_blob": "#524019", "c7_acc": "#f5cc6e", "c7_on": "#3d2900", "c7_ink": "#fff0cc", "c7_mut": "#cfb98a",
               },
           }
 
-          FONT = "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
+          def wave_path(cx, cy, r, lobes, amp, phase=0.0, pts=72):
+              coords = []
+              for i in range(pts):
+                  a = (2 * math.pi * i) / pts
+                  rad = r * (1 + amp * math.cos(lobes * (a + phase))) / (1 + amp)
+                  coords.append((cx + rad * math.cos(a), cy + rad * math.sin(a)))
+              d = f"M{coords[0][0]:.2f},{coords[0][1]:.2f}"
+              for i in range(pts):
+                  p0 = coords[(i - 1) % pts]
+                  p1 = coords[i]
+                  p2 = coords[(i + 1) % pts]
+                  p3 = coords[(i + 2) % pts]
+                  c1x, c1y = p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6
+                  c2x, c2y = p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6
+                  d += f"C{c1x:.2f},{c1y:.2f} {c2x:.2f},{c2y:.2f} {p2[0]:.2f},{p2[1]:.2f}"
+              return d + "Z"
 
-          def save(name, svg):
-              (OUT / name).write_text(svg.strip() + "\n", encoding="utf-8")
+          def qr_logo_group(t, x, y, scale=1.0):
+              return f"""<g transform="translate({x}, {y}) scale({scale})">
+                <rect width="160" height="160" rx="40" fill="{t['bg']}" stroke="{t['hero_pri']}" stroke-width="5.5"/>
+                <!-- Top-Left Finder -->
+                <rect x="24" y="24" width="40" height="40" rx="13" fill="none" stroke="{t['hero_pri']}" stroke-width="7.5"/>
+                <circle cx="44" cy="44" r="8.5" fill="{t['hero_chip_fg']}"/>
+                <!-- Top-Right Finder -->
+                <rect x="96" y="24" width="40" height="40" rx="13" fill="none" stroke="{t['hero_pri']}" stroke-width="7.5"/>
+                <circle cx="116" cy="44" r="8.5" fill="{t['hero_chip_fg']}"/>
+                <!-- Bottom-Left Finder -->
+                <rect x="24" y="96" width="40" height="40" rx="13" fill="none" stroke="{t['hero_pri']}" stroke-width="7.5"/>
+                <circle cx="44" cy="116" r="8.5" fill="{t['hero_chip_fg']}"/>
+                <!-- Center Expressive Cookie Dot -->
+                <path d="{wave_path(80, 80, 13, 4, 0.14, math.pi/4, 36)}" fill="{t['hero_chip_bg']}"/>
+                <!-- Bottom-Right Expressive Modules -->
+                <rect x="94" y="94" width="17" height="17" rx="5.5" fill="{t['hero_pri']}"/>
+                <circle cx="126.5" cy="102.5" r="8.5" fill="{t['c5_acc']}"/>
+                <circle cx="102.5" cy="126.5" r="8.5" fill="{t['c3_acc']}"/>
+                <rect x="118" y="118" width="17" height="17" rx="5.5" fill="{t['hero_chip_fg']}"/>
+              </g>"""
+
+          def make_standalone_logo(t):
+              return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" width="180" height="180" role="img" aria-label="M3 QR Studio Logo">
+            {qr_logo_group(t, 10, 10, 1.0)}
+          </svg>"""
 
           def make_hero(t):
-              return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 250" width="880" height="250" role="img" aria-label="M3 QR Studio">
+              blob_tr = wave_path(808, 46, 132, 9, 0.08, 0.2)
+              blob_bl = wave_path(68, 258, 104, 6, 0.12, 0.5)
+              blob_br = wave_path(652, 248, 74, 4, 0.15, math.pi / 4)
+              return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 280" width="900" height="280" role="img" aria-label="M3 QR Studio — Expressive Material You QR Generator">
             <defs>
-              <linearGradient id="hg" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="{t['surf']}"/>
-                <stop offset="100%" stop-color="{t['surf_high']}"/>
+              <linearGradient id="hbg" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="{t['hero_a']}"/>
+                <stop offset="100%" stop-color="{t['hero_b']}"/>
               </linearGradient>
-              <clipPath id="hc"><rect width="880" height="250" rx="38"/></clipPath>
+              <clipPath id="hclip"><rect width="900" height="280" rx="44"/></clipPath>
             </defs>
-            <g clip-path="url(#hc)">
-              <rect width="880" height="250" rx="38" fill="url(#hg)"/>
-              <circle cx="815" cy="42" r="115" fill="{t['pri_c']}" opacity="0.50"/>
-              <circle cx="725" cy="235" r="85" fill="{t['ter_c']}" opacity="0.46"/>
-              <circle cx="58" cy="232" r="72" fill="{t['sec_c']}" opacity="0.55"/>
+            <g clip-path="url(#hclip)">
+              <rect width="900" height="280" rx="44" fill="url(#hbg)"/>
+              <path d="{blob_tr}" fill="{t['c1_blob']}" opacity="0.58"/>
+              <path d="{blob_bl}" fill="{t['c5_blob']}" opacity="0.52"/>
+              <path d="{blob_br}" fill="{t['c4_blob']}" opacity="0.55"/>
 
-              <g transform="translate(684, 48)">
-                <rect width="152" height="152" rx="36" fill="{t['bg']}" stroke="{t['pri']}" stroke-width="5"/>
-                <rect x="23" y="23" width="38" height="38" rx="12" fill="none" stroke="{t['pri']}" stroke-width="7"/>
-                <circle cx="42" cy="42" r="8" fill="{t['on_pri_c']}"/>
-                <rect x="91" y="23" width="38" height="38" rx="12" fill="none" stroke="{t['pri']}" stroke-width="7"/>
-                <circle cx="110" cy="42" r="8" fill="{t['on_pri_c']}"/>
-                <rect x="23" y="91" width="38" height="38" rx="12" fill="none" stroke="{t['pri']}" stroke-width="7"/>
-                <circle cx="42" cy="110" r="8" fill="{t['on_pri_c']}"/>
-                <rect x="89" y="89" width="16" height="16" rx="5" fill="{t['pri']}"/>
-                <rect x="113" y="89" width="16" height="16" rx="8" fill="{t['pri']}"/>
-                <rect x="89" y="113" width="16" height="16" rx="8" fill="{t['pri']}"/>
-                <rect x="113" y="113" width="16" height="16" rx="5" fill="{t['on_pri_c']}"/>
-                <rect x="67" y="67" width="18" height="18" rx="6" fill="{t['pri_c']}"/>
-              </g>
+              <!-- Featured M3 QR Studio Logo -->
+              {qr_logo_group(t, 686, 60, 1.0)}
 
-              <rect x="44" y="38" width="234" height="34" rx="17" fill="{t['pri_c']}"/>
-              <text x="161" y="60" text-anchor="middle" font-family="{FONT}" font-size="14" font-weight="700" fill="{t['on_pri_c']}">MATERIAL 3 EXPRESSIVE</text>
+              <!-- Top Expressive Pill -->
+              <rect x="48" y="42" width="246" height="36" rx="18" fill="{t['hero_chip_bg']}"/>
+              <text x="171" y="65" text-anchor="middle" font-family="{FONT}" font-size="14" font-weight="800" letter-spacing="0.6" fill="{t['hero_chip_fg']}">MATERIAL 3 EXPRESSIVE</text>
 
-              <text x="44" y="128" font-family="{FONT}" font-size="54" font-weight="800" letter-spacing="-1" fill="{t['ink']}">M3 QR <tspan fill="{t['pri']}">Studio</tspan></text>
-              <text x="44" y="170" font-family="{FONT}" font-size="20" font-weight="500" fill="{t['muted']}">Free, client-side Material You QR generator with 35 funky shapes,</text>
-              <text x="44" y="199" font-family="{FONT}" font-size="20" font-weight="500" fill="{t['muted']}">6 pattern layouts, dynamic color wheel &amp; Light/Dark dual export.</text>
+              <!-- Main App Name -->
+              <text x="48" y="138" font-family="{FONT}" font-size="58" font-weight="800" letter-spacing="-1.4" fill="{t['ink']}">M3 QR <tspan fill="{t['hero_pri']}">Studio</tspan></text>
+
+              <!-- Main Description -->
+              <text x="48" y="180" font-family="{FONT}" font-size="21" font-weight="500" fill="{t['muted']}">Free, zero-backend Material You QR generator with 35 funky shapes,</text>
+              <text x="48" y="210" font-family="{FONT}" font-size="21" font-weight="500" fill="{t['muted']}">6 layouts, dynamic color wheel &amp; Light/Dark dual QR export.</text>
+
+              <!-- Mini Feature Pills Row -->
+              <rect x="48" y="228" width="130" height="30" rx="15" fill="{t['c2_blob']}"/>
+              <text x="113" y="248" text-anchor="middle" font-family="{FONT}" font-size="13" font-weight="700" fill="{t['c2_ink']}">100% Free</text>
+              <rect x="188" y="228" width="144" height="30" rx="15" fill="{t['c3_blob']}"/>
+              <text x="260" y="248" text-anchor="middle" font-family="{FONT}" font-size="13" font-weight="700" fill="{t['c3_ink']}">Mobile + Desktop</text>
+              <rect x="342" y="228" width="136" height="30" rx="15" fill="{t['c4_blob']}"/>
+              <text x="410" y="248" text-anchor="middle" font-family="{FONT}" font-size="13" font-weight="700" fill="{t['c4_ink']}">4K PNG &amp; SVG</text>
             </g>
-            <rect x="1.5" y="1.5" width="877" height="247" rx="37" fill="none" stroke="{t['stroke']}" stroke-width="2"/>
+            <rect x="1.5" y="1.5" width="897" height="277" rx="43" fill="none" stroke="{t['stroke']}" stroke-width="2"/>
           </svg>"""
 
-          def make_button(t, label, icon_path, primary=True):
-              bg = t["pri"] if primary else t["sec_c"]
-              fg = t["on_pri"] if primary else t["on_sec_c"]
-              w = max(184, len(label) * 11 + 74)
-              return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} 48" width="{w}" height="48" role="img" aria-label="{label}">
-            <rect width="{w}" height="48" rx="24" fill="{bg}"/>
-            <g transform="translate(22, 13)" fill="{fg}">{icon_path}</g>
-            <text x="{w/2 + 12:.1f}" y="30" text-anchor="middle" font-family="{FONT}" font-size="16" font-weight="700" fill="{fg}">{label}</text>
+          def make_cta_button(t, label, bg, fg, icon_svg):
+              w = max(220, len(label) * 11 + 84)
+              return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} 52" width="{w}" height="52" role="img" aria-label="{label}">
+            <rect width="{w}" height="52" rx="26" fill="{bg}"/>
+            <g transform="translate(24, 15)" fill="{fg}">{icon_svg}</g>
+            <text x="{w/2 + 13:.1f}" y="32" text-anchor="middle" font-family="{FONT}" font-size="17" font-weight="800" fill="{fg}">{label}</text>
           </svg>"""
 
-          def make_section_header(t, title, subtitle, pill_text, accent_bg, accent_fg):
-              return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 94" width="880" height="94" role="img" aria-label="{title}">
-            <rect width="880" height="94" rx="28" fill="{t['surf']}" stroke="{t['stroke']}" stroke-width="1.5"/>
-            <rect x="24" y="23" width="48" height="48" rx="16" fill="{accent_bg}"/>
-            <circle cx="48" cy="47" r="11" fill="{accent_fg}"/>
-            <text x="90" y="46" font-family="{FONT}" font-size="24" font-weight="800" fill="{t['ink']}">{title}</text>
-            <text x="90" y="71" font-family="{FONT}" font-size="15.5" font-weight="500" fill="{t['muted']}">{subtitle}</text>
-            <rect x="698" y="30" width="158" height="34" rx="17" fill="{accent_bg}"/>
-            <text x="777" y="52" text-anchor="middle" font-family="{FONT}" font-size="13.5" font-weight="700" fill="{accent_fg}">{pill_text}</text>
+          def make_expressive_card(t, ckey, badge, title, line1, line2, lobes, amp, icon_svg):
+              bg, blob, acc, on_acc, ink, mut = (
+                  t[f"{ckey}_bg"], t[f"{ckey}_blob"], t[f"{ckey}_acc"],
+                  t[f"{ckey}_on"], t[f"{ckey}_ink"], t[f"{ckey}_mut"]
+              )
+              bg_shape = wave_path(395, 168, 92, lobes, amp, 0.35)
+              ico_shape = wave_path(52, 54, 28, lobes, min(0.14, amp), 0.15)
+              return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 206" width="440" height="206" role="img" aria-label="{title}">
+            <defs><clipPath id="cc_{ckey}"><rect width="440" height="206" rx="36"/></clipPath></defs>
+            <g clip-path="url(#cc_{ckey})">
+              <rect width="440" height="206" rx="36" fill="{bg}"/>
+              <path d="{bg_shape}" fill="{blob}" opacity="0.62"/>
+
+              <!-- Expressive Blob Icon Container -->
+              <path d="{ico_shape}" fill="{acc}"/>
+              <g transform="translate(40, 42)" fill="{on_acc}">{icon_svg}</g>
+
+              <!-- Badge Pill -->
+              <rect x="274" y="28" width="140" height="32" rx="16" fill="{blob}"/>
+              <text x="344" y="49" text-anchor="middle" font-family="{FONT}" font-size="13" font-weight="800" fill="{ink}">{badge}</text>
+
+              <!-- Title & Copy (Large & crisp on both mobile and desktop) -->
+              <text x="28" y="122" font-family="{FONT}" font-size="26" font-weight="800" fill="{ink}">{title}</text>
+              <text x="28" y="154" font-family="{FONT}" font-size="16.5" font-weight="500" fill="{mut}">{line1}</text>
+              <text x="28" y="179" font-family="{FONT}" font-size="16.5" font-weight="500" fill="{mut}">{line2}</text>
+            </g>
+            <rect x="1.2" y="1.2" width="437.6" height="203.6" rx="35" fill="none" stroke="{blob}" stroke-width="1.8" opacity="0.8"/>
           </svg>"""
 
-          def make_stack_card(t):
-              pills = [
-                  ("HTML5", t["orange_bg"], t["orange_fg"]),
-                  ("CSS3 M3", t["blue_bg"], t["blue_fg"]),
-                  ("Vanilla JS", t["pri_c"], t["on_pri_c"]),
-                  ("qrcode-generator", t["green_bg"], t["green_fg"]),
-                  ("Iconify 3,000+", t["teal_bg"], t["teal_fg"]),
-                  ("Google Sans Flex", t["ter_c"], t["on_ter_c"]),
-                  ("GitHub Actions", t["sec_c"], t["on_sec_c"]),
-                  ("Zero Backend", t["blue_bg"], t["blue_fg"]),
+          def make_banner_header(t, ckey, title, subtitle, pill, lobes):
+              bg, blob, acc, on_acc, ink, mut = (
+                  t[f"{ckey}_bg"], t[f"{ckey}_blob"], t[f"{ckey}_acc"],
+                  t[f"{ckey}_on"], t[f"{ckey}_ink"], t[f"{ckey}_mut"]
+              )
+              ico_blob = wave_path(52, 48, 24, lobes, 0.12, 0.2)
+              deco = wave_path(868, 86, 66, lobes, 0.10, 0.4)
+              return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 96" width="900" height="96" role="img" aria-label="{title}">
+            <defs><clipPath id="bh_{ckey}"><rect width="900" height="96" rx="30"/></clipPath></defs>
+            <g clip-path="url(#bh_{ckey})">
+              <rect width="900" height="96" rx="30" fill="{bg}"/>
+              <path d="{deco}" fill="{blob}" opacity="0.52"/>
+              <path d="{ico_blob}" fill="{acc}"/>
+              <circle cx="52" cy="48" r="7" fill="{on_acc}"/>
+              <text x="94" y="46" font-family="{FONT}" font-size="25" font-weight="800" fill="{ink}">{title}</text>
+              <text x="94" y="72" font-family="{FONT}" font-size="16" font-weight="500" fill="{mut}">{subtitle}</text>
+              <rect x="706" y="30" width="168" height="36" rx="18" fill="{blob}"/>
+              <text x="790" y="53" text-anchor="middle" font-family="{FONT}" font-size="14" font-weight="800" fill="{ink}">{pill}</text>
+            </g>
+            <rect x="1.2" y="1.2" width="897.6" height="93.6" rx="29" fill="none" stroke="{blob}" stroke-width="1.6" opacity="0.8"/>
+          </svg>"""
+
+          def make_tech_card(t):
+              items = [
+                  ("HTML5", "c4"), ("CSS3 M3", "c3"), ("Vanilla JS", "c1"), ("qrcode-generator", "c2"),
+                  ("Iconify 3,000+", "c5"), ("Google Sans Flex", "c6"), ("GitHub Actions", "c7"), ("Zero Backend", "c3"),
               ]
-              pill_svg = []
-              for idx, (lbl, bg, fg) in enumerate(pills):
-                  col = idx % 4
-                  row = idx // 4
-                  x = 26 + col * 209
-                  y = 84 + row * 56
-                  pill_svg.append(
-                      f'<rect x="{x}" y="{y}" width="198" height="44" rx="22" fill="{bg}"/>'
-                      f'<text x="{x + 99}" y="{y + 28}" text-anchor="middle" font-family="{FONT}" font-size="16" font-weight="700" fill="{fg}">{lbl}</text>'
+              pills = []
+              for i, (lbl, ck) in enumerate(items):
+                  col, row = i % 4, i // 4
+                  x, y = 28 + col * 213, 86 + row * 58
+                  pills.append(
+                      f'<rect x="{x}" y="{y}" width="201" height="46" rx="23" fill="{t[ck + "_blob"]}"/>'
+                      f'<text x="{x + 100.5}" y="{y + 29}" text-anchor="middle" font-family="{FONT}" font-size="16.5" font-weight="800" fill="{t[ck + "_ink"]}">{lbl}</text>'
                   )
-              return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 212" width="880" height="212" role="img" aria-label="Tech Stack">
-            <rect width="880" height="212" rx="34" fill="{t['surf']}" stroke="{t['stroke']}" stroke-width="1.5"/>
-            <text x="30" y="48" font-family="{FONT}" font-size="25" font-weight="800" fill="{t['ink']}">Tech Stack &amp; Libraries</text>
-            <rect x="702" y="22" width="150" height="32" rx="16" fill="{t['pri_c']}"/>
-            <text x="777" y="43" text-anchor="middle" font-family="{FONT}" font-size="13.5" font-weight="700" fill="{t['on_pri_c']}">100% Client-Side</text>
-            {"".join(pill_svg)}
-          </svg>"""
-
-          def make_deploy_card(t, title, badge, line1, line2, accent_bg, accent_fg):
-              return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 432 184" width="432" height="184" role="img" aria-label="{title}">
-            <defs><clipPath id="dc"><rect width="432" height="184" rx="32"/></clipPath></defs>
-            <g clip-path="url(#dc)">
-              <rect width="432" height="184" rx="32" fill="{t['surf']}"/>
-              <circle cx="404" cy="166" r="70" fill="{accent_bg}" opacity="0.55"/>
-              <rect x="24" y="24" width="136" height="30" rx="15" fill="{accent_bg}"/>
-              <text x="92" y="44" text-anchor="middle" font-family="{FONT}" font-size="13" font-weight="700" fill="{accent_fg}">{badge}</text>
-              <text x="24" y="94" font-family="{FONT}" font-size="28" font-weight="800" fill="{t['ink']}">{title}</text>
-              <text x="24" y="128" font-family="{FONT}" font-size="16" font-weight="500" fill="{t['muted']}">{line1}</text>
-              <text x="24" y="152" font-family="{FONT}" font-size="16" font-weight="500" fill="{t['muted']}">{line2}</text>
+              deco = wave_path(872, 24, 84, 8, 0.11, 0.1)
+              return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 216" width="900" height="216" role="img" aria-label="Tech Stack">
+            <defs><clipPath id="tc"><rect width="900" height="216" rx="36"/></clipPath></defs>
+            <g clip-path="url(#tc)">
+              <rect width="900" height="216" rx="36" fill="{t['c5_bg']}"/>
+              <path d="{deco}" fill="{t['c5_blob']}" opacity="0.55"/>
+              <text x="32" y="50" font-family="{FONT}" font-size="26" font-weight="800" fill="{t['c5_ink']}">Built With Open-Source Tools</text>
+              <rect x="708" y="22" width="164" height="34" rx="17" fill="{t['c5_acc']}"/>
+              <text x="790" y="44" text-anchor="middle" font-family="{FONT}" font-size="13.5" font-weight="800" fill="{t['c5_on']}">100% Client-Side</text>
+              {"".join(pills)}
             </g>
-            <rect x="1.2" y="1.2" width="429.6" height="181.6" rx="31" fill="none" stroke="{t['stroke']}" stroke-width="1.5"/>
+            <rect x="1.2" y="1.2" width="897.6" height="213.6" rx="35" fill="none" stroke="{t['c5_blob']}" stroke-width="1.8" opacity="0.8"/>
           </svg>"""
 
-          def make_wave(t):
-              return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 42" width="880" height="42" aria-hidden="true">
-            <path d="M0,21 Q55,4 110,21 T220,21 T330,21 T440,21 T550,21 T660,21 T770,21 T880,21" fill="none" stroke="{t['pri_c']}" stroke-width="6" stroke-linecap="round"/>
-            <path d="M0,21 Q55,38 110,21 T220,21 T330,21 T440,21 T550,21 T660,21 T770,21 T880,21" fill="none" stroke="{t['pri']}" stroke-width="2.5" stroke-linecap="round" opacity="0.65"/>
-          </svg>"""
-
+          # Clean 24x24 rounded icons
           IC_LAUNCH = '<path d="M10 3a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v8a1 1 0 1 1-2 0V5.41l-7.29 7.3a1 1 0 0 1-1.42-1.42L16.59 4H11a1 1 0 0 1-1-1ZM4 6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4a1 1 0 1 0-2 0v4H4V8h4a1 1 0 1 0 0-2H4Z"/>'
-          IC_STAR   = '<path d="M11 2.2c.45 0 .85.26 1.05.66l2.2 4.46 4.92.72c.45.06.82.37.95.8.14.43.02.9-.3 1.22l-3.56 3.47.84 4.9c.08.45-.1.9-.47 1.16-.37.26-.85.3-1.25.09L11 17.36l-4.4 2.32a1.15 1.15 0 0 1-1.24-.09c-.37-.26-.55-.71-.47-1.16l.84-4.9-3.56-3.47a1.15 1.15 0 0 1-.3-1.22c.13-.43.5-.74.95-.8l4.92-.72 2.2-4.46c.2-.4.6-.66 1.06-.66Z"/>'
-          IC_USER   = '<path d="M11 10.5a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm0 2.2c-4 0-7.2 2-7.2 4.6 0 1.1.9 1.9 2 1.9h10.4c1.1 0 2-.8 2-1.9 0-2.6-3.2-4.6-7.2-4.6Z"/>'
           IC_DOC    = '<path d="M5 2h8l5 5v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm7 1.5V8h4.5L12 3.5Z"/>'
+          IC_SHAPES = '<circle cx="7" cy="7" r="3.5"/><rect x="13" y="3.5" width="7" height="7" rx="2.5"/><path d="M7 13.5l3.8 6.8H3.2L7 13.5z"/><circle cx="16.5" cy="17" r="3.5"/>'
+          IC_PAL    = '<path d="M12 2a10 10 0 1 0 0 20c1.2 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.3-.5-.8-.5-1.3 0-1.1.9-2 2-2h2.2c2.7 0 4.8-2.2 4.8-4.9C22 5.4 17.5 2 12 2Zm-5 9a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Zm3-4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Zm5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Z"/>'
+          IC_DUAL   = '<path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 2.2v15.6a7.8 7.8 0 0 1 0-15.6Z"/>'
+          IC_LOGO   = '<path d="M4 5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5Zm4.5 9.5L11 12l2.5 3 2-2.5L18 16H6l2.5-1.5Z"/>'
+          IC_CLOUD  = '<path d="M6.5 19h11a4.5 4.5 0 0 0 .8-8.93A6 6 0 0 0 6.7 8.4 4.5 4.5 0 0 0 6.5 19Z"/>'
+          IC_BOLT   = '<path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"/>'
 
-          for mode, t in THEMES.items():
-              save(f"hero-{mode}.svg", make_hero(t))
-              save(f"btn-live-{mode}.svg", make_button(t, "Launch Live App", IC_LAUNCH, True))
-              save(f"btn-portfolio-{mode}.svg", make_button(t, "Author Portfolio", IC_USER, False))
-              save(f"btn-star-{mode}.svg", make_button(t, "Star Repository", IC_STAR, True))
-              save(f"btn-license-{mode}.svg", make_button(t, "MIT License", IC_DOC, False))
-              save(f"hdr-deploy-{mode}.svg", make_section_header(t, "Quick Deployment", "Zero-backend static bundle ready for GitHub Pages &amp; Vercel", "1-Click Ready", t["green_bg"], t["green_fg"]))
-              save(f"hdr-license-{mode}.svg", make_section_header(t, "Open Source License", "Free to use, modify, and distribute under the MIT License", "MIT Licensed", t["blue_bg"], t["blue_fg"]))
-              save(f"stack-{mode}.svg", make_stack_card(t))
-              save(f"deploy-pages-{mode}.svg", make_deploy_card(t, "GitHub Pages", "AUTO WORKFLOW", "Enable GitHub Actions in Settings &gt; Pages", "Push to main &amp; go live automatically.", t["green_bg"], t["green_fg"]))
-              save(f"deploy-vercel-{mode}.svg", make_deploy_card(t, "Vercel Hosting", "ZERO CONFIG", "Import this GitHub repo into Vercel", "Click Deploy — instant global edge CDN.", t["blue_bg"], t["blue_fg"]))
-              save(f"wave-{mode}.svg", make_wave(t))
+          def save(path, content):
+              path.write_text(content.strip() + "\n", encoding="utf-8")
+
+          # Save standalone logo in assets/
+          save(Path("assets/logo.svg"), make_standalone_logo(PALETTES["light"]))
+
+          for mode, t in PALETTES.items():
+              save(OUT / f"hero-{mode}.svg", make_hero(t))
+              save(OUT / f"btn-launch-{mode}.svg", make_cta_button(t, "Launch M3 QR Studio", t["hero_pri"], t["hero_on_pri"], IC_LAUNCH))
+              save(OUT / f"btn-mit-{mode}.svg", make_cta_button(t, "MIT License", t["c3_blob"], t["c3_ink"], IC_DOC))
+
+              # 4 Expressive Multi-Color Highlight Cards
+              save(OUT / f"card-shapes-{mode}.svg", make_expressive_card(
+                  t, "c1", "35 M3 SHAPES", "Expressive Geometry",
+                  "All 35 Material 3 shapes for dots,", "corner outlines, eyes &amp; photo masks.", 9, 0.09, IC_SHAPES
+              ))
+              save(OUT / f"card-colors-{mode}.svg", make_expressive_card(
+                  t, "c4", "COLOR WHEEL", "Material You Themes",
+                  "Dynamic seed-color wheel plus custom", "color picker for every QR element.", 6, 0.12, IC_PAL
+              ))
+              save(OUT / f"card-dual-{mode}.svg", make_expressive_card(
+                  t, "c3", "LIGHT + DARK", "Dual QR Export",
+                  "Switch between Light &amp; Dark QR modes", "and save crisp 4K PNG or SVG files.", 4, 0.14, IC_DUAL
+              ))
+              save(OUT / f"card-logo-{mode}.svg", make_expressive_card(
+                  t, "c6", "3,000+ LOGOS", "Masked Photo &amp; Icons",
+                  "Upload photos into funky shapes or pick", "from 120+ categorized brand logos.", 8, 0.11, IC_LOGO
+              ))
+
+              # Tech Stack & Deployment Cards
+              save(OUT / f"stack-{mode}.svg", make_tech_card(t))
+              save(OUT / f"hdr-deploy-{mode}.svg", make_banner_header(
+                  t, "c2", "Zero-Config Deployment", "100% static client-side web app — host free anywhere", "Static Ready", 7
+              ))
+              save(OUT / f"deploy-pages-{mode}.svg", make_expressive_card(
+                  t, "c2", "GITHUB ACTIONS", "GitHub Pages",
+                  "Enable Actions in Settings &gt; Pages", "and push to main to deploy live.", 8, 0.09, IC_CLOUD
+              ))
+              save(OUT / f"deploy-vercel-{mode}.svg", make_expressive_card(
+                  t, "c7", "INSTANT EDGE", "Vercel Hosting",
+                  "Import this repository into Vercel", "and hit Deploy — zero build config.", 6, 0.11, IC_BOLT
+              ))
+              save(OUT / f"hdr-license-{mode}.svg", make_banner_header(
+                  t, "c3", "MIT Open-Source License", "Free to use, customize, and share with attribution", "MIT Licensed", 4
+              ))
 
           LICENSE_TEXT = """MIT License
 
@@ -236,11 +339,11 @@ jobs:
 
           README_TEXT = """<div align="center">
 
-          <picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/hero-dark.svg"><img src="assets/readme/hero-light.svg" width="100%" alt="M3 QR Studio — Material 3 Expressive QR Generator"></picture>
+          <picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/hero-dark.svg"><img src="assets/readme/hero-light.svg" width="100%" alt="M3 QR Studio — Expressive Material You QR Generator"></picture>
 
           <br/>
 
-          <a href="https://anis-mondal.github.io/QRcode-maker/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/btn-live-dark.svg"><img src="assets/readme/btn-live-light.svg" width="auto" height="44" alt="Launch Live App"></picture></a>&nbsp;&nbsp;<a href="https://anis-mondal.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/btn-portfolio-dark.svg"><img src="assets/readme/btn-portfolio-light.svg" width="auto" height="44" alt="Author Portfolio"></picture></a>&nbsp;&nbsp;<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/btn-license-dark.svg"><img src="assets/readme/btn-license-light.svg" width="auto" height="44" alt="MIT License"></picture></a>
+          <a href="https://anis-mondal.github.io/QRcode-maker/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/btn-launch-dark.svg"><img src="assets/readme/btn-launch-light.svg" width="auto" height="46" alt="Launch M3 QR Studio"></picture></a>&nbsp;&nbsp;<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/btn-mit-dark.svg"><img src="assets/readme/btn-mit-light.svg" width="auto" height="46" alt="MIT License"></picture></a>
 
           </div>
 
@@ -248,9 +351,9 @@ jobs:
 
           ## About & Features
 
-          **M3 QR Studio** is a free, open-source, **Material 3 Expressive** QR code generator that runs 100% in the browser—no backend, no paywalls, and no watermarks. Built for both mobile and desktop with spring-physics animations and deep visual customization.
+          **M3 QR Studio** is a free, open-source, **Material 3 Expressive** QR code generator that runs 100% in the browser—no backend, no paywalls, and no watermarks. Designed for both mobile and desktop with spring-physics animations and complete visual control.
 
-          - **35 Material 3 Expressive Shapes:** Use all 35 official expressive shapes (Circle, Square, Slanted, Arch, Semicircle, Oval, Pill, Triangle, Arrow, Fan, Diamond, Clamshell, Pentagon, Gem, Sunny, Very sunny, 4/6/7/9/12-sided cookies, 4/8-leaf clovers, Burst, Soft burst, Boom, Soft boom, Flower, Puffy, Puffy diamond, Ghost-ish, Pixel circle, Pixel triangle, Bun, and Heart) across QR dots, corner outer box outlines, corner inner eyes, and center logo/photo masks.
+          - **35 Official Material 3 Expressive Shapes:** Apply all 35 expressive shapes (Circle, Square, Slanted, Arch, Semicircle, Oval, Pill, Triangle, Arrow, Fan, Diamond, Clamshell, Pentagon, Gem, Sunny, Very sunny, 4/6/7/9/12-sided cookies, 4/8-leaf clovers, Burst, Soft burst, Boom, Soft boom, Flower, Puffy, Puffy diamond, Ghost-ish, Pixel circle, Pixel triangle, Bun, and Heart) to QR dots, corner outer box outlines, corner inner eyes, and center logo/photo masks.
           - **6 QR Pattern Layouts:** Switch between **Expressive (35 Shapes)**, **Classic (Connected Blocks)**, **Fluid (Organic Liquid)**, **H-Pills**, **V-Pills**, and **Classy (Leaf Diagonals)** with adjustable module roundness, scale, and rotation angle sliders.
           - **Custom Corners & Outer Borders:** Style the 3 finder patterns with either a smooth corner-radius slider (`Square -> Circle`) or any of the 35 expressive outline frames. Add Solid, Dashed, Dotted, Double, or Gradient outer card borders.
           - **Material You Dynamic Color Wheel:** Pick any seed color from an interactive bouncy color wheel to dynamically theme the entire app and sync your QR palette—or tap any individual QR element (Dots, Gradient, Corner Box, Inner Eye, Outer Border, Background, Logo, Badge) to customize its exact color.
@@ -260,46 +363,44 @@ jobs:
             - Browse 120+ categorized logos (**Social Media**, **Tech & Brands**, **Payments & Shopping**, **Rounded UI**) in a bouncy popup or live-search 3,000+ icons via Iconify (`Simple Icons` & `Material Symbols Rounded`).
             - Adjustable **Safe Clear Margin** guarantees QR dots never touch your center logo or badge.
           - **High-Resolution Exports:** Save as crisp **SVG** or **PNG** (`512px`, `1024px HD`, `2048px 4K`) with transparent background support and native mobile sharing.
-          - **Expressive UI & Animations:** Includes a shape-morphing Sun <-> Moon theme toggle, soft radial view-transition, sub-stepped spring-physics press animations, haptic sliders, and a responsive 2-column desktop studio layout.
+          - **Expressive UI & Desktop Studio Mode:** Includes a shape-morphing Sun <-> Moon theme toggle, soft radial view-transition, sub-stepped spring-physics press animations, haptic sliders, and a responsive 2-column desktop studio layout.
 
           ---
 
           <div align="center">
 
-          <picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/stack-dark.svg"><img src="assets/readme/stack-light.svg" width="100%" alt="Tech Stack & Libraries"></picture>
+          <picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/card-shapes-dark.svg"><img src="assets/readme/card-shapes-light.svg" width="49%" alt="35 Material 3 Expressive Shapes"></picture>&nbsp;<picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/card-colors-dark.svg"><img src="assets/readme/card-colors-light.svg" width="49%" alt="Material You Dynamic Color Wheel"></picture>
+
+          <picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/card-dual-dark.svg"><img src="assets/readme/card-dual-light.svg" width="49%" alt="Dual Light &amp; Dark QR Export"></picture>&nbsp;<picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/card-logo-dark.svg"><img src="assets/readme/card-logo-light.svg" width="49%" alt="Masked Photo &amp; 3,000+ Logos"></picture>
 
           <br/>
 
-          <picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/hdr-deploy-dark.svg"><img src="assets/readme/hdr-deploy-light.svg" width="100%" alt="Quick Deployment"></picture>
+          <picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/stack-dark.svg"><img src="assets/readme/stack-light.svg" width="100%" alt="Built With Open-Source Tools"></picture>
 
           <br/>
 
-          <a href="https://anis-mondal.github.io/QRcode-maker/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/deploy-pages-dark.svg"><img src="assets/readme/deploy-pages-light.svg" width="49%" alt="GitHub Pages Deployment"></picture></a>&nbsp;<a href="https://vercel.com/new"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/deploy-vercel-dark.svg"><img src="assets/readme/deploy-vercel-light.svg" width="49%" alt="Vercel Hosting Deployment"></picture></a>
+          <picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/hdr-deploy-dark.svg"><img src="assets/readme/hdr-deploy-light.svg" width="100%" alt="Zero-Config Deployment"></picture>
 
           <br/>
 
-          <picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/wave-dark.svg"><img src="assets/readme/wave-light.svg" width="100%" alt=""></picture>
+          <a href="https://anis-mondal.github.io/QRcode-maker/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/deploy-pages-dark.svg"><img src="assets/readme/deploy-pages-light.svg" width="49%" alt="GitHub Pages"></picture></a>&nbsp;<a href="https://vercel.com/new"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/deploy-vercel-dark.svg"><img src="assets/readme/deploy-vercel-light.svg" width="49%" alt="Vercel Hosting"></picture></a>
 
           <br/>
 
-          <a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/hdr-license-dark.svg"><img src="assets/readme/hdr-license-light.svg" width="100%" alt="MIT License"></picture></a>
-
-          <br/>
-
-          <a href="https://anis-mondal.github.io/QRcode-maker/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/btn-live-dark.svg"><img src="assets/readme/btn-live-light.svg" width="auto" height="44" alt="Launch Live App"></picture></a>&nbsp;&nbsp;<a href="https://github.com/anis-mondal/QRcode-maker"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/btn-star-dark.svg"><img src="assets/readme/btn-star-light.svg" width="auto" height="44" alt="Star Repository"></picture></a>
+          <a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/hdr-license-dark.svg"><img src="assets/readme/hdr-license-light.svg" width="100%" alt="MIT Open-Source License"></picture></a>
 
           </div>
           """
 
-          Path("LICENSE").write_text(LICENSE_TEXT.strip() + "\n", encoding="utf-8")
-          Path("README.md").write_text(README_TEXT.strip() + "\n", encoding="utf-8")
-          print("Successfully generated assets/readme/*.svg, LICENSE, and README.md!")
+          save(Path("LICENSE"), LICENSE_TEXT)
+          save(Path("README.md"), README_TEXT)
+          print("Generated expressive README assets, assets/logo.svg, LICENSE & README.md!")
           PYEOF
 
-      - name: Commit & Push README, SVGs & LICENSE
+      - name: Commit & Push README, Expressive Cards, Logo & LICENSE
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add README.md LICENSE assets/readme/
-          git diff --staged --quiet || git commit -m "docs: add Material 3 Expressive README SVG cards & MIT License"
+          git add README.md LICENSE assets/logo.svg assets/readme/
+          git diff --staged --quiet || git commit -m "docs: expressive multi-color Material 3 README cards, logo & MIT license"
           git push
