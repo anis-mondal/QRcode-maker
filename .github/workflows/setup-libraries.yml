@@ -20,14 +20,19 @@ jobs:
 
       - name: Install QR, Material You & Icon Libraries (One-Time)
         run: |
-          npm init -y
-          npm install qrcode-generator @material/material-color-utilities simple-icons @iconify-json/simple-icons @iconify-json/material-symbols
+          [ -f package.json ] || npm init -y
+          npm install qrcode-generator@1.4.4 @material/material-color-utilities simple-icons @iconify-json/simple-icons @iconify-json/material-symbols
 
       - name: Copy Lightweight Browser Bundles to vendor/
         run: |
           mkdir -p vendor
-          cp node_modules/qrcode-generator/qrcode.js vendor/qrcode.js
-          echo '{"installed":["qrcode-generator","@material/material-color-utilities","simple-icons","@iconify-json/simple-icons","@iconify-json/material-symbols"]}' > vendor/manifest.json
+          QR_FILE=$(find node_modules/qrcode-generator -type f -name "qrcode.js" | head -n 1)
+          if [ -z "$QR_FILE" ]; then
+            echo "qrcode.js not found!"
+            exit 1
+          fi
+          cp "$QR_FILE" vendor/qrcode.js
+          echo '{"installed":["qrcode-generator@1.4.4","@material/material-color-utilities","simple-icons","@iconify-json/simple-icons","@iconify-json/material-symbols"]}' > vendor/manifest.json
 
       - name: Commit Vendor Files & Package Lock to Repo
         run: |
@@ -36,4 +41,3 @@ jobs:
           git add package.json package-lock.json vendor/
           git diff --staged --quiet || git commit -m "chore: one-time install of QR, Material You & icon libraries"
           git push
-          
