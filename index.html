@@ -1,34 +1,55 @@
 <!DOCTYPE html>
-<html lang="bn" data-theme="light">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>M3 QR Studio v2 — Material You Dynamic QR Maker</title>
+  <title>M3 QR Studio — Expressive Material You QR Generator</title>
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#fff7fa" id="meta-theme">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,slnt,wdth,wght,GRAD,ROND@6..144,-10..0,25..151,1..1000,0..100,0..100&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,slnt,wdth,wght,GRAD,ROND@6..144,-10..0,25..151,1..1000,0..100,0..100&display=swap">
 
-  <!-- Local vendor bundle (created by setup-libraries.yml) with instant CDN fallback -->
-  <script src="vendor/qrcode.js" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js'"></script>
+  <!-- Bulletproof QR Generator Loader (Local vendor -> jsDelivr -> unpkg) -->
+  <script src="vendor/qrcode.js"></script>
+  <script>
+    (function ensureQrLib() {
+      if (typeof window.qrcode === 'function') return;
+      const cdns = [
+        'https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js',
+        'https://unpkg.com/qrcode-generator@1.4.4/qrcode.min.js'
+      ];
+      let idx = 0;
+      function loadNext() {
+        if (typeof window.qrcode === 'function' || idx >= cdns.length) return;
+        const s = document.createElement('script');
+        s.src = cdns[idx++];
+        s.async = false;
+        s.onload = () => { if (window.__onQrLibReady) window.__onQrLibReady(); };
+        s.onerror = loadNext;
+        document.head.appendChild(s);
+      }
+      loadNext();
+    })();
+  </script>
 
   <script>
+    document.documentElement.classList.add('has-js');
     try {
-      const saved = JSON.parse(localStorage.getItem('anis-qr-v2-prefs') || '{}');
+      const saved = JSON.parse(localStorage.getItem('m3-qr-studio-v3') || '{}');
       const sys = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-      document.documentElement.setAttribute('data-theme', saved.theme || sys);
+      document.documentElement.setAttribute('data-theme', (saved.theme === 'dark' || saved.theme === 'light') ? saved.theme : sys);
     } catch {}
   </script>
 
   <style>
     :root {
       color-scheme: light;
-      --font-main: "Google Sans Flex", "Noto Sans Bengali", system-ui, -apple-system, sans-serif;
-      --f-wght: 480;
+      --font-main: "Google Sans Flex", system-ui, -apple-system, sans-serif;
+      --f-wght: 470;
       --f-rond: 100;
 
-      /* Dynamic Material You Tokens (Updated live from Color Wheel) */
+      /* Material 3 Expressive Dynamic Tokens (Updated live from Seed Color) */
       --bg: #fff7fa;
       --ink: #352d35;
       --ink-muted: #665c65;
@@ -83,214 +104,297 @@
       background: var(--bg);
       color: var(--ink);
       font-family: var(--font-main);
+      font-synthesis: none;
       font-variation-settings: "wght" var(--f-wght), "ROND" var(--f-rond);
-      line-height: 1.5;
-      padding-bottom: calc(40px + env(safe-area-inset-bottom, 0px));
+      line-height: 1.48;
+      padding-bottom: calc(44px + env(safe-area-inset-bottom, 0px));
       overflow-x: hidden;
-      transition: background-color 0.25s ease, color 0.25s ease;
     }
 
     button, input, select {
       font-family: inherit;
-      font-variation-settings: "wght" calc(var(--f-wght) + 120), "ROND" var(--f-rond);
+      font-variation-settings: "wght" calc(var(--f-wght) + 150), "ROND" var(--f-rond);
     }
 
-    /* Ambient Expressive Background */
+    html.theme-anim, html.theme-anim * {
+      transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, fill 0.3s ease !important;
+    }
+
+    /* Soft Radial View-Transition (Copied from Portfolio) */
+    ::view-transition-group(root),
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+      animation: none;
+      mix-blend-mode: normal;
+    }
+    html[data-vt-theme="1"]::view-transition-old(root) { z-index: 1; }
+    html[data-vt-theme="1"]::view-transition-new(root) {
+      z-index: 2;
+      -webkit-mask-image: radial-gradient(
+        circle at var(--vt-x, 50%) var(--vt-y, 50%),
+        rgba(0, 0, 0, 1) calc(var(--vt-r, 0px) - var(--vt-soft, 220px)),
+        rgba(0, 0, 0, 0.84) calc(var(--vt-r, 0px) - var(--vt-soft, 220px) * 0.72),
+        rgba(0, 0, 0, 0.50) calc(var(--vt-r, 0px) - var(--vt-soft, 220px) * 0.45),
+        rgba(0, 0, 0, 0.16) calc(var(--vt-r, 0px) - var(--vt-soft, 220px) * 0.20),
+        rgba(0, 0, 0, 0) var(--vt-r, 0px)
+      );
+      mask-image: radial-gradient(
+        circle at var(--vt-x, 50%) var(--vt-y, 50%),
+        rgba(0, 0, 0, 1) calc(var(--vt-r, 0px) - var(--vt-soft, 220px)),
+        rgba(0, 0, 0, 0.84) calc(var(--vt-r, 0px) - var(--vt-soft, 220px) * 0.72),
+        rgba(0, 0, 0, 0.50) calc(var(--vt-r, 0px) - var(--vt-soft, 220px) * 0.45),
+        rgba(0, 0, 0, 0.16) calc(var(--vt-r, 0px) - var(--vt-soft, 220px) * 0.20),
+        rgba(0, 0, 0, 0) var(--vt-r, 0px)
+      );
+    }
+
+    /* Ambient Morphing Background */
     .ambient-bg {
       position: fixed;
       inset: 0;
       z-index: -1;
       pointer-events: none;
       overflow: hidden;
+      contain: layout style paint;
     }
     .ambient-blob {
       position: absolute;
       fill: var(--pri-c);
-      opacity: 0.36;
-      transition: fill 0.35s ease;
+      opacity: 0.38;
+      transition: fill 0.4s ease;
     }
-    .ambient-blob.b1 { width: clamp(260px, 55vw, 520px); right: -110px; top: -60px; animation: slowSpin 38s linear infinite; }
-    .ambient-blob.b2 { width: clamp(200px, 40vw, 380px); left: -120px; bottom: -40px; fill: var(--ter-c); opacity: 0.32; animation: slowSpin 48s linear infinite reverse; }
+    .ambient-blob.b1 { width: clamp(260px, 55vw, 520px); right: -110px; top: -60px; animation: slowSpin 42s linear infinite; }
+    .ambient-blob.b2 { width: clamp(210px, 42vw, 390px); left: -120px; bottom: -40px; fill: var(--ter-c); opacity: 0.34; animation: slowSpin 52s linear infinite reverse; }
     @keyframes slowSpin { to { transform: rotate(360deg); } }
 
-    /* Soft Radial Theme View-Transition */
-    ::view-transition-group(root),
-    ::view-transition-old(root),
-    ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
-    html[data-vt-theme="1"]::view-transition-old(root) { z-index: 1; }
-    html[data-vt-theme="1"]::view-transition-new(root) {
-      z-index: 2;
-      -webkit-mask-image: radial-gradient(circle at var(--vt-x, 50%) var(--vt-y, 50%), rgba(0,0,0,1) calc(var(--vt-r, 0px) - 180px), rgba(0,0,0,0) var(--vt-r, 0px));
-      mask-image: radial-gradient(circle at var(--vt-x, 50%) var(--vt-y, 50%), rgba(0,0,0,1) calc(var(--vt-r, 0px) - 180px), rgba(0,0,0,0) var(--vt-r, 0px));
-    }
-
-    /* Mobile-First App Layout */
+    /* Mobile-First Container */
     .app-wrap {
       width: 100%;
       max-width: 540px;
       margin: 0 auto;
-      padding: 12px 16px 24px;
+      padding: 12px 14px 28px;
       display: flex;
       flex-direction: column;
-      gap: 15px;
+      gap: 14px;
     }
 
-    /* Top Pill Header */
+    /* Universal No-Select & Spring Base */
+    .btn, .ic-btn, .tab-pill, .sub-pill, .pill-mini-btn, .shape-item,
+    .icon-card, .color-chip, .seg-btn, .swatch, .dlg-close, .upload-drop {
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      touch-action: manipulation;
+      cursor: pointer;
+      border: 0;
+      transform-origin: center center;
+    }
+    html.has-js :is(.btn, .ic-btn, .tab-pill, .sub-pill, .pill-mini-btn, .shape-item, .icon-card, .color-chip, .seg-btn, .dlg-close, .upload-drop) {
+      transition: background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease !important;
+    }
+
+    /* Top Pill Header (Portfolio Style) */
     .topbar {
+      position: sticky;
+      top: 10px;
+      z-index: 40;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
       background: var(--surf-high);
       border-radius: 999px;
-      padding: 6px 8px 6px 16px;
+      padding: 6px 8px 6px 14px;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
     }
     .brand {
       display: flex;
       align-items: center;
       gap: 10px;
-      font-size: 1.06rem;
-      font-weight: 720;
+      min-width: 0;
+      font-size: 1.05rem;
       font-variation-settings: "wght" 720, "ROND" 100;
       letter-spacing: -0.01em;
     }
     .brand-dot {
-      width: 30px;
-      height: 30px;
+      width: 34px;
+      height: 34px;
+      flex: none;
       display: grid;
       place-items: center;
       background: var(--pri-c);
       color: var(--on-pri-c);
-      border-radius: 12px;
+      border-radius: 14px;
     }
-    .top-actions { display: flex; align-items: center; gap: 4px; }
+    .brand span:last-child {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .top-actions { display: flex; align-items: center; gap: 4px; flex: none; }
 
-    .spring-btn {
-      user-select: none;
-      -webkit-user-select: none;
-      touch-action: manipulation;
-      cursor: pointer;
-      border: 0;
-      transition: background-color 0.2s ease, color 0.2s ease;
-    }
     .ic-btn {
-      width: 42px;
-      height: 42px;
-      border-radius: 21px;
+      width: 44px;
+      height: 44px;
+      border-radius: 22px;
       background: transparent;
       color: var(--ink);
-      display: grid;
+      display: inline-grid;
       place-items: center;
+      flex: none;
     }
-    .ic-btn:hover { background: var(--sec-c); color: var(--on-sec-c); }
-    .ic-btn svg { width: 22px; height: 22px; fill: currentColor; }
+    @media (hover: hover) and (pointer: fine) {
+      .ic-btn:hover { background: var(--sec-c); color: var(--on-sec-c); }
+    }
+    .ic-btn svg { width: 23px; height: 23px; fill: currentColor; }
+    .morph-theme-svg { width: 24px; height: 24px; overflow: visible; pointer-events: none; }
 
     /* 1. TOP PILL-SHAPED LINK INPUT BOX */
     .link-pill-box {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
+      width: 100%;
       background: var(--surf);
       border: 2px solid transparent;
       border-radius: 999px;
-      padding: 6px 8px 6px 18px;
+      padding: 6px 8px 6px 16px;
       box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
-      transition: border-color 0.22s ease, background-color 0.22s ease;
+      overflow: hidden;
     }
     .link-pill-box:focus-within {
       border-color: var(--pri);
       background: var(--surf-low);
     }
-    .link-pill-box .lead-ic { width: 22px; height: 22px; color: var(--pri); flex: none; }
+    .link-pill-box .lead-ic { width: 21px; height: 21px; color: var(--pri); flex: none; }
     .link-pill-box input {
-      flex: 1;
+      flex: 1 1 0;
       min-width: 0;
+      width: 100%;
       border: 0;
       outline: 0;
       background: transparent;
       color: var(--ink);
-      font-size: 0.96rem;
-      padding: 10px 4px;
+      font-size: 0.95rem;
+      padding: 9px 4px;
     }
     .link-pill-box input::placeholder { color: var(--ink-muted); opacity: 0.85; }
     .pill-mini-btn {
-      height: 40px;
+      height: 38px;
       padding: 0 14px;
-      border-radius: 999px;
+      border-radius: 19px;
       background: var(--pri-c);
       color: var(--on-pri-c);
-      font-size: 0.86rem;
-      font-weight: 650;
+      font-size: 0.84rem;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      justify-content: center;
+      gap: 5px;
       flex: none;
+      white-space: nowrap;
     }
     .pill-mini-btn.ghost {
-      width: 38px;
+      width: 36px;
       padding: 0;
-      justify-content: center;
       background: var(--surf-highest);
       color: var(--ink-muted);
     }
 
-    /* 2. SQUARE ROUNDED-CORNER QR CODE BOX */
+    /* 2. QR PREVIEW CARD WITH LIGHT/DARK QR SWITCHER */
     .qr-card {
       background: var(--surf);
-      border-radius: 36px;
-      padding: 20px;
+      border-radius: 34px;
+      padding: 18px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 16px;
+      gap: 14px;
+      overflow: hidden;
     }
-    .qr-square-stage {
+
+    /* Dual Light/Dark QR Mode Segmented Slider */
+    .qr-mode-bar {
       width: 100%;
       max-width: 340px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--surf-high);
+      padding: 5px;
+      border-radius: 999px;
+    }
+    .seg-btn {
+      min-height: 40px;
+      padding: 8px 12px;
+      border-radius: 20px;
+      background: transparent;
+      color: var(--ink-muted);
+      font-size: 0.86rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      white-space: nowrap;
+    }
+    .seg-btn svg { width: 17px; height: 17px; fill: currentColor; flex: none; }
+    .seg-btn[aria-pressed="true"] {
+      background: var(--pri);
+      color: var(--on-pri);
+    }
+
+    .qr-square-stage {
+      width: 100%;
+      max-width: 332px;
       aspect-ratio: 1 / 1;
       display: grid;
       place-items: center;
       position: relative;
       overflow: hidden;
-      transition: border-radius 0.15s ease;
+      border-radius: 26px;
     }
     .qr-square-stage.is-transparent {
       background-image:
-        linear-gradient(45deg, rgba(128,128,128,0.14) 25%, transparent 25%),
-        linear-gradient(-45deg, rgba(128,128,128,0.14) 25%, transparent 25%),
-        linear-gradient(45deg, transparent 75%, rgba(128,128,128,0.14) 75%),
-        linear-gradient(-45deg, transparent 75%, rgba(128,128,128,0.14) 75%);
+        linear-gradient(45deg, rgba(128,128,128,0.16) 25%, transparent 25%),
+        linear-gradient(-45deg, rgba(128,128,128,0.16) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, rgba(128,128,128,0.16) 75%),
+        linear-gradient(-45deg, transparent 75%, rgba(128,128,128,0.16) 75%);
       background-size: 16px 16px;
       background-position: 0 0, 0 8px, 8px -8px, -8px 0;
-      border-radius: 28px;
     }
     #qr-svg-host { width: 100%; height: 100%; display: grid; place-items: center; }
-    #qr-svg-host svg { width: 100%; height: 100%; display: block; filter: drop-shadow(0 8px 22px rgba(0,0,0,0.09)); }
+    #qr-svg-host svg { width: 100%; height: 100%; display: block; filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.10)); }
 
     .qr-actions {
       width: 100%;
       display: grid;
-      grid-template-columns: 1fr 1fr auto;
-      gap: 10px;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+    .qr-actions-sub {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      gap: 9px;
     }
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      min-height: 48px;
-      padding: 10px 16px;
-      border-radius: 24px;
-      font-size: 0.92rem;
-      font-weight: 700;
+      min-height: 46px;
+      padding: 10px 14px;
+      border-radius: 23px;
+      font-size: 0.88rem;
       white-space: nowrap;
+      min-width: 0;
     }
-    .btn svg { width: 20px; height: 20px; fill: currentColor; flex: none; }
+    .btn.sq { width: 46px; padding: 0; flex: none; }
+    .btn svg { width: 19px; height: 19px; fill: currentColor; flex: none; }
     .btn-fill { background: var(--pri); color: var(--on-pri); }
     .btn-tonal { background: var(--sec-c); color: var(--on-sec-c); }
     .btn-ter { background: var(--ter-c); color: var(--on-ter-c); }
 
-    /* 3. LONG ROUNDED-CORNER TAB BAR WITH PILL BUTTONS */
+    /* 3. LONG ROUNDED-CORNER TAB BAR */
     .tab-dock {
       background: var(--surf-high);
       border-radius: 28px;
@@ -306,73 +410,75 @@
       flex: 1 0 auto;
       min-height: 44px;
       padding: 8px 15px;
-      border-radius: 999px;
+      border-radius: 22px;
       background: transparent;
       color: var(--ink-muted);
-      font-size: 0.88rem;
-      font-weight: 650;
+      font-size: 0.86rem;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 7px;
       white-space: nowrap;
     }
-    .tab-pill svg { width: 18px; height: 18px; fill: currentColor; }
+    .tab-pill svg { width: 18px; height: 18px; fill: currentColor; flex: none; }
     .tab-pill[aria-selected="true"] { background: var(--pri); color: var(--on-pri); }
 
     /* 4. CUSTOMIZATION PANELS */
     .panel-card {
       background: var(--surf);
       border-radius: 32px;
-      padding: 18px;
+      padding: 16px;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 14px;
+      overflow: hidden;
     }
-    .tab-panel { display: none; flex-direction: column; gap: 15px; }
-    .tab-panel.is-active { display: flex; animation: panelIn 0.25s cubic-bezier(0.2, 0.9, 0.25, 1); }
-    @keyframes panelIn { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: none; } }
+    .tab-panel { display: none; flex-direction: column; gap: 14px; }
+    .tab-panel.is-active { display: flex; animation: panelIn 0.28s cubic-bezier(0.34, 1.32, 0.42, 1); }
+    @keyframes panelIn { from { opacity: 0; transform: translateY(10px) scale(0.985); } to { opacity: 1; transform: none; } }
 
     .sec-title {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      font-size: 0.92rem;
-      font-weight: 700;
+      font-size: 0.9rem;
+      font-variation-settings: "wght" 700, "ROND" 100;
       color: var(--ink);
     }
     .sec-title span.badge {
       background: var(--pri-c);
       color: var(--on-pri-c);
-      padding: 2px 10px;
+      padding: 3px 10px;
       border-radius: 999px;
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       white-space: nowrap;
+      flex: none;
     }
 
-    /* 35 Shapes Grid */
+    /* 35 Expressive Shapes Grid */
     .shape-grid {
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 8px;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 7px;
     }
-    @media (max-width: 390px) { .shape-grid { grid-template-columns: repeat(4, 1fr); } }
+    @media (max-width: 390px) { .shape-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
     .shape-item {
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 5px;
-      padding: 10px 4px 8px;
-      border-radius: 20px;
+      gap: 4px;
+      padding: 9px 4px 7px;
+      border-radius: 18px;
       background: var(--surf-high);
       color: var(--ink);
       border: 2px solid transparent;
+      min-width: 0;
     }
-    .shape-item svg { width: 27px; height: 27px; fill: currentColor; transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    .shape-item svg { width: 26px; height: 26px; fill: currentColor; }
     .shape-item span {
-      font-size: 0.66rem;
+      font-size: 0.65rem;
       line-height: 1.1;
       color: var(--ink-muted);
       max-width: 100%;
@@ -381,93 +487,184 @@
       white-space: nowrap;
     }
     .shape-item.is-active { background: var(--pri-c); color: var(--on-pri-c); border-color: var(--pri); }
-    .shape-item.is-active span { color: var(--on-pri-c); font-weight: 700; }
-    .shape-item.is-active svg { transform: scale(1.1); }
+    .shape-item.is-active span { color: var(--on-pri-c); }
 
     /* Sub-Pills */
     .sub-pills { display: flex; flex-wrap: wrap; gap: 6px; }
     .sub-pill {
       padding: 8px 13px;
-      border-radius: 999px;
+      border-radius: 18px;
       background: var(--surf-high);
       color: var(--ink);
       font-size: 0.82rem;
-      font-weight: 650;
+      white-space: nowrap;
     }
     .sub-pill.is-active { background: var(--pri-c); color: var(--on-pri-c); }
 
-    /* Material You Color Wheel Module */
-    .wheel-card {
+    /* True Material 3 Rounded-Track Sliders (Copied from Portfolio) */
+    .ctl-row {
       background: var(--surf-high);
-      border-radius: 26px;
-      padding: 16px;
+      border-radius: 22px;
+      padding: 12px 15px;
       display: flex;
       flex-direction: column;
-      align-items: center;
-      gap: 14px;
+      gap: 8px;
+      min-width: 0;
     }
-    .wheel-stage {
-      position: relative;
-      width: 210px;
-      height: 210px;
-      touch-action: none;
-      user-select: none;
+    .ctl-row.inline { flex-direction: row; align-items: center; justify-content: space-between; gap: 10px; }
+    .ctl-label { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.84rem; }
+    .ctl-label span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+    .ctl-label b {
+      background: var(--pri-c);
+      color: var(--on-pri-c);
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-variant-numeric: tabular-nums;
+      flex: none;
     }
-    #color-wheel-canvas {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      display: block;
-      cursor: crosshair;
-      box-shadow: 0 6px 20px rgba(0,0,0,0.14);
+
+    .m3-slider { position: relative; height: 28px; display: flex; align-items: center; }
+    .m3-track-active {
+      position: absolute; left: 0; height: 14px; border-radius: 999px;
+      background: var(--pri); pointer-events: none;
     }
-    .wheel-thumb {
-      position: absolute;
-      width: 26px;
-      height: 26px;
-      border-radius: 50%;
-      border: 3px solid #ffffff;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.38);
-      transform: translate(-50%, -50%);
+    .m3-track-inactive {
+      position: absolute; right: 0; height: 14px; border-radius: 999px;
+      background: var(--surf-highest); pointer-events: none;
+    }
+    .m3-thumb {
+      position: absolute; top: 50%; width: 5px; height: 26px; border-radius: 999px;
+      background: var(--pri); transform: translate(-50%, -50%);
       pointer-events: none;
-      left: 50%;
-      top: 50%;
+      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .m3-slider.is-dragging .m3-thumb { transform: translate(-50%, -50%) scaleX(1.38) scaleY(1.10); }
+    .m3-slider input[type="range"] {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      margin: 0; opacity: 0; cursor: pointer; z-index: 3; touch-action: pan-y;
+    }
+
+    /* Color Element Buttons (Open Bouncy Color Wheel Modal) */
+    .color-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
+    }
+    .color-chip {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      min-width: 0;
+      background: var(--surf-high);
+      color: var(--ink);
+      border-radius: 20px;
+      padding: 10px 12px;
+      text-align: left;
+    }
+    .color-dot {
+      width: 30px;
+      height: 30px;
+      border-radius: 11px;
+      border: 2px solid var(--line-soft);
+      flex: none;
+    }
+    .color-meta {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      flex: 1;
+    }
+    .color-meta strong {
+      font-size: 0.80rem;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .color-meta small {
+      font-size: 0.70rem;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Seed Theme Summary Card (Fixed Mobile Overflow!) */
+    .theme-seed-card {
+      background: var(--surf-high);
+      border-radius: 24px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      width: 100%;
+      overflow: hidden;
+    }
+    .seed-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      min-width: 0;
+    }
+    .seed-pill-trigger {
+      flex: 1 1 0;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--surf);
+      color: var(--ink);
+      border-radius: 22px;
+      padding: 8px 12px;
     }
     .m3-palette-strip {
       width: 100%;
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
+      grid-template-columns: repeat(5, minmax(0, 1fr));
       gap: 6px;
     }
     .m3-swatch-pill {
-      height: 36px;
-      border-radius: 14px;
+      height: 34px;
+      border-radius: 13px;
       display: grid;
       place-items: center;
       font-size: 0.66rem;
-      font-weight: 700;
-      border: 1px solid rgba(128,128,128,0.18);
+      border: 1px solid rgba(128,128,128,0.16);
     }
-    .seed-hex-row {
-      width: 100%;
+    .swatch-row { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+    .swatch {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 3px solid transparent;
+      flex: none;
+    }
+    .swatch.is-active { border-color: var(--ink); border-radius: 12px; }
+
+    /* Center Logo / Photo Section */
+    .upload-drop {
       display: flex;
       align-items: center;
-      gap: 8px;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 22px;
+      background: var(--sec-c);
+      color: var(--on-sec-c);
+      width: 100%;
+      min-width: 0;
     }
-    .seed-hex-row input[type="text"] {
-      flex: 1;
-      border: 0;
-      outline: 0;
-      background: var(--surf);
-      color: var(--ink);
-      border-radius: 999px;
-      padding: 9px 14px;
-      font-size: 0.88rem;
-      font-weight: 650;
-      text-transform: uppercase;
+    .upload-drop span:first-child {
+      font-size: 0.86rem;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
+    .upload-drop input { display: none; }
 
-    /* Icon Picker */
     .search-pill {
       display: flex;
       align-items: center;
@@ -475,9 +672,11 @@
       background: var(--surf-high);
       border-radius: 999px;
       padding: 4px 14px;
+      width: 100%;
     }
     .search-pill input {
-      flex: 1;
+      flex: 1 1 0;
+      min-width: 0;
       border: 0;
       outline: 0;
       background: transparent;
@@ -487,52 +686,40 @@
     }
     .search-pill svg { width: 18px; height: 18px; fill: var(--ink-muted); flex: none; }
 
-    .upload-drop {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 12px 16px;
-      border-radius: 22px;
-      background: var(--sec-c);
-      color: var(--on-sec-c);
-      cursor: pointer;
-    }
-    .upload-drop input { display: none; }
-
     .icon-grid {
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 8px;
-      max-height: 270px;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 7px;
+      max-height: 245px;
       overflow-y: auto;
       padding-right: 2px;
     }
-    @media (max-width: 390px) { .icon-grid { grid-template-columns: repeat(4, 1fr); } }
+    @media (max-width: 390px) { .icon-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
     .icon-card {
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 5px;
-      padding: 9px 4px;
+      gap: 4px;
+      padding: 8px 4px;
       border-radius: 18px;
       background: var(--surf-high);
       color: var(--ink);
       border: 2px solid transparent;
+      min-width: 0;
     }
     .icon-card .ic-box {
-      width: 34px;
-      height: 34px;
-      border-radius: 12px;
+      width: 32px;
+      height: 32px;
+      border-radius: 11px;
       background: var(--surf-low);
       display: grid;
       place-items: center;
     }
-    .icon-card img { width: 20px; height: 20px; object-fit: contain; }
+    .icon-card img { width: 19px; height: 19px; object-fit: contain; }
     html[data-theme="dark"] .icon-card img.tint-mono { filter: invert(1) brightness(1.1); }
     .icon-card span {
-      font-size: 0.66rem;
+      font-size: 0.64rem;
       color: var(--ink-muted);
       max-width: 100%;
       overflow: hidden;
@@ -540,83 +727,7 @@
       white-space: nowrap;
     }
     .icon-card.is-active { background: var(--pri-c); color: var(--on-pri-c); border-color: var(--pri); }
-    .icon-card.is-active span { color: var(--on-pri-c); font-weight: 700; }
-
-    /* Controls & Sliders */
-    .ctl-row {
-      background: var(--surf-high);
-      border-radius: 22px;
-      padding: 12px 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .ctl-row.inline { flex-direction: row; align-items: center; justify-content: space-between; }
-    .ctl-label { display: flex; justify-content: space-between; align-items: center; font-size: 0.85rem; font-weight: 650; }
-    .ctl-label b {
-      background: var(--pri-c);
-      color: var(--on-pri-c);
-      padding: 2px 9px;
-      border-radius: 999px;
-      font-size: 0.76rem;
-    }
-
-    input[type="range"].m3-range {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 100%;
-      height: 12px;
-      border-radius: 999px;
-      background: var(--surf-highest);
-      outline: none;
-      cursor: pointer;
-    }
-    input[type="range"].m3-range::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      width: 22px;
-      height: 22px;
-      border-radius: 999px;
-      background: var(--pri);
-      border: 3px solid var(--bg);
-      cursor: pointer;
-    }
-
-    /* Color Pickers & Swatches */
-    .color-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .color-chip {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      background: var(--surf-high);
-      border-radius: 20px;
-      padding: 9px 12px;
-      font-size: 0.82rem;
-      font-weight: 650;
-    }
-    .color-chip input[type="color"] {
-      -webkit-appearance: none;
-      border: 2px solid var(--line-soft);
-      width: 32px;
-      height: 32px;
-      border-radius: 12px;
-      padding: 0;
-      background: none;
-      cursor: pointer;
-      flex: none;
-    }
-    .color-chip input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
-    .color-chip input[type="color"]::-webkit-color-swatch { border: 0; border-radius: 10px; }
-
-    .swatch-row { display: flex; gap: 9px; flex-wrap: wrap; }
-    .swatch {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      border: 3px solid transparent;
-      cursor: pointer;
-      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), border-radius 0.2s;
-    }
-    .swatch.is-active { border-color: var(--ink); border-radius: 12px; transform: scale(1.08); }
+    .icon-card.is-active span { color: var(--on-pri-c); }
 
     /* Material 3 Switch */
     .m3-switch {
@@ -639,10 +750,116 @@
       height: 18px;
       border-radius: 50%;
       background: var(--line);
-      transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s;
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s;
     }
     .m3-switch[aria-checked="true"] { background: var(--pri); border-color: var(--pri); }
     .m3-switch[aria-checked="true"]::after { transform: translateX(20px); background: var(--on-pri); }
+
+    /* Bouncy Spring-Physics Color Wheel Popup Dialog (Copied & Enhanced from Portfolio) */
+    dialog.m3-dialog {
+      border: 0;
+      padding: 0;
+      background: transparent;
+      max-width: min(92vw, 410px);
+      width: 100%;
+      color: var(--ink);
+      overflow: visible;
+    }
+    dialog.m3-dialog::backdrop {
+      background: rgba(16, 10, 16, 0.58);
+      backdrop-filter: blur(4px);
+      animation: fadeBackdrop 0.25s ease;
+    }
+    @keyframes fadeBackdrop { from { opacity: 0; } to { opacity: 1; } }
+    dialog.m3-dialog[open] .dlg-inner {
+      animation: dlgSpringPop 0.44s cubic-bezier(0.34, 1.48, 0.42, 1);
+    }
+    @keyframes dlgSpringPop {
+      0%   { opacity: 0; transform: translateY(28px) scale(0.88); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .dlg-inner {
+      position: relative;
+      background: var(--surf);
+      border-radius: 34px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      max-height: 88dvh;
+      overflow-y: auto;
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.30);
+    }
+    .dlg-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .dlg-head h3 {
+      margin: 0;
+      font-size: 1.06rem;
+      font-variation-settings: "wght" 720, "ROND" 100;
+    }
+    .dlg-close {
+      width: 38px;
+      height: 38px;
+      border-radius: 19px;
+      background: var(--surf-highest);
+      color: var(--ink);
+      display: grid;
+      place-items: center;
+      flex: none;
+    }
+    .dlg-close svg { width: 20px; height: 20px; fill: currentColor; }
+
+    .wheel-stage {
+      position: relative;
+      width: 214px;
+      height: 214px;
+      margin: 0 auto;
+      touch-action: none;
+      user-select: none;
+    }
+    #color-wheel-canvas {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      display: block;
+      cursor: crosshair;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+    }
+    .wheel-thumb {
+      position: absolute;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 3px solid #ffffff;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.40);
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      left: 50%;
+      top: 50%;
+    }
+    .dlg-hex-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+    }
+    .dlg-hex-row input[type="text"] {
+      flex: 1 1 0;
+      min-width: 0;
+      border: 0;
+      outline: 0;
+      background: var(--surf-high);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 10px 14px;
+      font-size: 0.92rem;
+      text-transform: uppercase;
+    }
 
     .toast {
       position: fixed;
@@ -654,37 +871,50 @@
       padding: 10px 20px;
       border-radius: 999px;
       font-size: 0.86rem;
-      font-weight: 650;
       z-index: 99;
       opacity: 0;
       pointer-events: none;
-      transition: transform 0.34s cubic-bezier(0.34, 1.4, 0.45, 1), opacity 0.25s ease;
+      white-space: nowrap;
+      transition: transform 0.36s cubic-bezier(0.34, 1.45, 0.45, 1), opacity 0.25s ease;
     }
     .toast.show { transform: translate(-50%, 0); opacity: 1; }
   </style>
 </head>
 <body>
 
+  <!-- Ambient Morphing Blobs -->
   <div class="ambient-bg" aria-hidden="true">
     <svg class="ambient-blob b1" viewBox="-1.05 -1.05 2.1 2.1"><path id="amb-p1"></path></svg>
     <svg class="ambient-blob b2" viewBox="-1.05 -1.05 2.1 2.1"><path id="amb-p2"></path></svg>
   </div>
 
   <div class="app-wrap">
-    <!-- Compact Pill Header -->
+    <!-- Expressive Pill Header with Portfolio Sun <-> Moon Morphing Button -->
     <header class="topbar">
       <div class="brand">
         <span class="brand-dot">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h6v6H4V4zm2 2v2h2V6H6zm8-2h6v6h-6V4zm2 2v2h2V6h-2zM4 14h6v6H4v-6zm2 2v2h2v-2H6zm10 0h2v2h-2v-2zm2-2h2v2h-2v-2zm-4 4h2v2h-2v-2zm4 0h2v2h-2v-2zm-4-4h2v2h-2v-2z"/></svg>
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h6v6H4V4zm2 2v2h2V6H6zm8-2h6v6h-6V4zm2 2v2h2V6h-2zM4 14h6v6H4v-6zm2 2v2h2v-2H6zm10 0h2v2h-2v-2zm2-2h2v2h-2v-2zm-4 4h2v2h-2v-2zm4 0h2v2h-2v-2zm-4-4h2v2h-2v-2z"/></svg>
         </span>
         <span>M3 QR Studio</span>
       </div>
       <div class="top-actions">
-        <button class="ic-btn spring-btn" id="jump-wheel-btn" type="button" title="Material You Color Wheel" aria-label="Color Wheel">
+        <button class="ic-btn" id="open-seed-wheel" type="button" title="Material You Color Wheel" aria-label="Material You Color Wheel">
           <svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0 0 18c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.3-.5-.8-.5-1.3 0-1.1.9-2 2-2h2.4c3 0 5.6-2.5 5.6-5.5C23 5.6 18 3 12 3Zm-5.5 9a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Zm3-4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Zm5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Zm3 4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Z"/></svg>
         </button>
-        <button class="ic-btn spring-btn" id="theme-toggle" type="button" title="Dark/Light Mode" aria-label="Toggle Theme">
-          <svg id="theme-ic" viewBox="0 0 24 24"></svg>
+        <button class="ic-btn" id="theme-btn" type="button" title="Toggle Website Dark Mode" aria-label="Toggle Website Theme">
+          <svg class="morph-theme-svg" viewBox="0 0 24 24" aria-hidden="true">
+            <g id="tm-rays">
+              <rect x="0" y="0" width="0" height="0" rx="0" ry="0" fill="currentColor"/>
+              <rect x="0" y="0" width="0" height="0" rx="0" ry="0" fill="currentColor"/>
+              <rect x="0" y="0" width="0" height="0" rx="0" ry="0" fill="currentColor"/>
+              <rect x="0" y="0" width="0" height="0" rx="0" ry="0" fill="currentColor"/>
+              <rect x="0" y="0" width="0" height="0" rx="0" ry="0" fill="currentColor"/>
+              <rect x="0" y="0" width="0" height="0" rx="0" ry="0" fill="currentColor"/>
+              <rect x="0" y="0" width="0" height="0" rx="0" ry="0" fill="currentColor"/>
+              <rect x="0" y="0" width="0" height="0" rx="0" ry="0" fill="currentColor"/>
+            </g>
+            <g id="tm-body-wrap"><path id="tm-body" fill="currentColor" d=""/></g>
+          </svg>
         </button>
       </div>
     </header>
@@ -692,257 +922,579 @@
     <!-- 1. TOP PILL-SHAPED LINK INPUT -->
     <div class="link-pill-box">
       <svg class="lead-ic" viewBox="0 0 24 24" fill="currentColor"><path d="M10.6 13.4a1 1 0 0 1 0-1.4l2-2a1 1 0 1 1 1.4 1.4l-2 2a1 1 0 0 1-1.4 0Zm-4.9 4.9a4.5 4.5 0 0 1 0-6.4l2.1-2.1a4.5 4.5 0 0 1 6.4 0 1 1 0 1 1-1.4 1.4 2.5 2.5 0 0 0-3.5 0l-2.1 2.1a2.5 2.5 0 0 0 3.5 3.5l1-1a1 1 0 1 1 1.4 1.4l-1 1a4.5 4.5 0 0 1-6.4 0Zm6.5-12.6 1-1a4.5 4.5 0 0 1 6.4 6.4l-2.1 2.1a4.5 4.5 0 0 1-6.4 0 1 1 0 1 1 1.4-1.4 2.5 2.5 0 0 0 3.5 0l2.1-2.1a2.5 2.5 0 1 0-3.5-3.5l-1 1a1 1 0 0 1-1.4-1.4Z"/></svg>
-      <input id="qr-input" type="url" value="https://anis-mondal.vercel.app" placeholder="লিংক বা টেক্সট পেস্ট করুন..." autocomplete="off" spellcheck="false">
-      <button class="pill-mini-btn ghost spring-btn" id="btn-clear" type="button" title="Clear">✕</button>
-      <button class="pill-mini-btn spring-btn" id="btn-paste" type="button">পেস্ট</button>
+      <input id="qr-input" type="text" value="https://anis-mondal.vercel.app" placeholder="Paste any link or text..." autocomplete="off" spellcheck="false">
+      <button class="pill-mini-btn ghost" id="btn-clear" type="button" title="Clear" aria-label="Clear link">✕</button>
+      <button class="pill-mini-btn" id="btn-paste" type="button">Paste</button>
     </div>
 
-    <!-- 2. SQUARE ROUNDED-CORNER QR CODE BOX -->
+    <!-- 2. SQUARE ROUNDED-CORNER QR CARD WITH LIGHT/DARK QR SLIDER -->
     <section class="qr-card" aria-label="QR Code Preview">
+      <!-- Light QR / Dark QR Mode Switcher -->
+      <div class="qr-mode-bar" role="group" aria-label="QR Light and Dark Mode">
+        <button class="seg-btn" id="qr-mode-light" type="button" aria-pressed="true">
+          <svg viewBox="0 0 24 24"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10ZM2 13h2a1 1 0 0 0 0-2H2a1 1 0 0 0 0 2Zm18 0h2a1 1 0 0 0 0-2h-2a1 1 0 0 0 0 2ZM11 2v2a1 1 0 0 0 2 0V2a1 1 0 0 0-2 0Zm0 18v2a1 1 0 0 0 2 0v-2a1 1 0 0 0-2 0Z"/></svg>
+          Light QR
+        </button>
+        <button class="seg-btn" id="qr-mode-dark" type="button" aria-pressed="false">
+          <svg viewBox="0 0 24 24"><path d="M11.6 3.2c.9-.1 1.5.9 1 1.7a6.4 6.4 0 0 0 6.5 9.5c.9-.2 1.7.6 1.4 1.5A9 9 0 1 1 11.6 3.2Z"/></svg>
+          Dark QR
+        </button>
+      </div>
+
       <div class="qr-square-stage" id="qr-stage">
         <div id="qr-svg-host"></div>
       </div>
+
       <div class="qr-actions">
-        <button class="btn btn-fill spring-btn" id="dl-png" type="button">
+        <button class="btn btn-fill" id="dl-png" type="button">
           <svg viewBox="0 0 24 24"><path d="M12 3a1 1 0 0 1 1 1v9.6l2.8-2.8a1 1 0 1 1 1.4 1.4l-4.5 4.5a1 1 0 0 1-1.4 0l-4.5-4.5a1 1 0 1 1 1.4-1.4L11 13.6V4a1 1 0 0 1 1-1ZM5 19a1 1 0 0 1 1-1h12a1 1 0 1 1 0 2H6a1 1 0 0 1-1-1Z"/></svg>
-          PNG সেভ
+          Save PNG
         </button>
-        <button class="btn btn-tonal spring-btn" id="dl-svg" type="button">
+        <button class="btn btn-tonal" id="dl-svg" type="button">
           <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6Zm1 7V3.5L19.5 9H15Z"/></svg>
-          SVG সেভ
+          Save SVG
         </button>
-        <button class="btn btn-ter spring-btn" id="btn-random" type="button" title="Random Style">
+      </div>
+
+      <div class="qr-actions-sub">
+        <button class="btn btn-ter" id="dl-both" type="button">
+          <svg viewBox="0 0 24 24"><path d="M12 3a1 1 0 0 1 1 1v7.6l2.3-2.3a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 1 1 1.4-1.4L11 11.6V4a1 1 0 0 1 1-1ZM4 16a1 1 0 0 1 1-1h14a1 1 0 1 1 0 2H5a1 1 0 0 1-1-1Zm2 4a1 1 0 0 1 1-1h10a1 1 0 1 1 0 2H7a1 1 0 0 1-1-1Z"/></svg>
+          Download Light + Dark
+        </button>
+        <button class="btn btn-tonal sq" id="btn-share" type="button" title="Share QR" aria-label="Share QR">
+          <svg viewBox="0 0 24 24"><path d="M18 16a3 3 0 0 0-2.4 1.2l-6.7-3.4a3 3 0 0 0 0-1.6l6.7-3.4A3 3 0 1 0 15 7a3 3 0 0 0 .1.7L8.4 11a3 3 0 1 0 0 2l6.7 3.3a3 3 0 1 0 2.9-.3Z"/></svg>
+        </button>
+        <button class="btn btn-tonal sq" id="btn-random" type="button" title="Random Style" aria-label="Random Style">
           <svg viewBox="0 0 24 24"><path d="M19.5 4.5 18 8l-3.5 1.5L18 11l1.5 3.5L21 11l3.5-1.5L21 8l-1.5-3.5ZM9 6 7 11l-5 2 5 2 2 5 2-5 5-2-5-2-2-5Z"/></svg>
         </button>
       </div>
     </section>
 
-    <!-- 3. LONG ROUNDED-CORNER TAB CONTAINER WITH PILL BUTTONS -->
-    <nav class="tab-dock" role="tablist" aria-label="QR Customization Tabs">
-      <button class="tab-pill spring-btn" role="tab" data-tab="dots" aria-selected="true">
+    <!-- 3. LONG ROUNDED-CORNER TAB BAR WITH PILL BUTTONS -->
+    <nav class="tab-dock" role="tablist" aria-label="Customization Tabs">
+      <button class="tab-pill" role="tab" data-tab="dots" aria-selected="true">
         <svg viewBox="0 0 24 24"><circle cx="7" cy="7" r="3"/><circle cx="17" cy="7" r="3"/><circle cx="7" cy="17" r="3"/><circle cx="17" cy="17" r="3"/></svg>
-        ডট (৩৫ শেপ)
+        Dots (35)
       </button>
-      <button class="tab-pill spring-btn" role="tab" data-tab="corners" aria-selected="false">
+      <button class="tab-pill" role="tab" data-tab="corners" aria-selected="false">
         <svg viewBox="0 0 24 24"><path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm2 4v10h10V7H7Zm3 3h4v4h-4v-4Z"/></svg>
-        বড় বক্স ও বর্ডার
+        Boxes &amp; Border
       </button>
-      <button class="tab-pill spring-btn" role="tab" data-tab="icon" aria-selected="false">
+      <button class="tab-pill" role="tab" data-tab="logo" aria-selected="false">
         <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm-1 5h2v4h4v2h-4v4h-2v-4H7v-2h4V7Z"/></svg>
-        মাঝের আইকন
+        Center Logo
       </button>
-      <button class="tab-pill spring-btn" role="tab" data-tab="colors" aria-selected="false">
+      <button class="tab-pill" role="tab" data-tab="colors" aria-selected="false">
         <svg viewBox="0 0 24 24"><path d="M12 2.5 5.6 9a9 9 0 1 0 12.8 0L12 2.5Z"/></svg>
-        কালার হুইল ও রং
+        Colors
       </button>
-      <button class="tab-pill spring-btn" role="tab" data-tab="more" aria-selected="false">
+      <button class="tab-pill" role="tab" data-tab="more" aria-selected="false">
         <svg viewBox="0 0 24 24"><path d="M4 17h5a1 1 0 0 1 0 2H4a1 1 0 0 1 0-2Zm0-12h9a1 1 0 0 1 0 2H4a1 1 0 0 1 0-2Zm10 15a1 1 0 0 1-1-1v-4a1 1 0 0 1 2 0v1h5a1 1 0 0 1 0 2h-5v1a1 1 0 0 1-1 1ZM8 14a1 1 0 0 1-1-1v-1H4a1 1 0 0 1 0-2h3V9a1 1 0 0 1 2 0v4a1 1 0 0 1-1 1Zm4-2a1 1 0 0 1 1-1h7a1 1 0 0 1 0 2h-7a1 1 0 0 1-1-1Zm5-3a1 1 0 0 1-1-1V4a1 1 0 0 1 2 0v1h2a1 1 0 0 1 0 2h-2v1a1 1 0 0 1-1 1Z"/></svg>
-        অন্যান্য
+        More
       </button>
     </nav>
 
-    <!-- 4. DYNAMIC CUSTOMIZATION PANEL -->
+    <!-- 4. CUSTOMIZATION PANELS -->
     <section class="panel-card">
 
-      <!-- TAB 1: 35 MATERIAL 3 EXPRESSIVE DOT SHAPES -->
+      <!-- TAB 1: 35 EXPRESSIVE DOT SHAPES + ROTATION + RADIUS -->
       <div class="tab-panel is-active" id="panel-dots">
         <div class="sec-title">
-          <span>ডট স্টাইল (Material 3 Expressive)</span>
+          <span>Dot Shape (35 Expressive Shapes)</span>
           <span class="badge" id="dot-shape-label">Rounded</span>
         </div>
         <div class="shape-grid" id="dot-shapes-grid"></div>
 
         <div class="ctl-row">
-          <div class="ctl-label"><span>ডটের কর্নার রাউন্ডনেস (Square → Pill/Circle)</span><b id="val-dot-radius">36%</b></div>
-          <input class="m3-range" id="rng-dot-radius" type="range" min="0" max="50" value="36">
+          <div class="ctl-label"><span>Dot Corner Radius (Square → Circle)</span><b id="val-dot-radius">36%</b></div>
+          <div class="m3-slider"><div class="m3-track-active"></div><div class="m3-track-inactive"></div><div class="m3-thumb"></div>
+            <input id="rng-dot-radius" type="range" min="0" max="50" value="36">
+          </div>
         </div>
 
         <div class="ctl-row">
-          <div class="ctl-label"><span>ডটের সাইজ</span><b id="val-dot-scale">92%</b></div>
-          <input class="m3-range" id="rng-dot-scale" type="range" min="65" max="106" value="92">
+          <div class="ctl-label"><span>Dot Rotation Angle</span><b id="val-dot-rot">0°</b></div>
+          <div class="m3-slider"><div class="m3-track-active"></div><div class="m3-track-inactive"></div><div class="m3-thumb"></div>
+            <input id="rng-dot-rot" type="range" min="0" max="360" value="0">
+          </div>
+        </div>
+
+        <div class="ctl-row">
+          <div class="ctl-label"><span>Dot Scale</span><b id="val-dot-scale">92%</b></div>
+          <div class="m3-slider"><div class="m3-track-active"></div><div class="m3-track-inactive"></div><div class="m3-thumb"></div>
+            <input id="rng-dot-scale" type="range" min="62" max="106" value="92">
+          </div>
         </div>
       </div>
 
-      <!-- TAB 2: BIG CORNER BOXES, INNER BOX & OUTER BORDER WITH RADIUS SLIDERS -->
+      <!-- TAB 2: CORNER BOXES, INNER EYES & OUTER BORDER -->
       <div class="tab-panel" id="panel-corners">
         <div class="sec-title">
-          <span>চারপাশের বর্ডার স্টাইল (Outer Card Border)</span>
+          <span>Outer Card Border Style</span>
           <span class="badge" id="border-style-badge">Solid</span>
         </div>
         <div class="sub-pills" id="border-styles">
-          <button class="sub-pill spring-btn" data-bstyle="none" type="button">বর্ডার নেই</button>
-          <button class="sub-pill spring-btn is-active" data-bstyle="solid" type="button">সলিড</button>
-          <button class="sub-pill spring-btn" data-bstyle="dashed" type="button">ড্যাশড</button>
-          <button class="sub-pill spring-btn" data-bstyle="dotted" type="button">ডটেড</button>
-          <button class="sub-pill spring-btn" data-bstyle="double" type="button">ডাবল</button>
-          <button class="sub-pill spring-btn" data-bstyle="gradient" type="button">গ্রেডিয়েন্ট ফ্রেম</button>
+          <button class="sub-pill" data-bstyle="none" type="button">None</button>
+          <button class="sub-pill is-active" data-bstyle="solid" type="button">Solid</button>
+          <button class="sub-pill" data-bstyle="dashed" type="button">Dashed</button>
+          <button class="sub-pill" data-bstyle="dotted" type="button">Dotted</button>
+          <button class="sub-pill" data-bstyle="double" type="button">Double</button>
+          <button class="sub-pill" data-bstyle="gradient" type="button">Gradient</button>
         </div>
 
         <div class="ctl-row">
-          <div class="ctl-label"><span>চারপাশের বর্ডার কর্নার রেডিয়াস (Square → Circle/Pill)</span><b id="val-border-radius">16%</b></div>
-          <input class="m3-range" id="rng-border-radius" type="range" min="0" max="50" value="16">
+          <div class="ctl-label"><span>Card &amp; Border Corner Radius</span><b id="val-border-radius">16%</b></div>
+          <div class="m3-slider"><div class="m3-track-active"></div><div class="m3-track-inactive"></div><div class="m3-thumb"></div>
+            <input id="rng-border-radius" type="range" min="0" max="50" value="16">
+          </div>
         </div>
 
         <div class="ctl-row">
-          <div class="ctl-label"><span>বর্ডারের পুরুত্ব (Border Width)</span><b id="val-border-width">1.2</b></div>
-          <input class="m3-range" id="rng-border-width" type="range" min="0" max="30" value="12">
+          <div class="ctl-label"><span>Border Thickness</span><b id="val-border-width">1.2</b></div>
+          <div class="m3-slider"><div class="m3-track-active"></div><div class="m3-track-inactive"></div><div class="m3-thumb"></div>
+            <input id="rng-border-width" type="range" min="0" max="30" value="12">
+          </div>
         </div>
 
         <div class="sec-title" style="margin-top:4px">
-          <span>কোণার বড় বক্স স্টাইল (Finder Frame)</span>
-          <span class="badge">৩ কোণা</span>
+          <span>Corner Outer Box (Finder Frame)</span>
+          <span class="badge">3 Corners</span>
         </div>
         <div class="shape-grid" id="corner-outer-grid"></div>
 
         <div class="ctl-row">
-          <div class="ctl-label"><span>বড় বক্সের কর্নার রেডিয়াস (Square → Full Circle)</span><b id="val-couter-radius">55%</b></div>
-          <input class="m3-range" id="rng-couter-radius" type="range" min="0" max="100" value="55">
+          <div class="ctl-label"><span>Outer Box Corner Radius (Square → Circle)</span><b id="val-couter-radius">55%</b></div>
+          <div class="m3-slider"><div class="m3-track-active"></div><div class="m3-track-inactive"></div><div class="m3-thumb"></div>
+            <input id="rng-couter-radius" type="range" min="0" max="100" value="55">
+          </div>
         </div>
 
         <div class="sec-title" style="margin-top:4px">
-          <span>কোণার ভেতরের বক্স (Inner Eye — ৩৫ শেপ + রাউন্ডেড)</span>
-          <span class="badge">Custom</span>
+          <span>Corner Inner Eye (35 Shapes)</span>
+          <span class="badge">Rotatable</span>
         </div>
         <div class="shape-grid" id="corner-inner-grid"></div>
 
         <div class="ctl-row">
-          <div class="ctl-label"><span>ভেতরের বক্সের কর্নার রেডিয়াস (Square → Circle/Pill)</span><b id="val-cinner-radius">60%</b></div>
-          <input class="m3-range" id="rng-cinner-radius" type="range" min="0" max="100" value="60">
+          <div class="ctl-label"><span>Inner Eye Corner Radius (Square → Circle)</span><b id="val-cinner-radius">60%</b></div>
+          <div class="m3-slider"><div class="m3-track-active"></div><div class="m3-track-inactive"></div><div class="m3-thumb"></div>
+            <input id="rng-cinner-radius" type="range" min="0" max="100" value="60">
+          </div>
+        </div>
+
+        <div class="ctl-row">
+          <div class="ctl-label"><span>Inner Eye Rotation Angle</span><b id="val-cinner-rot">0°</b></div>
+          <div class="m3-slider"><div class="m3-track-active"></div><div class="m3-track-inactive"></div><div class="m3-thumb"></div>
+            <input id="rng-cinner-rot" type="range" min="0" max="360" value="0">
+          </div>
         </div>
       </div>
 
-      <!-- TAB 3: CENTER ICON (SOCIALS, BRANDS, GENERAL + UPLOAD) -->
-      <div class="tab-panel" id="panel-icon">
+      <!-- TAB 3: CENTER LOGO & PHOTO WITH FUNKY SHAPE MASK + SAFE ZONE -->
+      <div class="tab-panel" id="panel-logo">
         <div class="sec-title">
-          <span>মাঝখানের আইকন ও লোগো</span>
-          <span class="badge" id="active-icon-badge">কোনোটি নয়</span>
+          <span>Center Logo or Masked Photo</span>
+          <span class="badge" id="active-icon-badge">None</span>
         </div>
 
-        <label class="upload-drop spring-btn">
-          <span style="font-weight:700;font-size:0.88rem">ফোন থেকে নিজের লোগো/ছবি আপলোড করুন</span>
-          <span class="pill-mini-btn" style="pointer-events:none">আপলোড</span>
+        <label class="upload-drop">
+          <span>Upload Photo / Logo from Device</span>
+          <span class="pill-mini-btn" style="pointer-events:none">Upload</span>
           <input type="file" id="logo-upload" accept="image/*">
         </label>
 
+        <div class="ctl-row inline" id="upload-mode-row" style="display:none">
+          <span style="font-size:0.84rem">Uploaded Image Style</span>
+          <div class="sub-pills">
+            <button class="sub-pill is-active" data-upmode="photo" type="button">Funky Mask</button>
+            <button class="sub-pill" data-upmode="logo" type="button">Simple Logo</button>
+          </div>
+        </div>
+
         <div class="sub-pills" id="icon-cats">
-          <button class="sub-pill spring-btn is-active" data-cat="social" type="button">সোশ্যাল মিডিয়া</button>
-          <button class="sub-pill spring-btn" data-cat="brand" type="button">ব্র্যান্ড ও কোম্পানি</button>
-          <button class="sub-pill spring-btn" data-cat="general" type="button">সাধারণ (Rounded)</button>
-          <button class="sub-pill spring-btn" id="btn-remove-icon" type="button" style="background:var(--ter-c);color:var(--on-ter-c)">আইকন সরান</button>
+          <button class="sub-pill is-active" data-cat="social" type="button">Socials</button>
+          <button class="sub-pill" data-cat="brand" type="button">Brands</button>
+          <button class="sub-pill" data-cat="general" type="button">Rounded</button>
+          <button class="sub-pill" id="btn-remove-icon" type="button" style="background:var(--ter-c);color:var(--on-ter-c)">Remove</button>
         </div>
 
         <div class="search-pill">
           <svg viewBox="0 0 24 24"><path d="M10.5 3a7.5 7.5 0 1 0 4.6 13.4l4.2 4.2a1 1 0 0 0 1.4-1.4l-4.2-4.2A7.5 7.5 0 0 0 10.5 3Zm0 2a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11Z"/></svg>
-          <input id="icon-search" type="search" placeholder="আইকন খুঁজুন (instagram, upi, wifi, github)...">
+          <input id="icon-search" type="search" placeholder="Search 3,000+ icons (instagram, upi, wifi, github)...">
         </div>
 
         <div class="icon-grid" id="icon-grid"></div>
 
-        <div class="sec-title" style="margin-top:2px"><span>আইকন ব্যাজের শেপ</span></div>
-        <div class="sub-pills" id="badge-shapes"></div>
+        <div class="ctl-row inline">
+          <span style="font-size:0.84rem">Show Funky Shape Frame Around Logo</span>
+          <button class="m3-switch" id="sw-badge-bg" type="button" role="switch" aria-checked="true"></button>
+        </div>
+
+        <div class="sec-title">
+          <span>Funky Mask / Badge Shape (35 Shapes)</span>
+          <span class="badge" id="badge-shape-label">Squircle</span>
+        </div>
+        <div class="shape-grid" id="badge-shapes-grid"></div>
 
         <div class="ctl-row">
-          <div class="ctl-label"><span>আইকন সাইজ</span><b id="val-logo-size">22%</b></div>
-          <input class="m3-range" id="rng-logo-size" type="range" min="14" max="30" value="22">
+          <div class="ctl-label"><span>Logo / Mask Size</span><b id="val-logo-size">22%</b></div>
+          <div class="m3-slider"><div class="m3-track-active"></div><div class="m3-track-inactive"></div><div class="m3-thumb"></div>
+            <input id="rng-logo-size" type="range" min="14" max="30" value="22">
+          </div>
+        </div>
+
+        <div class="ctl-row">
+          <div class="ctl-label"><span>Safe Clear Margin (No-Touch Zone)</span><b id="val-logo-pad">1.2</b></div>
+          <div class="m3-slider"><div class="m3-track-active"></div><div class="m3-track-inactive"></div><div class="m3-thumb"></div>
+            <input id="rng-logo-pad" type="range" min="6" max="24" value="12">
+          </div>
+        </div>
+
+        <div class="ctl-row">
+          <div class="ctl-label"><span>Badge / Shape Rotation Angle</span><b id="val-badge-rot">0°</b></div>
+          <div class="m3-slider"><div class="m3-track-active"></div><div class="m3-track-inactive"></div><div class="m3-thumb"></div>
+            <input id="rng-badge-rot" type="range" min="0" max="360" value="0">
+          </div>
         </div>
       </div>
 
-      <!-- TAB 4: MATERIAL YOU COLOR WHEEL + EVERY ELEMENT CUSTOM COLOR -->
+      <!-- TAB 4: MATERIAL YOU DYNAMIC COLORS & PER-ELEMENT WHEEL POPUP -->
       <div class="tab-panel" id="panel-colors">
         <div class="sec-title">
-          <span>Material You কালার হুইল (ডায়নামিক থিম)</span>
-          <span class="badge" id="seed-hex-badge">#78527C</span>
+          <span>Material You Dynamic Theme</span>
+          <span class="badge" id="editing-mode-badge">Editing Light QR</span>
         </div>
 
-        <div class="wheel-card">
-          <div class="wheel-stage" id="wheel-stage">
-            <canvas id="color-wheel-canvas" width="240" height="240"></canvas>
-            <div class="wheel-thumb" id="wheel-thumb"></div>
+        <div class="theme-seed-card">
+          <div class="seed-row">
+            <button class="seed-pill-trigger color-chip" id="seed-wheel-trigger" type="button">
+              <span class="color-dot" id="dot-seed" style="background:#78527c"></span>
+              <span class="color-meta">
+                <strong>Seed Color Wheel</strong>
+                <small id="lbl-seed">#78527C</small>
+              </span>
+            </button>
+            <button class="pill-mini-btn" id="apply-m3-to-qr" type="button">Sync QR</button>
           </div>
-
-          <div class="seed-hex-row">
-            <input type="text" id="seed-hex-input" value="#78527C" maxlength="7" aria-label="Seed Hex Color">
-            <button class="pill-mini-btn spring-btn" id="apply-m3-to-qr" type="button">QR-এ অ্যাপ্লাই</button>
-          </div>
-
-          <!-- Live Generated Material You Tonal Swatches -->
           <div class="m3-palette-strip" id="m3-palette-strip"></div>
-
-          <!-- Curated Material You Seed Presets -->
-          <div class="swatch-row" id="m3-seed-presets" style="justify-content:center"></div>
+          <div class="swatch-row" id="m3-seed-presets"></div>
         </div>
 
-        <div class="sec-title" style="margin-top:4px">
-          <span>প্রতিটি এলিমেন্টের আলাদা রং</span>
-          <span class="badge">Full Control</span>
+        <div class="sec-title" style="margin-top:2px">
+          <span>Tap Any Element to Open Color Wheel</span>
+          <span class="badge">Custom</span>
         </div>
 
         <div class="ctl-row inline">
-          <span style="font-weight:650;font-size:0.86rem">ডটে গ্রেডিয়েন্ট ব্যবহার করুন</span>
+          <span style="font-size:0.84rem">Use Gradient on Dots</span>
           <button class="m3-switch" id="sw-gradient" type="button" role="switch" aria-checked="true"></button>
         </div>
 
-        <div class="color-grid">
-          <label class="color-chip"><input type="color" id="col-fg1" value="#78527c"><span>ডট রং ১</span></label>
-          <label class="color-chip" id="wrap-fg2"><input type="color" id="col-fg2" value="#3f5c96"><span>ডট রং ২</span></label>
-          <label class="color-chip"><input type="color" id="col-corner-outer" value="#78527c"><span>বড় বক্সের রং</span></label>
-          <label class="color-chip"><input type="color" id="col-corner-inner" value="#5d3862"><span>ভেতরের বক্স</span></label>
-          <label class="color-chip"><input type="color" id="col-border" value="#78527c"><span>চারপাশের বর্ডার</span></label>
-          <label class="color-chip"><input type="color" id="col-bg" value="#ffffff"><span>ব্যাকগ্রাউন্ড</span></label>
-          <label class="color-chip"><input type="color" id="col-icon-fg" value="#5d3862"><span>মাঝের আইকন</span></label>
-          <label class="color-chip"><input type="color" id="col-icon-bg" value="#f5c5f7"><span>আইকন ব্যাজ</span></label>
+        <div class="color-grid" id="element-color-grid">
+          <button class="color-chip" data-color-key="fg1" data-color-title="Dot Primary Color" type="button">
+            <span class="color-dot" id="dot-fg1"></span>
+            <span class="color-meta"><strong>Dot Color 1</strong><small id="lbl-fg1">#78527C</small></span>
+          </button>
+          <button class="color-chip" id="wrap-fg2" data-color-key="fg2" data-color-title="Dot Gradient Color 2" type="button">
+            <span class="color-dot" id="dot-fg2"></span>
+            <span class="color-meta"><strong>Dot Color 2</strong><small id="lbl-fg2">#3F5C96</small></span>
+          </button>
+          <button class="color-chip" data-color-key="cornerOuterColor" data-color-title="Corner Outer Box Color" type="button">
+            <span class="color-dot" id="dot-cornerOuterColor"></span>
+            <span class="color-meta"><strong>Corner Box</strong><small id="lbl-cornerOuterColor">#78527C</small></span>
+          </button>
+          <button class="color-chip" data-color-key="cornerInnerColor" data-color-title="Corner Inner Eye Color" type="button">
+            <span class="color-dot" id="dot-cornerInnerColor"></span>
+            <span class="color-meta"><strong>Inner Eye</strong><small id="lbl-cornerInnerColor">#5D3862</small></span>
+          </button>
+          <button class="color-chip" data-color-key="borderColor" data-color-title="Outer Border Color" type="button">
+            <span class="color-dot" id="dot-borderColor"></span>
+            <span class="color-meta"><strong>Outer Border</strong><small id="lbl-borderColor">#78527C</small></span>
+          </button>
+          <button class="color-chip" data-color-key="bg" data-color-title="QR Background Color" type="button">
+            <span class="color-dot" id="dot-bg"></span>
+            <span class="color-meta"><strong>Background</strong><small id="lbl-bg">#FFFFFF</small></span>
+          </button>
+          <button class="color-chip" data-color-key="iconFg" data-color-title="Center Logo Color" type="button">
+            <span class="color-dot" id="dot-iconFg"></span>
+            <span class="color-meta"><strong>Center Logo</strong><small id="lbl-iconFg">#5D3862</small></span>
+          </button>
+          <button class="color-chip" data-color-key="iconBg" data-color-title="Logo Badge Shape Color" type="button">
+            <span class="color-dot" id="dot-iconBg"></span>
+            <span class="color-meta"><strong>Logo Badge</strong><small id="lbl-iconBg">#F5C5F7</small></span>
+          </button>
         </div>
 
         <div class="ctl-row inline">
-          <span style="font-weight:650;font-size:0.86rem">কোণার বক্সের আলাদা রং চালু রাখুন</span>
+          <span style="font-size:0.84rem">Separate Corner Box Colors</span>
           <button class="m3-switch" id="sw-corner-color" type="button" role="switch" aria-checked="true"></button>
         </div>
 
         <div class="ctl-row inline">
-          <span style="font-weight:650;font-size:0.86rem">ট্রান্সপারেন্ট ব্যাকগ্রাউন্ড (PNG/SVG)</span>
+          <span style="font-size:0.84rem">Transparent Background</span>
           <button class="m3-switch" id="sw-transparent" type="button" role="switch" aria-checked="false"></button>
         </div>
 
         <div class="ctl-row" id="wrap-grad-angle">
-          <div class="ctl-label"><span>গ্রেডিয়েন্ট অ্যাঙ্গেল</span><b id="val-grad-angle">135°</b></div>
-          <input class="m3-range" id="rng-grad-angle" type="range" min="0" max="360" value="135">
+          <div class="ctl-label"><span>Gradient Angle</span><b id="val-grad-angle">135°</b></div>
+          <div class="m3-slider"><div class="m3-track-active"></div><div class="m3-track-inactive"></div><div class="m3-thumb"></div>
+            <input id="rng-grad-angle" type="range" min="0" max="360" value="135">
+          </div>
         </div>
       </div>
 
       <!-- TAB 5: EXTRA SETTINGS -->
       <div class="tab-panel" id="panel-more">
-        <div class="sec-title"><span>Error Correction (স্ক্যান ক্ষমতা)</span></div>
+        <div class="sec-title"><span>Error Correction Level</span></div>
         <div class="sub-pills" id="ec-pills">
-          <button class="sub-pill spring-btn" data-ec="L" type="button">L (7%)</button>
-          <button class="sub-pill spring-btn" data-ec="M" type="button">M (15%)</button>
-          <button class="sub-pill spring-btn" data-ec="Q" type="button">Q (25%)</button>
-          <button class="sub-pill spring-btn is-active" data-ec="H" type="button">H (30% সেরা)</button>
+          <button class="sub-pill" data-ec="L" type="button">L (7%)</button>
+          <button class="sub-pill" data-ec="M" type="button">M (15%)</button>
+          <button class="sub-pill" data-ec="Q" type="button">Q (25%)</button>
+          <button class="sub-pill is-active" data-ec="H" type="button">H (30% Best)</button>
         </div>
 
         <div class="ctl-row">
-          <div class="ctl-label"><span>চারপাশের মার্জিন (Quiet Zone)</span><b id="val-margin">2</b></div>
-          <input class="m3-range" id="rng-margin" type="range" min="1" max="6" value="2">
+          <div class="ctl-label"><span>Quiet Zone Margin</span><b id="val-margin">2</b></div>
+          <div class="m3-slider"><div class="m3-track-active"></div><div class="m3-track-inactive"></div><div class="m3-thumb"></div>
+            <input id="rng-margin" type="range" min="1" max="6" value="2">
+          </div>
         </div>
 
-        <div class="sec-title"><span>ডাউনলোড রেজোলিউশন (PNG)</span></div>
+        <div class="sec-title"><span>Export PNG Resolution</span></div>
         <div class="sub-pills" id="res-pills">
-          <button class="sub-pill spring-btn" data-res="512" type="button">512px</button>
-          <button class="sub-pill spring-btn is-active" data-res="1024" type="button">1024px (HD)</button>
-          <button class="sub-pill spring-btn" data-res="2048" type="button">2048px (4K)</button>
+          <button class="sub-pill" data-res="512" type="button">512px</button>
+          <button class="sub-pill is-active" data-res="1024" type="button">1024px (HD)</button>
+          <button class="sub-pill" data-res="2048" type="button">2048px (4K)</button>
         </div>
+
+        <button class="btn btn-ter" id="btn-reset" type="button" style="width:100%">Reset All Styles to Default</button>
       </div>
     </section>
   </div>
+
+  <!-- BOUNCY SPRING-PHYSICS COLOR WHEEL POPUP DIALOG -->
+  <dialog class="m3-dialog" id="color-dlg" aria-labelledby="color-dlg-title">
+    <div class="dlg-inner">
+      <div class="dlg-head">
+        <h3 id="color-dlg-title">Pick Color</h3>
+        <button class="dlg-close" id="close-color-dlg" type="button" aria-label="Close">
+          <svg viewBox="0 0 24 24"><path d="M18.3 5.71a1.1 1.1 0 0 0-1.56 0L12 10.45 7.26 5.71a1.1 1.1 0 0 0-1.56 1.56L10.45 12l-4.74 4.74a1.1 1.1 0 1 0 1.56 1.56L12 13.55l4.74 4.74a1.1 1.1 0 0 0 1.56-1.56L13.55 12l4.74-4.74a1.1 1.1 0 0 0 0-1.55Z"/></svg>
+        </button>
+      </div>
+
+      <div class="wheel-stage" id="wheel-stage">
+        <canvas id="color-wheel-canvas" width="240" height="240"></canvas>
+        <div class="wheel-thumb" id="wheel-thumb"></div>
+      </div>
+
+      <div class="ctl-row">
+        <div class="ctl-label"><span>Lightness / Shade</span><b id="val-wheel-light">48%</b></div>
+        <div class="m3-slider"><div class="m3-track-active"></div><div class="m3-track-inactive"></div><div class="m3-thumb"></div>
+          <input id="rng-wheel-light" type="range" min="6" max="98" value="48">
+        </div>
+      </div>
+
+      <div class="dlg-hex-row">
+        <span class="color-dot" id="dlg-preview-dot"></span>
+        <input type="text" id="dlg-hex-input" value="#78527C" maxlength="7" aria-label="Hex color">
+        <button class="pill-mini-btn" id="dlg-done-btn" type="button">Done</button>
+      </div>
+
+      <div class="swatch-row" id="dlg-quick-swatches"></div>
+    </div>
+  </dialog>
 
   <div class="toast" id="toast"></div>
 
   <script>
     (() => {
+      const root = document.documentElement;
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const canVibrate = typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function';
+      const vibe = (p) => { if (canVibrate && !reduceMotion) { try { navigator.vibrate(p); } catch {} } };
+
       /* =====================================================================
-         1. MATERIAL YOU DYNAMIC TONAL PALETTE GENERATOR (Color Wheel Engine)
+         1. SUB-STEPPED MATERIAL 3 EXPRESSIVE SPRING PHYSICS (From Portfolio)
+         ===================================================================== */
+      const PILL_SEL = '.btn:not(.sq), .tab-pill, .sub-pill, .pill-mini-btn:not(.ghost), .seg-btn, .color-chip, .upload-drop';
+      const CIRCLE_SEL = '.ic-btn, .btn.sq, .pill-mini-btn.ghost, .dlg-close';
+      const CARD_SEL = '.shape-item, .icon-card';
+      const SPRING_SEL = `${PILL_SEL}, ${CIRCLE_SEL}, ${CARD_SEL}`;
+      const springMap = new WeakMap();
+      let sizeEpoch = 0;
+      window.addEventListener('resize', () => { sizeEpoch++; }, { passive: true });
+
+      function getSpring(el) {
+        let st = springMap.get(el);
+        if (!st) {
+          const isCircle = el.matches(CIRCLE_SEL);
+          const isCard = el.matches(CARD_SEL);
+          const restR = isCard ? 18 : Math.max(16, Math.round((el.offsetHeight || (isCircle ? 44 : 46)) / 2));
+          st = {
+            isCircle, isCard, restR, epoch: sizeEpoch,
+            r: restR, vr: 0, targetR: restR,
+            sx: 1, vsx: 0, targetSx: 1,
+            sy: 1, vsy: 0, targetSy: 1,
+            raf: 0, last: 0, holdTimer: 0, pressedAt: 0,
+            hovered: false, pressed: false
+          };
+          springMap.set(el, st);
+        } else if (st.epoch !== sizeEpoch && !st.isCard) {
+          st.restR = Math.max(16, Math.round((el.offsetHeight || (st.isCircle ? 44 : 46)) / 2));
+          st.epoch = sizeEpoch;
+        }
+        return st;
+      }
+
+      function runSpring(el, st) {
+        if (reduceMotion) {
+          st.r = st.targetR; st.sx = st.targetSx; st.sy = st.targetSy;
+          st.vr = st.vsx = st.vsy = 0;
+          if (!st.isCard) el.style.borderRadius = `${st.r.toFixed(2)}px`;
+          el.style.transform = (st.sx === 1 && st.sy === 1) ? '' : `scale3d(${st.sx.toFixed(4)}, ${st.sy.toFixed(4)}, 1)`;
+          return;
+        }
+        if (st.raf) return;
+        el.style.willChange = st.isCard ? 'transform' : 'transform, border-radius';
+        st.last = performance.now();
+        const step = (now) => {
+          let frameDt = Math.min(0.036, Math.max(0.002, (now - st.last) / 1000));
+          st.last = now;
+          const kR = st.pressed ? 210 : 155, dR = st.pressed ? 16.5 : 13.5;
+          const kS = st.pressed ? 245 : 185, dS = st.pressed ? 16.5 : 11.2;
+          while (frameDt > 0) {
+            const dt = Math.min(0.004, frameDt);
+            frameDt -= dt;
+            if (!st.isCard) {
+              st.vr += ((st.targetR - st.r) * kR - st.vr * dR) * dt;
+              st.r += st.vr * dt;
+            }
+            st.vsx += ((st.targetSx - st.sx) * kS - st.vsx * dS) * dt;
+            st.sx += st.vsx * dt;
+            st.vsy += ((st.targetSy - st.sy) * kS - st.vsy * dS) * dt;
+            st.sy += st.vsy * dt;
+          }
+          if (!st.isCard) el.style.borderRadius = `${Math.max(8, Math.min(st.restR + 2, st.r)).toFixed(2)}px`;
+          el.style.transform = `scale3d(${st.sx.toFixed(4)}, ${st.sy.toFixed(4)}, 1)`;
+          const doneR = st.isCard || (Math.abs(st.targetR - st.r) < 0.05 && Math.abs(st.vr) < 0.25);
+          const doneX = Math.abs(st.targetSx - st.sx) < 0.0005 && Math.abs(st.vsx) < 0.006;
+          const doneY = Math.abs(st.targetSy - st.sy) < 0.0005 && Math.abs(st.vsy) < 0.006;
+          if (doneR && doneX && doneY) {
+            st.r = st.targetR; st.sx = st.targetSx; st.sy = st.targetSy;
+            st.vr = st.vsx = st.vsy = 0;
+            if (!st.isCard) el.style.borderRadius = '';
+            el.style.transform = '';
+            el.style.willChange = '';
+            st.raf = 0;
+          } else {
+            st.raf = requestAnimationFrame(step);
+          }
+        };
+        st.raf = requestAnimationFrame(step);
+      }
+
+      function syncSpringTarget(el) {
+        const st = getSpring(el);
+        if (st.isCard) {
+          st.targetSx = st.pressed ? 0.91 : (st.hovered ? 1.03 : 1);
+          st.targetSy = st.pressed ? 0.91 : (st.hovered ? 1.03 : 1);
+        } else if (st.pressed) {
+          st.targetR = st.isCircle ? 11 : 11;
+          st.targetSx = st.isCircle ? 0.90 : 0.958;
+          st.targetSy = st.isCircle ? 0.90 : 0.928;
+        } else if (st.hovered) {
+          st.targetR = st.isCircle ? 16 : 18;
+          st.targetSx = 1.015; st.targetSy = 1.015;
+        } else {
+          st.targetR = st.restR;
+          st.targetSx = 1; st.targetSy = 1;
+        }
+        runSpring(el, st);
+      }
+
+      let activeSpringEl = null;
+      function releaseActive(immediate = false) {
+        if (!activeSpringEl) return;
+        const el = activeSpringEl;
+        activeSpringEl = null;
+        const st = getSpring(el);
+        const minHold = immediate ? 0 : Math.max(0, 120 - (performance.now() - st.pressedAt));
+        clearTimeout(st.holdTimer);
+        const finish = () => {
+          st.pressed = false;
+          if (!reduceMotion) { st.vsx += st.isCard ? 0.22 : 0.28; st.vsy += st.isCard ? 0.24 : 0.34; }
+          syncSpringTarget(el);
+        };
+        if (minHold > 0) st.holdTimer = setTimeout(finish, minHold);
+        else finish();
+      }
+
+      document.addEventListener('pointerdown', (e) => {
+        const el = e.target.closest?.(SPRING_SEL);
+        if (!el) return;
+        releaseActive(true);
+        activeSpringEl = el;
+        const st = getSpring(el);
+        clearTimeout(st.holdTimer);
+        st.pressed = true;
+        st.pressedAt = performance.now();
+        syncSpringTarget(el);
+      }, { passive: true });
+      document.addEventListener('pointerover', (e) => {
+        if (e.pointerType !== 'mouse') return;
+        const el = e.target.closest?.(SPRING_SEL);
+        if (!el) return;
+        const st = getSpring(el);
+        if (!st.hovered) { st.hovered = true; syncSpringTarget(el); }
+      });
+      document.addEventListener('pointerout', (e) => {
+        if (e.pointerType !== 'mouse') return;
+        const el = e.target.closest?.(SPRING_SEL);
+        if (!el || (e.relatedTarget && el.contains(e.relatedTarget))) return;
+        const st = getSpring(el);
+        if (st.hovered) { st.hovered = false; syncSpringTarget(el); }
+      });
+      ['pointerup', 'pointercancel'].forEach(ev => window.addEventListener(ev, () => releaseActive(false), { passive: true }));
+      window.addEventListener('scroll', () => releaseActive(true), { passive: true });
+
+      /* =====================================================================
+         2. TRUE M3 ROUNDED-TRACK SLIDERS + HAPTICS (From Portfolio)
+         ===================================================================== */
+      function paintM3Slider(input) {
+        const wrap = input.closest('.m3-slider');
+        if (!wrap) return;
+        const min = parseFloat(input.min || '0'), max = parseFloat(input.max || '100'), val = parseFloat(input.value || '0');
+        const pct = Math.max(0, Math.min(100, ((val - min) / Math.max(1e-6, max - min)) * 100));
+        const act = wrap.querySelector('.m3-track-active');
+        const inact = wrap.querySelector('.m3-track-inactive');
+        const thumb = wrap.querySelector('.m3-thumb');
+        if (act) act.style.width = `max(0px, calc(${pct}% - 7px))`;
+        if (inact) inact.style.width = `max(0px, calc(${100 - pct}% - 7px))`;
+        if (thumb) thumb.style.left = `${pct}%`;
+      }
+
+      document.querySelectorAll('.m3-slider input[type="range"]').forEach(inp => {
+        paintM3Slider(inp);
+        let lastNotch = -1, lastTick = 0;
+        inp.addEventListener('pointerdown', () => { inp.closest('.m3-slider')?.classList.add('is-dragging'); vibe(7); }, { passive: true });
+        inp.addEventListener('input', () => {
+          paintM3Slider(inp);
+          const min = parseFloat(inp.min || '0'), max = parseFloat(inp.max || '100'), val = parseFloat(inp.value || '0');
+          const notch = Math.round(((val - min) / Math.max(1e-6, max - min)) * 20);
+          const now = performance.now();
+          if (val <= min || val >= max) { if (notch !== lastNotch) { vibe([14, 16, 6]); lastNotch = notch; lastTick = now; } }
+          else if (notch !== lastNotch && now - lastTick > 28) { vibe(5); lastNotch = notch; lastTick = now; }
+        });
+        const stopDrag = () => inp.closest('.m3-slider')?.classList.remove('is-dragging');
+        inp.addEventListener('pointerup', stopDrag, { passive: true });
+        inp.addEventListener('pointercancel', stopDrag, { passive: true });
+      });
+
+      /* =====================================================================
+         3. MATERIAL YOU COLOR ENGINE (HSL Tonal Palette)
          ===================================================================== */
       function hexToHsl(hex) {
-        hex = hex.replace('#', '');
+        hex = (hex || '#78527c').replace('#', '');
         if (hex.length === 3) hex = hex.replace(/./g, '$&$&');
         const r = parseInt(hex.slice(0, 2), 16) / 255;
         const g = parseInt(hex.slice(2, 4), 16) / 255;
@@ -982,11 +1534,10 @@
 
       function generateMaterialYouTokens(seedHex, isDark) {
         const [h, rawS] = hexToHsl(seedHex);
-        const s = Math.max(24, Math.min(72, rawS));
+        const s = Math.max(24, Math.min(74, rawS));
         const terH = (h + 52) % 360;
         const secS = Math.max(14, s * 0.48);
         const neuS = Math.min(16, s * 0.24);
-
         if (!isDark) {
           return {
             bg: hslToHex(h, neuS, 98),
@@ -998,28 +1549,28 @@
             surfHighest: hslToHex(h, neuS * 1.15, 87),
             line: hslToHex(h, neuS * 0.7, 48),
             lineSoft: hslToHex(h, neuS * 0.8, 76),
-            pri: hslToHex(h, s, 40),
+            pri: hslToHex(h, s, 39),
             onPri: '#ffffff',
             priC: hslToHex(h, Math.min(82, s * 1.15), 88),
-            onPriC: hslToHex(h, s, 24),
+            onPriC: hslToHex(h, s, 22),
             secC: hslToHex(h, secS * 1.15, 89),
             onSecC: hslToHex(h, secS, 26),
             terC: hslToHex(terH, Math.min(75, s), 88),
             onTerC: hslToHex(terH, s * 0.9, 25),
-            qrAccent2: hslToHex((h + 36) % 360, s, 42)
+            qrAccent2: hslToHex((h + 38) % 360, s, 40)
           };
         }
         return {
-          bg: hslToHex(h, neuS, 7),
+          bg: hslToHex(h, neuS, 7.5),
           ink: hslToHex(h, neuS * 0.9, 91),
           inkMuted: hslToHex(h, neuS * 0.7, 70),
-          surfLow: hslToHex(h, neuS * 1.1, 10),
-          surf: hslToHex(h, neuS * 1.1, 12.5),
-          surfHigh: hslToHex(h, neuS * 1.1, 16),
-          surfHighest: hslToHex(h, neuS * 1.1, 20),
+          surfLow: hslToHex(h, neuS * 1.1, 10.5),
+          surf: hslToHex(h, neuS * 1.1, 13),
+          surfHigh: hslToHex(h, neuS * 1.1, 16.5),
+          surfHighest: hslToHex(h, neuS * 1.1, 20.5),
           line: hslToHex(h, neuS * 0.7, 52),
           lineSoft: hslToHex(h, neuS * 0.8, 30),
-          pri: hslToHex(h, Math.min(76, s * 1.05), 80),
+          pri: hslToHex(h, Math.min(78, s * 1.08), 80),
           onPri: hslToHex(h, s, 20),
           priC: hslToHex(h, s * 0.85, 30),
           onPriC: hslToHex(h, Math.min(82, s * 1.1), 90),
@@ -1027,12 +1578,12 @@
           onSecC: hslToHex(h, secS, 86),
           terC: hslToHex(terH, s * 0.75, 29),
           onTerC: hslToHex(terH, Math.min(78, s), 90),
-          qrAccent2: hslToHex((h + 36) % 360, Math.min(76, s), 74)
+          qrAccent2: hslToHex((h + 38) % 360, Math.min(78, s), 76)
         };
       }
 
       /* =====================================================================
-         2. 35 MATERIAL 3 EXPRESSIVE FUNKY SHAPES ENGINE
+         4. 35 MATERIAL 3 EXPRESSIVE FUNKY SHAPES
          ===================================================================== */
       function polarPath(fn, pts = 48, scale = 0.94) {
         const coords = [];
@@ -1064,8 +1615,7 @@
       const softPoly = (n, round = 0.12, rot = -Math.PI / 2) => polarPath(t => {
         const sector = (2 * Math.PI) / n;
         const a = (((t - rot) % sector) + sector) % sector - sector / 2;
-        const polyR = Math.cos(sector / 2) / Math.cos(a);
-        return polyR * (1 - round) + round;
+        return (Math.cos(sector / 2) / Math.cos(a)) * (1 - round) + round;
       }, 48, 0.92);
       const superEllipse = (p) => polarPath(t => 1 / Math.pow(Math.pow(Math.abs(Math.cos(t)), p) + Math.pow(Math.abs(Math.sin(t)), p), 1 / p), 40, 0.94);
 
@@ -1080,41 +1630,41 @@
       }
 
       const M3_SHAPES = [
-        { id: 'rounded',     name: 'Rounded',     dynamicRadius: true, d: roundedRectPath(-0.92, -0.92, 1.84, 1.84, 0.55) },
-        { id: 'circle',      name: 'Circle',      d: polarPath(() => 1, 32, 0.92) },
-        { id: 'squircle',    name: 'Squircle',    d: superEllipse(4) },
-        { id: 'square',      name: 'Square',      d: 'M-0.92,-0.92 H0.92 V0.92 H-0.92 Z' },
-        { id: 'clover4',     name: 'Clover 4',    d: wave(4, 0.16, 0) },
-        { id: 'clover8',     name: 'Clover 8',    d: wave(8, 0.11, 0) },
-        { id: 'blossom6',    name: 'Blossom 6',   d: wave(6, 0.14) },
-        { id: 'petal9',      name: 'Petal 9',     d: wave(9, 0.08) },
-        { id: 'sun8',        name: 'Sunny 8',     d: wave(8, 0.16) },
-        { id: 'cookie4',     name: 'Cookie 4',    d: wave(4, 0.10, Math.PI / 4) },
-        { id: 'cookie6',     name: 'Cookie 6',    d: wave(6, 0.09, 0) },
-        { id: 'cookie7',     name: 'Cookie 7',    d: wave(7, 0.09) },
-        { id: 'cookie9',     name: 'Cookie 9',    d: wave(9, 0.11) },
-        { id: 'scallop12',   name: 'Cookie 12',   d: wave(12, 0.07) },
-        { id: 'star4',       name: 'Sparkle 4',   d: polarPath(t => 0.54 + 0.44 * Math.pow(Math.abs(Math.cos(2 * t)), 1.8), 48, 0.98) },
-        { id: 'star5',       name: 'Star 5',      d: star(5, 0.48) },
-        { id: 'star6',       name: 'Star 6',      d: star(6, 0.54) },
-        { id: 'star8',       name: 'Burst 8',     d: star(8, 0.62) },
-        { id: 'star10',      name: 'Star 10',     d: wave(10, 0.13) },
-        { id: 'diamond',     name: 'Diamond',     d: 'M0,-0.96 L0.96,0 L0,0.96 L-0.96,0 Z' },
-        { id: 'soft-dia',    name: 'Soft Dia',    d: superEllipse(1.45) },
-        { id: 'gem7',        name: 'Gem 7',       d: softPoly(7, 0.14) },
-        { id: 'triangle',    name: 'Triangle',    d: softPoly(3, 0.18) },
-        { id: 'pentagon',    name: 'Pentagon',    d: softPoly(5, 0.15) },
-        { id: 'hexagon',     name: 'Hexagon',     d: softPoly(6, 0.12) },
-        { id: 'octagon',     name: 'Octagon',     d: softPoly(8, 0.10) },
-        { id: 'pill-h',      name: 'Pill H',      d: roundedRectPath(-0.94, -0.60, 1.88, 1.20, 0.60) },
-        { id: 'pill-v',      name: 'Pill V',      d: roundedRectPath(-0.60, -0.94, 1.20, 1.88, 0.60) },
-        { id: 'arch',        name: 'Arch',        d: 'M-0.88,0.88 V-0.05 A0.88,0.88 0 0 1 0.88,-0.05 V0.88 Q0.88,0.88 0.65,0.88 H-0.65 Z' },
-        { id: 'slanted',     name: 'Slanted',     d: 'M-0.48,-0.88 H0.78 Q0.96,-0.88 0.90,-0.68 L0.58,0.68 Q0.52,0.88 0.34,0.88 H-0.78 Q-0.96,0.88 -0.90,0.68 L-0.58,-0.68 Q-0.52,-0.88 -0.48,-0.88 Z' },
-        { id: 'leaf',        name: 'Leaf',        d: 'M-0.88,-0.88 H0.12 A0.76,0.76 0 0 1 0.88,-0.12 V0.88 H-0.12 A0.76,0.76 0 0 1 -0.88,0.12 Z' },
-        { id: 'teardrop',    name: 'Drop',        d: 'M0,-0.95 C0.58,-0.32 0.88,0.02 0.88,0.34 A0.88,0.88 0 0 1 -0.88,0.34 C-0.88,0.02 -0.58,-0.32 0,-0.95 Z' },
-        { id: 'heart',       name: 'Heart',       d: 'M0,0.86 C-0.95,0.28 -0.98,-0.45 -0.48,-0.78 C-0.16,-0.98 0,-0.65 0,-0.46 C0,-0.65 0.16,-0.98 0.48,-0.78 C0.98,-0.45 0.95,0.28 0,0.86 Z' },
-        { id: 'plus',        name: 'Soft Plus',   d: 'M-0.34,-0.92 H0.34 Q0.44,-0.92 0.44,-0.44 H0.92 V0.34 Q0.92,0.44 0.44,0.44 V0.92 H-0.34 Q-0.44,0.92 -0.44,0.44 H-0.92 V-0.34 Q-0.92,-0.44 -0.44,-0.44 V-0.92 Z' },
-        { id: 'cushion',     name: 'Cushion',     d: 'M-0.85,-0.85 Q0,-0.64 0.85,-0.85 Q0.64,0 0.85,0.85 Q0,0.64 -0.85,0.85 Q-0.64,0 -0.85,-0.85 Z' }
+        { id: 'rounded',   name: 'Rounded',   d: roundedRectPath(-0.92, -0.92, 1.84, 1.84, 0.55) },
+        { id: 'circle',    name: 'Circle',    d: polarPath(() => 1, 32, 0.92) },
+        { id: 'squircle',  name: 'Squircle',  d: superEllipse(4) },
+        { id: 'square',    name: 'Square',    d: 'M-0.92,-0.92 H0.92 V0.92 H-0.92 Z' },
+        { id: 'clover4',   name: 'Clover 4',  d: wave(4, 0.16, 0) },
+        { id: 'clover8',   name: 'Clover 8',  d: wave(8, 0.11, 0) },
+        { id: 'blossom6',  name: 'Blossom 6', d: wave(6, 0.14) },
+        { id: 'petal9',    name: 'Petal 9',   d: wave(9, 0.08) },
+        { id: 'sun8',      name: 'Sunny 8',   d: wave(8, 0.16) },
+        { id: 'cookie4',   name: 'Cookie 4',  d: wave(4, 0.10, Math.PI / 4) },
+        { id: 'cookie6',   name: 'Cookie 6',  d: wave(6, 0.09, 0) },
+        { id: 'cookie7',   name: 'Cookie 7',  d: wave(7, 0.09) },
+        { id: 'cookie9',   name: 'Cookie 9',  d: wave(9, 0.11) },
+        { id: 'scallop12', name: 'Cookie 12', d: wave(12, 0.07) },
+        { id: 'star4',     name: 'Sparkle 4', d: polarPath(t => 0.54 + 0.44 * Math.pow(Math.abs(Math.cos(2 * t)), 1.8), 48, 0.98) },
+        { id: 'star5',     name: 'Star 5',    d: star(5, 0.48) },
+        { id: 'star6',     name: 'Star 6',    d: star(6, 0.54) },
+        { id: 'star8',     name: 'Burst 8',   d: star(8, 0.62) },
+        { id: 'star10',    name: 'Star 10',   d: wave(10, 0.13) },
+        { id: 'diamond',   name: 'Diamond',   d: 'M0,-0.96 L0.96,0 L0,0.96 L-0.96,0 Z' },
+        { id: 'soft-dia',  name: 'Soft Dia',  d: superEllipse(1.45) },
+        { id: 'gem7',      name: 'Gem 7',     d: softPoly(7, 0.14) },
+        { id: 'triangle',  name: 'Triangle',  d: softPoly(3, 0.18) },
+        { id: 'pentagon',  name: 'Pentagon',  d: softPoly(5, 0.15) },
+        { id: 'hexagon',   name: 'Hexagon',   d: softPoly(6, 0.12) },
+        { id: 'octagon',   name: 'Octagon',   d: softPoly(8, 0.10) },
+        { id: 'pill-h',    name: 'Pill H',    d: roundedRectPath(-0.94, -0.58, 1.88, 1.16, 0.58) },
+        { id: 'pill-v',    name: 'Pill V',    d: roundedRectPath(-0.58, -0.94, 1.16, 1.88, 0.58) },
+        { id: 'arch',      name: 'Arch',      d: 'M-0.88,0.88 V-0.05 A0.88,0.88 0 0 1 0.88,-0.05 V0.88 Q0.88,0.88 0.65,0.88 H-0.65 Z' },
+        { id: 'slanted',   name: 'Slanted',   d: 'M-0.48,-0.88 H0.78 Q0.96,-0.88 0.90,-0.68 L0.58,0.68 Q0.52,0.88 0.34,0.88 H-0.78 Q-0.96,0.88 -0.90,0.68 L-0.58,-0.68 Q-0.52,-0.88 -0.48,-0.88 Z' },
+        { id: 'leaf',      name: 'Leaf',      d: 'M-0.88,-0.88 H0.12 A0.76,0.76 0 0 1 0.88,-0.12 V0.88 H-0.12 A0.76,0.76 0 0 1 -0.88,0.12 Z' },
+        { id: 'teardrop',  name: 'Drop',      d: 'M0,-0.95 C0.58,-0.32 0.88,0.02 0.88,0.34 A0.88,0.88 0 0 1 -0.88,0.34 C-0.88,0.02 -0.58,-0.32 0,-0.95 Z' },
+        { id: 'heart',     name: 'Heart',     d: 'M0,0.86 C-0.95,0.28 -0.98,-0.45 -0.48,-0.78 C-0.16,-0.98 0,-0.65 0,-0.46 C0,-0.65 0.16,-0.98 0.48,-0.78 C0.98,-0.45 0.95,0.28 0,0.86 Z' },
+        { id: 'plus',      name: 'Soft Plus', d: 'M-0.34,-0.92 H0.34 Q0.44,-0.92 0.44,-0.44 H0.92 V0.34 Q0.92,0.44 0.44,0.44 V0.92 H-0.34 Q-0.44,0.92 -0.44,0.44 H-0.92 V-0.34 Q-0.92,-0.44 -0.44,-0.44 V-0.92 Z' },
+        { id: 'cushion',   name: 'Cushion',   d: 'M-0.85,-0.85 Q0,-0.64 0.85,-0.85 Q0.64,0 0.85,0.85 Q0,0.64 -0.85,0.85 Q-0.64,0 -0.85,-0.85 Z' }
       ];
       const SHAPE_MAP = Object.fromEntries(M3_SHAPES.map(s => [s.id, s]));
 
@@ -1132,162 +1682,156 @@
       ];
 
       /* =====================================================================
-         3. ICON CATALOG (Simple Icons + Material Symbols Rounded via Iconify)
+         5. ICON CATALOG (Simple Icons + Material Symbols Rounded via Iconify)
          ===================================================================== */
       const ICON_CATALOG = {
         social: [
-          { id: 'simple-icons:instagram', name: 'Instagram' },
-          { id: 'simple-icons:facebook',  name: 'Facebook' },
-          { id: 'simple-icons:whatsapp',  name: 'WhatsApp' },
-          { id: 'simple-icons:telegram',  name: 'Telegram' },
-          { id: 'simple-icons:youtube',   name: 'YouTube' },
-          { id: 'simple-icons:x',         name: 'X' },
-          { id: 'simple-icons:linkedin',  name: 'LinkedIn' },
-          { id: 'simple-icons:discord',   name: 'Discord' },
-          { id: 'simple-icons:reddit',    name: 'Reddit' },
-          { id: 'simple-icons:tiktok',    name: 'TikTok' },
-          { id: 'simple-icons:snapchat',  name: 'Snapchat' },
-          { id: 'simple-icons:pinterest', name: 'Pinterest' },
-          { id: 'simple-icons:threads',   name: 'Threads' },
-          { id: 'simple-icons:twitch',    name: 'Twitch' },
-          { id: 'simple-icons:spotify',   name: 'Spotify' },
-          { id: 'simple-icons:soundcloud',name: 'SoundCloud' },
-          { id: 'simple-icons:bluesky',   name: 'Bluesky' },
-          { id: 'simple-icons:mastodon',  name: 'Mastodon' },
-          { id: 'simple-icons:pixelfed',  name: 'Pixelfed' },
-          { id: 'simple-icons:anilist',   name: 'AniList' },
-          { id: 'simple-icons:dribbble',  name: 'Dribbble' },
-          { id: 'simple-icons:behance',   name: 'Behance' },
-          { id: 'simple-icons:medium',    name: 'Medium' },
-          { id: 'simple-icons:quora',     name: 'Quora' },
-          { id: 'simple-icons:messenger', name: 'Messenger' }
+          { id: 'simple-icons:instagram', name: 'Instagram' }, { id: 'simple-icons:facebook',  name: 'Facebook' },
+          { id: 'simple-icons:whatsapp',  name: 'WhatsApp' },  { id: 'simple-icons:telegram',  name: 'Telegram' },
+          { id: 'simple-icons:youtube',   name: 'YouTube' },   { id: 'simple-icons:x',         name: 'X' },
+          { id: 'simple-icons:linkedin',  name: 'LinkedIn' },  { id: 'simple-icons:discord',   name: 'Discord' },
+          { id: 'simple-icons:reddit',    name: 'Reddit' },    { id: 'simple-icons:tiktok',    name: 'TikTok' },
+          { id: 'simple-icons:snapchat',  name: 'Snapchat' },  { id: 'simple-icons:pinterest', name: 'Pinterest' },
+          { id: 'simple-icons:threads',   name: 'Threads' },   { id: 'simple-icons:twitch',    name: 'Twitch' },
+          { id: 'simple-icons:spotify',   name: 'Spotify' },   { id: 'simple-icons:bluesky',   name: 'Bluesky' },
+          { id: 'simple-icons:mastodon',  name: 'Mastodon' },  { id: 'simple-icons:pixelfed',  name: 'Pixelfed' },
+          { id: 'simple-icons:anilist',   name: 'AniList' },   { id: 'simple-icons:dribbble',  name: 'Dribbble' }
         ],
         brand: [
-          { id: 'simple-icons:github',    name: 'GitHub' },
-          { id: 'simple-icons:gitlab',    name: 'GitLab' },
-          { id: 'simple-icons:vercel',    name: 'Vercel' },
-          { id: 'simple-icons:google',    name: 'Google' },
-          { id: 'simple-icons:apple',     name: 'Apple' },
-          { id: 'simple-icons:microsoft', name: 'Microsoft' },
-          { id: 'simple-icons:amazon',    name: 'Amazon' },
-          { id: 'simple-icons:netflix',   name: 'Netflix' },
-          { id: 'simple-icons:figma',     name: 'Figma' },
-          { id: 'simple-icons:notion',    name: 'Notion' },
-          { id: 'simple-icons:canva',     name: 'Canva' },
-          { id: 'simple-icons:googlepay', name: 'GPay' },
-          { id: 'simple-icons:phonepe',   name: 'PhonePe' },
-          { id: 'simple-icons:paytm',     name: 'Paytm' },
-          { id: 'simple-icons:paypal',    name: 'PayPal' },
-          { id: 'simple-icons:stripe',    name: 'Stripe' },
-          { id: 'simple-icons:shopify',   name: 'Shopify' },
-          { id: 'simple-icons:openai',    name: 'OpenAI' },
-          { id: 'simple-icons:android',   name: 'Android' },
-          { id: 'simple-icons:linux',     name: 'Linux' },
-          { id: 'simple-icons:steam',     name: 'Steam' },
-          { id: 'simple-icons:flipkart',  name: 'Flipkart' },
-          { id: 'simple-icons:zomato',    name: 'Zomato' },
-          { id: 'simple-icons:swiggy',    name: 'Swiggy' },
-          { id: 'simple-icons:uber',      name: 'Uber' }
+          { id: 'simple-icons:github',    name: 'GitHub' },    { id: 'simple-icons:gitlab',    name: 'GitLab' },
+          { id: 'simple-icons:vercel',    name: 'Vercel' },    { id: 'simple-icons:google',    name: 'Google' },
+          { id: 'simple-icons:apple',     name: 'Apple' },     { id: 'simple-icons:microsoft', name: 'Microsoft' },
+          { id: 'simple-icons:amazon',    name: 'Amazon' },    { id: 'simple-icons:netflix',   name: 'Netflix' },
+          { id: 'simple-icons:figma',     name: 'Figma' },     { id: 'simple-icons:notion',    name: 'Notion' },
+          { id: 'simple-icons:canva',     name: 'Canva' },     { id: 'simple-icons:googlepay', name: 'GPay' },
+          { id: 'simple-icons:phonepe',   name: 'PhonePe' },   { id: 'simple-icons:paytm',     name: 'Paytm' },
+          { id: 'simple-icons:paypal',    name: 'PayPal' },    { id: 'simple-icons:openai',    name: 'OpenAI' },
+          { id: 'simple-icons:android',   name: 'Android' },   { id: 'simple-icons:steam',     name: 'Steam' },
+          { id: 'simple-icons:zomato',    name: 'Zomato' },    { id: 'simple-icons:swiggy',    name: 'Swiggy' }
         ],
         general: [
-          { id: 'material-symbols:language',               name: 'Website' },
-          { id: 'material-symbols:link-rounded',           name: 'Link' },
-          { id: 'material-symbols:mail-rounded',           name: 'Email' },
-          { id: 'material-symbols:call-rounded',           name: 'Phone' },
-          { id: 'material-symbols:location-on-rounded',    name: 'Location' },
-          { id: 'material-symbols:wifi-rounded',           name: 'Wi-Fi' },
-          { id: 'material-symbols:person-rounded',         name: 'Profile' },
-          { id: 'material-symbols:home-rounded',           name: 'Home' },
-          { id: 'material-symbols:shopping-bag-rounded',   name: 'Shop' },
-          { id: 'material-symbols:storefront-rounded',     name: 'Store' },
-          { id: 'material-symbols:currency-rupee-rounded', name: 'Rupee/UPI' },
-          { id: 'material-symbols:music-note-rounded',     name: 'Music' },
-          { id: 'material-symbols:photo-camera-rounded',   name: 'Photo' },
-          { id: 'material-symbols:play-circle-rounded',    name: 'Video' },
-          { id: 'material-symbols:description-rounded',    name: 'Document' },
-          { id: 'material-symbols:calendar-month-rounded', name: 'Event' },
-          { id: 'material-symbols:restaurant-rounded',     name: 'Menu' },
-          { id: 'material-symbols:local-cafe-rounded',     name: 'Cafe' },
-          { id: 'material-symbols:favorite-rounded',       name: 'Heart' },
-          { id: 'material-symbols:star-rounded',           name: 'Star' },
-          { id: 'material-symbols:school-rounded',         name: 'Study' },
-          { id: 'material-symbols:code-rounded',           name: 'Code' },
-          { id: 'material-symbols:download-rounded',       name: 'Download' },
-          { id: 'material-symbols:lock-rounded',           name: 'Secure' },
-          { id: 'material-symbols:share-rounded',          name: 'Share' }
+          { id: 'material-symbols:language',               name: 'Website' }, { id: 'material-symbols:link-rounded',           name: 'Link' },
+          { id: 'material-symbols:mail-rounded',           name: 'Email' },   { id: 'material-symbols:call-rounded',           name: 'Phone' },
+          { id: 'material-symbols:location-on-rounded',    name: 'Location'}, { id: 'material-symbols:wifi-rounded',           name: 'Wi-Fi' },
+          { id: 'material-symbols:person-rounded',         name: 'Profile' }, { id: 'material-symbols:home-rounded',           name: 'Home' },
+          { id: 'material-symbols:shopping-bag-rounded',   name: 'Shop' },    { id: 'material-symbols:storefront-rounded',     name: 'Store' },
+          { id: 'material-symbols:currency-rupee-rounded', name: 'UPI' },     { id: 'material-symbols:music-note-rounded',     name: 'Music' },
+          { id: 'material-symbols:photo-camera-rounded',   name: 'Photo' },   { id: 'material-symbols:play-circle-rounded',    name: 'Video' },
+          { id: 'material-symbols:calendar-month-rounded', name: 'Event' },   { id: 'material-symbols:restaurant-rounded',     name: 'Menu' },
+          { id: 'material-symbols:favorite-rounded',       name: 'Heart' },   { id: 'material-symbols:star-rounded',           name: 'Star' },
+          { id: 'material-symbols:code-rounded',           name: 'Code' },    { id: 'material-symbols:lock-rounded',           name: 'Secure' }
         ]
       };
 
-      const BADGE_SHAPES = ['squircle', 'circle', 'clover4', 'blossom6', 'cookie12', 'sun8', 'rounded', 'hexagon'];
-
       /* =====================================================================
-         4. STATE
+         6. DUAL LIGHT / DARK QR STATE
          ===================================================================== */
-      const root = document.documentElement;
-      const savedPrefs = (() => { try { return JSON.parse(localStorage.getItem('anis-qr-v2-prefs') || '{}'); } catch { return {}; } })();
+      function buildQrPalette(seedHex, mode) {
+        const t = generateMaterialYouTokens(seedHex, mode === 'dark');
+        if (mode === 'light') {
+          return {
+            fg1: t.pri, fg2: t.qrAccent2,
+            cornerOuterColor: t.pri, cornerInnerColor: t.onPriC,
+            borderColor: t.pri, bg: '#ffffff',
+            iconFg: t.onPriC, iconBg: t.priC
+          };
+        }
+        return {
+          fg1: t.pri, fg2: t.qrAccent2,
+          cornerOuterColor: t.pri, cornerInnerColor: t.onPriC,
+          borderColor: t.pri, bg: t.bg,
+          iconFg: t.onPriC, iconBg: t.priC
+        };
+      }
+
+      const savedPrefs = (() => { try { return JSON.parse(localStorage.getItem('m3-qr-studio-v3') || '{}'); } catch { return {}; } })();
+      const initialSeed = savedPrefs.seedColor || '#78527c';
 
       const state = {
         theme: root.getAttribute('data-theme') || 'light',
-        seedColor: savedPrefs.seedColor || '#78527c',
+        seedColor: initialSeed,
+        qrMode: 'light', // 'light' | 'dark'
+        palettes: {
+          light: buildQrPalette(initialSeed, 'light'),
+          dark:  buildQrPalette(initialSeed, 'dark')
+        },
         text: 'https://anis-mondal.vercel.app',
 
         // Dots
         dotShape: 'rounded',
-        dotRadiusPct: 36,   // 0..50% (Square to Circle/Pill)
+        dotRadiusPct: 36,
+        dotRot: 0,
         dotScale: 0.92,
 
         // Outer Card Border
-        borderStyle: 'solid', // none | solid | dashed | dotted | double | gradient
-        borderRadiusPct: 16,  // 0..50% (Square to full Circle/Pill)
-        borderWidth: 1.2,     // in SVG module units (0..3.0)
-        borderColor: '#78527c',
+        borderStyle: 'solid',
+        borderRadiusPct: 16,
+        borderWidth: 1.2,
 
-        // Corner Finder Patterns (Big Box & Inner Box)
+        // Corner Finder Patterns
         cornerOuter: 'custom-round',
-        cornerOuterRadiusPct: 55, // 0..100% (0 = sharp square, 100 = full circle)
+        cornerOuterRadiusPct: 55,
         cornerInner: 'rounded',
-        cornerInnerRadiusPct: 60, // 0..100% (0 = sharp square, 100 = full circle)
+        cornerInnerRadiusPct: 60,
+        cornerInnerRot: 0,
         useCornerColor: true,
-        cornerOuterColor: '#78527c',
-        cornerInnerColor: '#5d3862',
 
-        // Colors
+        // Shared Color Toggles
         useGradient: true,
-        fg1: '#78527c',
-        fg2: '#3f5c96',
         gradAngle: 135,
-        bg: '#ffffff',
         transparentBg: false,
 
-        // Extra
-        ecLevel: 'H',
-        margin: 2,
-        exportRes: 1024,
-
-        // Center Icon
-        iconType: 'none',
+        // Center Logo / Photo
+        iconType: 'none',     // 'none' | 'iconify' | 'upload'
+        uploadMode: 'photo',  // 'photo' (masked in funky shape) | 'logo' (clean logo + optional badge)
         iconId: '',
         iconSvgInner: '',
         iconViewBox: '0 0 24 24',
         iconDataUrl: '',
-        iconFg: '#5d3862',
-        iconBg: '#f5c5f7',
+        showBadgeBg: true,
         badgeShape: 'squircle',
-        logoSize: 0.22
+        badgeRot: 0,
+        logoSize: 0.22,
+        logoPad: 1.2,
+
+        // Extra
+        ecLevel: 'H',
+        margin: 2,
+        exportRes: 1024
       };
 
+      const curPal = () => state.palettes[state.qrMode];
       const svgCache = new Map();
 
+      function showToast(msg) {
+        const t = document.getElementById('toast');
+        t.textContent = msg;
+        t.classList.add('show');
+        clearTimeout(t._tm);
+        t._tm = setTimeout(() => t.classList.remove('show'), 2200);
+      }
+
       /* =====================================================================
-         5. APPLY MATERIAL YOU DYNAMIC THEME FROM SEED COLOR
+         7. APPLY MATERIAL YOU DYNAMIC THEME & SYNC COLOR CHIPS
          ===================================================================== */
-      function applyMaterialYouTheme(seedHex, alsoUpdateQR = false) {
+      function syncColorChips() {
+        const pal = curPal();
+        document.getElementById('dot-seed').style.background = state.seedColor;
+        document.getElementById('lbl-seed').textContent = state.seedColor.toUpperCase();
+        document.getElementById('editing-mode-badge').textContent = state.qrMode === 'dark' ? 'Editing Dark QR' : 'Editing Light QR';
+        for (const key of ['fg1', 'fg2', 'cornerOuterColor', 'cornerInnerColor', 'borderColor', 'bg', 'iconFg', 'iconBg']) {
+          const dot = document.getElementById('dot-' + key);
+          const lbl = document.getElementById('lbl-' + key);
+          if (dot) dot.style.background = pal[key];
+          if (lbl) lbl.textContent = pal[key].toUpperCase();
+        }
+      }
+
+      function applyMaterialYouTheme(seedHex, syncBothQr = false) {
         if (!/^#[0-9a-fA-F]{6}$/.test(seedHex)) return;
         state.seedColor = seedHex.toLowerCase();
-        const isDark = state.theme === 'dark';
-        const t = generateMaterialYouTokens(state.seedColor, isDark);
-
-        const cssVars = {
+        const t = generateMaterialYouTokens(state.seedColor, state.theme === 'dark');
+        const map = {
           '--bg': t.bg, '--ink': t.ink, '--ink-muted': t.inkMuted,
           '--surf-low': t.surfLow, '--surf': t.surf, '--surf-high': t.surfHigh, '--surf-highest': t.surfHighest,
           '--line': t.line, '--line-soft': t.lineSoft,
@@ -1296,129 +1840,306 @@
           '--sec-c': t.secC, '--on-sec-c': t.onSecC,
           '--ter-c': t.terC, '--on-ter-c': t.onTerC
         };
-        for (const [k, v] of Object.entries(cssVars)) root.style.setProperty(k, v);
+        for (const [k, v] of Object.entries(map)) root.style.setProperty(k, v);
         document.getElementById('meta-theme').content = t.bg;
-        document.getElementById('seed-hex-badge').textContent = state.seedColor.toUpperCase();
-        document.getElementById('seed-hex-input').value = state.seedColor.toUpperCase();
 
-        // Update palette preview strip
-        const strip = document.getElementById('m3-palette-strip');
-        strip.innerHTML = [
-          { bg: t.pri,   fg: t.onPri,  lbl: 'Pri' },
-          { bg: t.priC,  fg: t.onPriC, lbl: 'Pri-C' },
-          { bg: t.secC,  fg: t.onSecC, lbl: 'Sec-C' },
-          { bg: t.terC,  fg: t.onTerC, lbl: 'Ter-C' },
+        document.getElementById('m3-palette-strip').innerHTML = [
+          { bg: t.pri, fg: t.onPri, lbl: 'Pri' },
+          { bg: t.priC, fg: t.onPriC, lbl: 'Pri-C' },
+          { bg: t.secC, fg: t.onSecC, lbl: 'Sec-C' },
+          { bg: t.terC, fg: t.onTerC, lbl: 'Ter-C' },
           { bg: t.surfHighest, fg: t.ink, lbl: 'Surf' }
         ].map(s => `<div class="m3-swatch-pill" style="background:${s.bg};color:${s.fg}">${s.lbl}</div>`).join('');
 
-        if (alsoUpdateQR) {
-          const lightTokens = generateMaterialYouTokens(state.seedColor, false);
-          state.fg1 = lightTokens.pri;
-          state.fg2 = lightTokens.qrAccent2;
-          state.cornerOuterColor = lightTokens.pri;
-          state.cornerInnerColor = lightTokens.onPriC;
-          state.borderColor = lightTokens.pri;
-          state.iconFg = lightTokens.onPriC;
-          state.iconBg = lightTokens.priC;
-          syncColorInputs();
+        if (syncBothQr) {
+          state.palettes.light = buildQrPalette(state.seedColor, 'light');
+          state.palettes.dark  = buildQrPalette(state.seedColor, 'dark');
           renderQR();
         }
-
-        try {
-          localStorage.setItem('anis-qr-v2-prefs', JSON.stringify({ theme: state.theme, seedColor: state.seedColor }));
-        } catch {}
-      }
-
-      function syncColorInputs() {
-        document.getElementById('col-fg1').value = state.fg1;
-        document.getElementById('col-fg2').value = state.fg2;
-        document.getElementById('col-bg').value = state.bg;
-        document.getElementById('col-corner-outer').value = state.cornerOuterColor;
-        document.getElementById('col-corner-inner').value = state.cornerInnerColor;
-        document.getElementById('col-border').value = state.borderColor;
-        document.getElementById('col-icon-fg').value = state.iconFg;
-        document.getElementById('col-icon-bg').value = state.iconBg;
+        syncColorChips();
+        try { localStorage.setItem('m3-qr-studio-v3', JSON.stringify({ theme: state.theme, seedColor: state.seedColor })); } catch {}
       }
 
       /* =====================================================================
-         6. INTERACTIVE MATERIAL YOU COLOR WHEEL CANVAS
+         8. TRUE SVG SHAPE-MORPHING SUN <-> MOON ENGINE (Copied from Portfolio)
          ===================================================================== */
+      const themeBtn = document.getElementById('theme-btn');
+      const tmSvg = themeBtn?.querySelector('.morph-theme-svg');
+      const tmBody = document.getElementById('tm-body');
+      const tmBodyWrap = document.getElementById('tm-body-wrap');
+      const tmRayRects = [...document.querySelectorAll('#tm-rays rect')];
+      const TM_ANGLES = [0, 45, 90, 135, 180, 225, 270, 315];
+      const TM_N = 72;
+      const TM_TILT = -33 * Math.PI / 180;
+
+      const TM_SUN_PTS = Array.from({ length: TM_N }, (_, i) => {
+        const a = TM_TILT + (Math.PI * 2 * i) / TM_N;
+        return [12 + 4.15 * Math.cos(a), 12 + 4.15 * Math.sin(a)];
+      });
+      const TM_MOON_PTS = (() => {
+        const R = 9.5, rCut = 6.5, d = 7.65, tipR = 1.30;
+        const a = R - tipR, b = rCut + tipR;
+        const fx = (d * d + a * a - b * b) / (2 * d), fy = Math.sqrt(a * a - fx * fx);
+        const angOut = Math.atan2(fy, fx), angIn = Math.atan2(fy, fx - d);
+        const tx = d + rCut * Math.cos(angIn), ty = rCut * Math.sin(angIn);
+        const aFilIn = Math.atan2(ty - fy, tx - fx);
+        let da = ((angOut - aFilIn) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
+        if (da > Math.PI) da -= Math.PI * 2;
+        const segs = [
+          [d, 0, rCut, Math.PI, angIn],
+          [fx, fy, tipR, aFilIn, aFilIn + da],
+          [0, 0, R, angOut, Math.PI * 2 - angOut],
+          [fx, -fy, tipR, -angOut, -angOut + da],
+          [d, 0, rCut, Math.PI * 2 - angIn, Math.PI]
+        ];
+        const lens = segs.map(s => Math.abs(s[4] - s[3]) * s[2]);
+        const total = lens.reduce((s, v) => s + v, 0);
+        const cosT = Math.cos(TM_TILT), sinT = Math.sin(TM_TILT), pts = [];
+        for (let i = 0; i < TM_N; i++) {
+          const target = (i / TM_N) * total;
+          let acc = 0;
+          for (let j = 0; j < segs.length; j++) {
+            const [cx, cy, r, a0, a1] = segs[j], L = lens[j];
+            if (target <= acc + L + 1e-6 || j === segs.length - 1) {
+              const u = L > 0 ? Math.min(1, Math.max(0, (target - acc) / L)) : 0;
+              const ang = a0 + (a1 - a0) * u;
+              const x = cx + r * Math.cos(ang), y = cy + r * Math.sin(ang);
+              pts.push([12 + x * cosT - y * sinT + 0.45, 12 + x * sinT + y * cosT - 0.1]);
+              break;
+            }
+            acc += L;
+          }
+        }
+        return pts;
+      })();
+
+      function tmPtsToPath(pts) {
+        let d = `M${pts[0][0].toFixed(2)},${pts[0][1].toFixed(2)}`;
+        for (let i = 0; i < TM_N; i++) {
+          const a = pts[(i + TM_N - 1) % TM_N], b = pts[i], c = pts[(i + 1) % TM_N], e = pts[(i + 2) % TM_N];
+          d += `C${(b[0] + (c[0] - a[0]) / 6).toFixed(2)},${(b[1] + (c[1] - a[1]) / 6).toFixed(2)} ` +
+               `${(c[0] - (e[0] - b[0]) / 6).toFixed(2)},${(c[1] - (e[1] - b[1]) / 6).toFixed(2)} ` +
+               `${c[0].toFixed(2)},${c[1].toFixed(2)}`;
+        }
+        return d + 'Z';
+      }
+
+      let tmP = state.theme === 'dark' ? 0 : 1, tmV = 0, tmTarget = tmP;
+      let tmDip = 0, tmDipV = 0, tmScale = 1, tmScaleV = 0, tmRaf = 0, tmLast = 0;
+
+      function renderSunMoon(p, dipY = 0, scale = 1) {
+        const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+        const smooth = t => t * t * (3 - 2 * t);
+        if (tmSvg) tmSvg.style.transform = `translate3d(0,${clamp(dipY,-1.2,2.2).toFixed(2)}px,0) scale(${clamp(scale,0.8,1.18).toFixed(4)})`;
+        const m = clamp(p, -0.12, 1.12);
+        const curPts = TM_SUN_PTS.map((sPt, i) => [sPt[0] + (TM_MOON_PTS[i][0] - sPt[0]) * m, sPt[1] + (TM_MOON_PTS[i][1] - sPt[1]) * m]);
+        tmBody.setAttribute('d', tmPtsToPath(curPts));
+        tmBodyWrap.setAttribute('transform', `rotate(${((1 - p) * -44).toFixed(2)} 12 12)`);
+
+        const sRaw = clamp((0.76 - p) / 0.76, 0, 1.22);
+        const s = sRaw <= 1 ? smooth(sRaw) : 1 + (sRaw - 1) * 0.65;
+        const stretch = sRaw <= 1 ? smooth(clamp((sRaw - 0.28) / 0.72, 0, 1)) : 1 + (sRaw - 1) * 0.6;
+        const thick = s <= 0.02 ? 0 : 2.1 * Math.min(1.10, Math.pow(Math.max(0, s), 0.52));
+        const pillLen = thick + 1.65 * Math.max(0, stretch);
+        const orbitMid = 3.2 + 5.45 * s, rayRotDeg = p * 54;
+
+        tmRayRects.forEach((rc, i) => {
+          if (thick <= 0.08) { rc.style.opacity = '0'; rc.setAttribute('width', '0'); rc.setAttribute('height', '0'); }
+          else {
+            const deg = TM_ANGLES[i] + rayRotDeg, rad = deg * Math.PI / 180;
+            const cx = 12 + Math.cos(rad) * orbitMid, cy = 12 + Math.sin(rad) * orbitMid;
+            rc.style.opacity = String(Math.min(1, s * 2.2));
+            rc.setAttribute('x', (-pillLen / 2).toFixed(2)); rc.setAttribute('y', (-thick / 2).toFixed(2));
+            rc.setAttribute('width', pillLen.toFixed(2)); rc.setAttribute('height', thick.toFixed(2));
+            rc.setAttribute('rx', (thick / 2).toFixed(2)); rc.setAttribute('ry', (thick / 2).toFixed(2));
+            rc.setAttribute('transform', `translate(${cx.toFixed(2)} ${cy.toFixed(2)}) rotate(${deg.toFixed(2)})`);
+          }
+        });
+      }
+
+      function stepSunMoon(now) {
+        let frameDt = Math.min(0.036, Math.max(0.002, (now - tmLast) / 1000));
+        tmLast = now;
+        while (frameDt > 0) {
+          const dt = Math.min(0.004, frameDt); frameDt -= dt;
+          tmV += ((tmTarget - tmP) * 110 - tmV * 9.8) * dt; tmP += tmV * dt;
+          tmDipV += ((0 - tmDip) * 185 - tmDipV * 13.5) * dt; tmDip += tmDipV * dt;
+          tmScaleV += ((1 - tmScale) * 185 - tmScaleV * 11.2) * dt; tmScale += tmScaleV * dt;
+        }
+        renderSunMoon(tmP, tmDip, tmScale);
+        if (Math.abs(tmTarget - tmP) < 0.0005 && Math.abs(tmV) < 0.003 && Math.abs(tmDip) < 0.02 && Math.abs(1 - tmScale) < 0.0008) {
+          tmP = tmTarget; tmV = tmDip = tmDipV = tmScaleV = 0; tmScale = 1;
+          renderSunMoon(tmP, 0, 1); tmRaf = 0;
+        } else tmRaf = requestAnimationFrame(stepSunMoon);
+      }
+
+      function morphThemeIcon(isDark) {
+        tmTarget = isDark ? 0 : 1;
+        if (reduceMotion) { tmP = tmTarget; renderSunMoon(tmP, 0, 1); return; }
+        tmDipV = 28; tmScale = 0.86; tmScaleV = 2.6;
+        if (!tmRaf) { tmLast = performance.now(); tmRaf = requestAnimationFrame(stepSunMoon); }
+      }
+      renderSunMoon(tmP, 0, 1);
+
+      let vtRaf = 0;
+      themeBtn.addEventListener('click', (e) => {
+        const nextTheme = state.theme === 'dark' ? 'light' : 'dark';
+        vibe(10);
+        const commit = (useAnim) => {
+          if (useAnim) root.classList.add('theme-anim');
+          state.theme = nextTheme;
+          root.setAttribute('data-theme', state.theme);
+          applyMaterialYouTheme(state.seedColor, false);
+          morphThemeIcon(state.theme === 'dark');
+          if (useAnim) setTimeout(() => root.classList.remove('theme-anim'), 330);
+        };
+        if (reduceMotion || typeof document.startViewTransition !== 'function') { commit(true); return; }
+        cancelAnimationFrame(vtRaf);
+        const rect = themeBtn.getBoundingClientRect();
+        const x = (e && e.clientX > 0) ? e.clientX : rect.left + rect.width / 2;
+        const y = (e && e.clientY > 0) ? e.clientY : rect.top + rect.height / 2;
+        const endR = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+        const soft = Math.max(170, Math.min(300, endR * 0.26));
+        const totalR = endR + soft, DURATION = 820;
+        root.style.setProperty('--vt-x', `${x.toFixed(1)}px`);
+        root.style.setProperty('--vt-y', `${y.toFixed(1)}px`);
+        root.style.setProperty('--vt-soft', `${soft.toFixed(1)}px`);
+        root.style.setProperty('--vt-r', '0px');
+        root.setAttribute('data-vt-theme', '1');
+        const vt = document.startViewTransition(() => commit(false));
+        vt.ready.then(() => {
+          root.animate({ opacity: [1, 1] }, { duration: DURATION, pseudoElement: '::view-transition-new(root)' });
+          const t0 = performance.now();
+          const step = (now) => {
+            const p = Math.min(1, (now - t0) / DURATION);
+            root.style.setProperty('--vt-r', `${((1 - Math.pow(1 - p, 2.6)) * totalR).toFixed(1)}px`);
+            if (p < 1) vtRaf = requestAnimationFrame(step); else vtRaf = 0;
+          };
+          vtRaf = requestAnimationFrame(step);
+        }).catch(() => {});
+        vt.finished.finally(() => { cancelAnimationFrame(vtRaf); vtRaf = 0; root.removeAttribute('data-vt-theme'); root.style.removeProperty('--vt-r'); });
+      });
+
+      /* =====================================================================
+         9. BOUNCY COLOR WHEEL POPUP MODAL (For Seed & Every QR Element)
+         ===================================================================== */
+      const colorDlg = document.getElementById('color-dlg');
       const wheelCanvas = document.getElementById('color-wheel-canvas');
       const wheelStage = document.getElementById('wheel-stage');
       const wheelThumb = document.getElementById('wheel-thumb');
+      const rngWheelLight = document.getElementById('rng-wheel-light');
+      const dlgHexInput = document.getElementById('dlg-hex-input');
+      const dlgPreviewDot = document.getElementById('dlg-preview-dot');
 
-      function drawColorWheel() {
+      let activeColorTarget = 'seed'; // 'seed' or key in curPal()
+      let wheelHue = 290, wheelSat = 34, wheelLight = 48;
+
+      function drawColorWheel(lightness) {
         const ctx = wheelCanvas.getContext('2d');
-        const w = wheelCanvas.width, h = wheelCanvas.height;
-        const cx = w / 2, cy = h / 2, rad = w / 2;
-        const img = ctx.createImageData(w, h);
-        const data = img.data;
-
+        const w = wheelCanvas.width, h = wheelCanvas.height, cx = w / 2, cy = h / 2, rad = w / 2;
+        const img = ctx.createImageData(w, h), d = img.data;
         for (let y = 0; y < h; y++) {
           for (let x = 0; x < w; x++) {
-            const dx = x - cx, dy = y - cy;
-            const dist = Math.hypot(dx, dy);
+            const dx = x - cx, dy = y - cy, dist = Math.hypot(dx, dy);
             if (dist > rad) continue;
-            const angle = (Math.atan2(dy, dx) * 180 / Math.PI + 360) % 360;
+            const ang = (Math.atan2(dy, dx) * 180 / Math.PI + 360) % 360;
             const sat = (dist / rad) * 100;
-            const hex = hslToHex(angle, sat, 52);
+            const hex = hslToHex(ang, sat, lightness);
             const idx = (y * w + x) * 4;
-            data[idx]     = parseInt(hex.slice(1, 3), 16);
-            data[idx + 1] = parseInt(hex.slice(3, 5), 16);
-            data[idx + 2] = parseInt(hex.slice(5, 7), 16);
-            data[idx + 3] = 255;
+            d[idx]     = parseInt(hex.slice(1, 3), 16);
+            d[idx + 1] = parseInt(hex.slice(3, 5), 16);
+            d[idx + 2] = parseInt(hex.slice(5, 7), 16);
+            d[idx + 3] = 255;
           }
         }
         ctx.putImageData(img, 0, 0);
       }
 
-      function positionWheelThumbFromHex(hex) {
-        const [h, s] = hexToHsl(hex);
-        const r = Math.min(1, s / 100) * 50;
-        const rad = (h * Math.PI) / 180;
-        const px = 50 + r * Math.cos(rad);
-        const py = 50 + r * Math.sin(rad);
-        wheelThumb.style.left = px + '%';
-        wheelThumb.style.top = py + '%';
+      function updateWheelVisuals(hex) {
+        const [h, s, l] = hexToHsl(hex);
+        wheelHue = h; wheelSat = s; wheelLight = Math.max(6, Math.min(98, Math.round(l)));
+        rngWheelLight.value = wheelLight;
+        document.getElementById('val-wheel-light').textContent = wheelLight + '%';
+        paintM3Slider(rngWheelLight);
+        drawColorWheel(wheelLight);
+        const r = Math.min(1, s / 100) * 50, rad = (h * Math.PI) / 180;
+        wheelThumb.style.left = (50 + r * Math.cos(rad)) + '%';
+        wheelThumb.style.top  = (50 + r * Math.sin(rad)) + '%';
         wheelThumb.style.background = hex;
+        dlgPreviewDot.style.background = hex;
+        dlgHexInput.value = hex.toUpperCase();
       }
 
-      function pickFromWheelEvent(e) {
-        const rect = wheelStage.getBoundingClientRect();
-        const cx = rect.left + rect.width / 2;
-        const cy = rect.top + rect.height / 2;
-        const maxR = rect.width / 2;
-        let dx = e.clientX - cx;
-        let dy = e.clientY - cy;
-        let dist = Math.hypot(dx, dy);
-        if (dist > maxR) {
-          dx = (dx / dist) * maxR;
-          dy = (dy / dist) * maxR;
-          dist = maxR;
+      function commitWheelColor(hex) {
+        if (!/^#[0-9a-fA-F]{6}$/.test(hex)) return;
+        wheelThumb.style.background = hex;
+        dlgPreviewDot.style.background = hex;
+        dlgHexInput.value = hex.toUpperCase();
+        if (activeColorTarget === 'seed') {
+          applyMaterialYouTheme(hex, false);
+        } else {
+          curPal()[activeColorTarget] = hex.toLowerCase();
+          syncColorChips();
+          renderQR();
         }
-        const angle = (Math.atan2(dy, dx) * 180 / Math.PI + 360) % 360;
-        const sat = Math.max(12, (dist / maxR) * 100);
-        const hex = hslToHex(angle, sat, 48);
-        wheelThumb.style.left = (50 + (dx / rect.width) * 100) + '%';
-        wheelThumb.style.top = (50 + (dy / rect.height) * 100) + '%';
-        wheelThumb.style.background = hex;
-        applyMaterialYouTheme(hex, false);
       }
 
-      let wheelDragging = false;
-      wheelStage.addEventListener('pointerdown', e => {
-        wheelDragging = true;
-        wheelStage.setPointerCapture(e.pointerId);
-        pickFromWheelEvent(e);
-      });
-      wheelStage.addEventListener('pointermove', e => { if (wheelDragging) pickFromWheelEvent(e); });
-      wheelStage.addEventListener('pointerup', () => { wheelDragging = false; });
-      wheelStage.addEventListener('pointercancel', () => { wheelDragging = false; });
+      function openColorWheelModal(targetKey, title) {
+        activeColorTarget = targetKey;
+        document.getElementById('color-dlg-title').textContent = title;
+        const currentHex = targetKey === 'seed' ? state.seedColor : curPal()[targetKey];
+        updateWheelVisuals(currentHex);
+        // Quick swatches: Material You palette + Black/White
+        const t = generateMaterialYouTokens(state.seedColor, state.qrMode === 'dark');
+        const quick = [t.pri, t.qrAccent2, t.priC, t.onPriC, t.terC, '#ffffff', '#110d11', '#000000'];
+        document.getElementById('dlg-quick-swatches').innerHTML = quick.map(c =>
+          `<button class="swatch" data-qcol="${c}" style="background:${c};border-color:${c.toLowerCase() === currentHex.toLowerCase() ? 'var(--ink)' : 'rgba(128,128,128,0.28)'}" type="button" aria-label="${c}"></button>`
+        ).join('');
+        vibe(8);
+        colorDlg.showModal();
+      }
 
-      drawColorWheel();
+      function pickWheelPointer(e) {
+        const rect = wheelStage.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2, cy = rect.top + rect.height / 2, maxR = rect.width / 2;
+        let dx = e.clientX - cx, dy = e.clientY - cy, dist = Math.hypot(dx, dy);
+        if (dist > maxR) { dx = (dx / dist) * maxR; dy = (dy / dist) * maxR; dist = maxR; }
+        wheelHue = (Math.atan2(dy, dx) * 180 / Math.PI + 360) % 360;
+        wheelSat = (dist / maxR) * 100;
+        wheelThumb.style.left = (50 + (dx / rect.width) * 100) + '%';
+        wheelThumb.style.top  = (50 + (dy / rect.height) * 100) + '%';
+        commitWheelColor(hslToHex(wheelHue, wheelSat, wheelLight));
+      }
+
+      let wheelDrag = false;
+      wheelStage.addEventListener('pointerdown', e => { wheelDrag = true; wheelStage.setPointerCapture(e.pointerId); pickWheelPointer(e); });
+      wheelStage.addEventListener('pointermove', e => { if (wheelDrag) pickWheelPointer(e); });
+      wheelStage.addEventListener('pointerup', () => { wheelDrag = false; });
+      wheelStage.addEventListener('pointercancel', () => { wheelDrag = false; });
+
+      rngWheelLight.addEventListener('input', () => {
+        wheelLight = Number(rngWheelLight.value);
+        document.getElementById('val-wheel-light').textContent = wheelLight + '%';
+        drawColorWheel(wheelLight);
+        commitWheelColor(hslToHex(wheelHue, wheelSat, wheelLight));
+      });
+      dlgHexInput.addEventListener('change', () => {
+        let v = dlgHexInput.value.trim();
+        if (!v.startsWith('#')) v = '#' + v;
+        if (/^#[0-9a-fA-F]{6}$/.test(v)) { updateWheelVisuals(v); commitWheelColor(v); }
+      });
+      document.getElementById('dlg-quick-swatches').addEventListener('click', e => {
+        const btn = e.target.closest('[data-qcol]');
+        if (!btn) return;
+        vibe(7);
+        updateWheelVisuals(btn.dataset.qcol);
+        commitWheelColor(btn.dataset.qcol);
+      });
+      ['close-color-dlg', 'dlg-done-btn'].forEach(id => document.getElementById(id).addEventListener('click', () => colorDlg.close()));
+      colorDlg.addEventListener('click', e => { if (e.target === colorDlg) colorDlg.close(); });
 
       /* =====================================================================
-         7. QR SVG RENDERER (With Dynamic Corner Radius Sliders & Outer Border)
+         10. QR SVG GENERATOR (Guaranteed Safe-Zone + Rotation + Dual Mode)
          ===================================================================== */
       function isFinder(r, c, n) {
         return (r < 7 && c < 7) || (r < 7 && c >= n - 7) || (r >= n - 7 && c < 7);
@@ -1427,34 +2148,23 @@
       function buildCornerOuterPath(x, y, style, radiusPct) {
         const s = 7, i = 5;
         if (style === 'custom-round') {
-          const r = (radiusPct / 100) * 3.5; // 0 (sharp square) -> 3.5 (full circle)
-          const ri = Math.max(0, r - 1.0);
-          return roundedRectPath(x, y, 7, 7, r) + ' ' + roundedRectPath(x + 1, y + 1, 5, 5, ri);
+          const r = (radiusPct / 100) * 3.5;
+          return roundedRectPath(x, y, 7, 7, r) + ' ' + roundedRectPath(x + 1, y + 1, 5, 5, Math.max(0, r - 1.0));
         }
-        if (style === 'circle') {
-          return roundedRectPath(x, y, 7, 7, 3.5) + ' ' + roundedRectPath(x + 1, y + 1, 5, 5, 2.5);
-        }
-        if (style === 'square') {
-          return roundedRectPath(x, y, 7, 7, 0) + ' ' + roundedRectPath(x + 1, y + 1, 5, 5, 0);
-        }
-        if (style === 'squircle') {
-          return roundedRectPath(x, y, 7, 7, 2.4) + ' ' + roundedRectPath(x + 1, y + 1, 5, 5, 1.5);
-        }
+        if (style === 'circle')   return roundedRectPath(x, y, 7, 7, 3.5) + ' ' + roundedRectPath(x + 1, y + 1, 5, 5, 2.5);
+        if (style === 'square')   return roundedRectPath(x, y, 7, 7, 0) + ' ' + roundedRectPath(x + 1, y + 1, 5, 5, 0);
+        if (style === 'squircle') return roundedRectPath(x, y, 7, 7, 2.4) + ' ' + roundedRectPath(x + 1, y + 1, 5, 5, 1.5);
         if (style === 'leaf') {
-          const r = Math.max(0.4, (radiusPct / 100) * 3.2);
-          const ri = Math.max(0.2, r * 0.72);
+          const r = Math.max(0.4, (radiusPct / 100) * 3.2), ri = Math.max(0.2, r * 0.72);
           return `M${x},${y} h${(7-r).toFixed(2)} a${r.toFixed(2)},${r.toFixed(2)} 0 0 1 ${r.toFixed(2)},${r.toFixed(2)} v${(7-r).toFixed(2)} h-${(7-r).toFixed(2)} a${r.toFixed(2)},${r.toFixed(2)} 0 0 1 -${r.toFixed(2)},-${r.toFixed(2)} z ` +
                  `M${x+1},${y+1} h${(5-ri).toFixed(2)} a${ri.toFixed(2)},${ri.toFixed(2)} 0 0 1 ${ri.toFixed(2)},${ri.toFixed(2)} v${(5-ri).toFixed(2)} h-${(5-ri).toFixed(2)} a${ri.toFixed(2)},${ri.toFixed(2)} 0 0 1 -${ri.toFixed(2)},-${ri.toFixed(2)} z`;
         }
         if (style === 'leaf-inv') {
-          const r = Math.max(0.4, (radiusPct / 100) * 3.2);
-          const ri = Math.max(0.2, r * 0.72);
+          const r = Math.max(0.4, (radiusPct / 100) * 3.2), ri = Math.max(0.2, r * 0.72);
           return `M${x+r},${y} h${(7-r).toFixed(2)} v${(7-r).toFixed(2)} a${r.toFixed(2)},${r.toFixed(2)} 0 0 1 -${r.toFixed(2)},${r.toFixed(2)} h-${(7-r).toFixed(2)} v-${(7-r).toFixed(2)} a${r.toFixed(2)},${r.toFixed(2)} 0 0 1 ${r.toFixed(2)},-${r.toFixed(2)} z ` +
                  `M${x+1+ri},${y+1} h${(5-ri).toFixed(2)} v${(5-ri).toFixed(2)} a${ri.toFixed(2)},${ri.toFixed(2)} 0 0 1 -${ri.toFixed(2)},${ri.toFixed(2)} h-${(5-ri).toFixed(2)} v-${(5-ri).toFixed(2)} a${ri.toFixed(2)},${ri.toFixed(2)} 0 0 1 ${ri.toFixed(2)},-${ri.toFixed(2)} z`;
         }
-        if (style === 'arch') {
-          return `M${x},${y+7} v-3.6 a3.5,3.5 0 0 1 7,0 v3.6 z M${x+1},${y+6} v-2.6 a2.5,2.5 0 0 1 5,0 v2.6 z`;
-        }
+        if (style === 'arch')    return `M${x},${y+7} v-3.6 a3.5,3.5 0 0 1 7,0 v3.6 z M${x+1},${y+6} v-2.6 a2.5,2.5 0 0 1 5,0 v2.6 z`;
         if (style === 'octagon') {
           const o = 1.6, oi = 1.2;
           return `M${x+o},${y} h${s-2*o} l${o},${o} v${s-2*o} l-${o},${o} h-${s-2*o} l-${o},-${o} v-${s-2*o} z ` +
@@ -1473,35 +2183,20 @@
         return roundedRectPath(x, y, 7, 7, 2.0) + ' ' + roundedRectPath(x + 1, y + 1, 5, 5, 1.1);
       }
 
-      function getDynamicDotPath() {
-        if (state.dotShape === 'rounded' || state.dotShape === 'square') {
-          const r = (state.dotRadiusPct / 50) * 0.92;
-          return roundedRectPath(-0.92, -0.92, 1.84, 1.84, r);
-        }
-        return (SHAPE_MAP[state.dotShape] || SHAPE_MAP.rounded).d;
-      }
-
-      function getDynamicInnerEyePath() {
-        if (state.cornerInner === 'rounded' || state.cornerInner === 'square') {
-          const r = (state.cornerInnerRadiusPct / 100) * 0.96;
-          return roundedRectPath(-0.96, -0.96, 1.92, 1.92, r);
-        }
-        return (SHAPE_MAP[state.cornerInner] || SHAPE_MAP.rounded).d;
-      }
-
-      function renderQR() {
-        const host = document.getElementById('qr-svg-host');
-        const stage = document.getElementById('qr-stage');
+      function buildQrSvgString(modeOverride = null) {
+        if (typeof window.qrcode !== 'function') return '';
+        const mode = modeOverride || state.qrMode;
+        const pal = state.palettes[mode];
         const content = (state.text || 'https://anis-mondal.vercel.app').trim();
 
         let qr;
         try {
-          qr = qrcode(0, state.ecLevel);
+          qr = window.qrcode(0, state.ecLevel);
           qr.addData(content);
           qr.make();
         } catch {
-          qr = qrcode(0, 'M');
-          qr.addData(content.slice(0, 400));
+          qr = window.qrcode(0, 'M');
+          qr.addData(content.slice(0, 420));
           qr.make();
         }
 
@@ -1511,78 +2206,95 @@
         const total = n + m * 2;
         const cardR = (state.borderRadiusPct / 100) * total;
 
-        // Center clear zone for icon
+        // Strict No-Touch Safe Zone around Center Logo / Masked Photo
         const hasIcon = state.iconType !== 'none' && (state.iconSvgInner || state.iconDataUrl);
         const iconModules = hasIcon ? n * state.logoSize : 0;
-        const clearHalf = hasIcon ? (iconModules / 2) + 0.75 : 0;
+        const badgeR = hasIcon ? (iconModules / 2) + (state.showBadgeBg ? 0.55 : 0.25) : 0;
+        // Add module half-diagonal (~0.72) + user safe pad so NO dot corner can touch the logo or badge
+        const safeClearRadius = hasIcon ? badgeR + state.logoPad + 0.55 : 0;
         const centerMod = n / 2;
 
-        // Gradient vector
         const rad = (state.gradAngle * Math.PI) / 180;
         const x1 = (50 - 50 * Math.cos(rad)).toFixed(1) + '%';
         const y1 = (50 - 50 * Math.sin(rad)).toFixed(1) + '%';
         const x2 = (50 + 50 * Math.cos(rad)).toFixed(1) + '%';
         const y2 = (50 + 50 * Math.sin(rad)).toFixed(1) + '%';
 
-        const dotFill = state.useGradient ? 'url(#qr-grad)' : state.fg1;
-        const cOuterFill = state.useCornerColor ? state.cornerOuterColor : dotFill;
-        const cInnerFill = state.useCornerColor ? state.cornerInnerColor : dotFill;
+        const dotFill = state.useGradient ? 'url(#qr-grad)' : pal.fg1;
+        const cOuterFill = state.useCornerColor ? pal.cornerOuterColor : dotFill;
+        const cInnerFill = state.useCornerColor ? pal.cornerInnerColor : dotFill;
 
-        const dotPathD = getDynamicDotPath();
-        const innerEyeD = getDynamicInnerEyePath();
+        const dotPathD = (state.dotShape === 'rounded' || state.dotShape === 'square')
+          ? roundedRectPath(-0.92, -0.92, 1.84, 1.84, (state.dotRadiusPct / 50) * 0.92)
+          : (SHAPE_MAP[state.dotShape] || SHAPE_MAP.rounded).d;
+
+        const innerEyeD = (state.cornerInner === 'rounded' || state.cornerInner === 'square')
+          ? roundedRectPath(-0.96, -0.96, 1.92, 1.92, (state.cornerInnerRadiusPct / 100) * 0.96)
+          : (SHAPE_MAP[state.cornerInner] || SHAPE_MAP.rounded).d;
+
         const halfScale = 0.5 * state.dotScale;
+        const dotRotAttr = state.dotRot ? ` rotate(${state.dotRot})` : '';
+        const eyeRotAttr = state.cornerInnerRot ? ` rotate(${state.cornerInnerRot})` : '';
 
         let dotsMarkup = '';
         for (let r = 0; r < n; r++) {
           for (let c = 0; c < n; c++) {
             if (!qr.isDark(r, c) || isFinder(r, c, n)) continue;
-            if (hasIcon && Math.hypot((c + 0.5) - centerMod, (r + 0.5) - centerMod) < clearHalf) continue;
-            dotsMarkup += `<use href="#m3-dot" transform="translate(${(m + c + 0.5).toFixed(2)},${(m + r + 0.5).toFixed(2)}) scale(${halfScale.toFixed(3)})"/>`;
+            if (hasIcon && Math.hypot((c + 0.5) - centerMod, (r + 0.5) - centerMod) < safeClearRadius) continue;
+            dotsMarkup += `<use href="#m3-dot" transform="translate(${(m + c + 0.5).toFixed(2)},${(m + r + 0.5).toFixed(2)})${dotRotAttr} scale(${halfScale.toFixed(3)})"/>`;
           }
         }
 
-        // 3 Finder Patterns
         const corners = [[m, m], [m + n - 7, m], [m, m + n - 7]];
         let cornersMarkup = '';
         for (const [cx, cy] of corners) {
           cornersMarkup += `<path fill-rule="evenodd" fill="${cOuterFill}" d="${buildCornerOuterPath(cx, cy, state.cornerOuter, state.cornerOuterRadiusPct)}"/>`;
-          cornersMarkup += `<use href="#m3-eye" fill="${cInnerFill}" transform="translate(${(cx + 3.5).toFixed(2)},${(cy + 3.5).toFixed(2)}) scale(1.52)"/>`;
+          cornersMarkup += `<use href="#m3-eye" fill="${cInnerFill}" transform="translate(${(cx + 3.5).toFixed(2)},${(cy + 3.5).toFixed(2)})${eyeRotAttr} scale(1.52)"/>`;
         }
 
-        // Center Icon
         let iconMarkup = '';
         if (hasIcon) {
           const mid = total / 2;
-          const badgeR = (iconModules / 2) + 0.45;
-          const badgeId = state.badgeShape === 'cookie12' ? 'scallop12' : state.badgeShape;
-          const badgeD = (SHAPE_MAP[badgeId] || SHAPE_MAP.squircle).d;
+          const badgeD = (SHAPE_MAP[state.badgeShape] || SHAPE_MAP.squircle).d;
+          const bRot = state.badgeRot ? ` rotate(${state.badgeRot})` : '';
           iconMarkup += `<g transform="translate(${mid.toFixed(2)},${mid.toFixed(2)})">`;
-          iconMarkup += `<path d="${badgeD}" transform="scale(${badgeR.toFixed(3)})" fill="${state.iconBg}"/>`;
-          const icSize = iconModules * 0.64;
+
           if (state.iconType === 'iconify' && state.iconSvgInner) {
-            iconMarkup += `<svg x="${(-icSize / 2).toFixed(2)}" y="${(-icSize / 2).toFixed(2)}" width="${icSize.toFixed(2)}" height="${icSize.toFixed(2)}" viewBox="${state.iconViewBox}" fill="${state.iconFg}" color="${state.iconFg}">${state.iconSvgInner}</svg>`;
+            if (state.showBadgeBg) {
+              iconMarkup += `<path d="${badgeD}" transform="${bRot} scale(${badgeR.toFixed(3)})" fill="${pal.iconBg}"/>`;
+            }
+            const icSize = iconModules * (state.showBadgeBg ? 0.64 : 0.90);
+            iconMarkup += `<svg x="${(-icSize / 2).toFixed(2)}" y="${(-icSize / 2).toFixed(2)}" width="${icSize.toFixed(2)}" height="${icSize.toFixed(2)}" viewBox="${state.iconViewBox}" fill="${pal.iconFg}" color="${pal.iconFg}">${state.iconSvgInner}</svg>`;
           } else if (state.iconType === 'upload' && state.iconDataUrl) {
-            const imgSize = iconModules * 0.78;
-            iconMarkup += `<clipPath id="logo-clip"><path d="${badgeD}" transform="scale(${(badgeR * 0.86).toFixed(3)})"/></clipPath>`;
-            iconMarkup += `<image href="${state.iconDataUrl}" x="${(-imgSize / 2).toFixed(2)}" y="${(-imgSize / 2).toFixed(2)}" width="${imgSize.toFixed(2)}" height="${imgSize.toFixed(2)}" preserveAspectRatio="xMidYMid slice" clip-path="url(#logo-clip)"/>`;
+            if (state.uploadMode === 'photo') {
+              // Photo cropped into Material You Funky Shape with optional outer frame
+              if (state.showBadgeBg) {
+                iconMarkup += `<path d="${badgeD}" transform="${bRot} scale(${(badgeR * 1.04).toFixed(3)})" fill="${pal.iconBg}"/>`;
+              }
+              const photoScale = state.showBadgeBg ? badgeR * 0.90 : badgeR;
+              const imgSize = photoScale * 2.04;
+              iconMarkup += `<clipPath id="photo-funky-clip"><path d="${badgeD}" transform="${bRot} scale(${photoScale.toFixed(3)})"/></clipPath>`;
+              iconMarkup += `<image href="${state.iconDataUrl}" x="${(-imgSize / 2).toFixed(2)}" y="${(-imgSize / 2).toFixed(2)}" width="${imgSize.toFixed(2)}" height="${imgSize.toFixed(2)}" preserveAspectRatio="xMidYMid slice" clip-path="url(#photo-funky-clip)"/>`;
+            } else {
+              // Simple Uploaded Logo + optional Funky Shape background
+              if (state.showBadgeBg) {
+                iconMarkup += `<path d="${badgeD}" transform="${bRot} scale(${badgeR.toFixed(3)})" fill="${pal.iconBg}"/>`;
+              }
+              const imgSize = iconModules * (state.showBadgeBg ? 0.72 : 0.94);
+              iconMarkup += `<image href="${state.iconDataUrl}" x="${(-imgSize / 2).toFixed(2)}" y="${(-imgSize / 2).toFixed(2)}" width="${imgSize.toFixed(2)}" height="${imgSize.toFixed(2)}" preserveAspectRatio="xMidYMid meet"/>`;
+            }
           }
           iconMarkup += `</g>`;
         }
 
-        // Outer Card Background & Custom Border Styles
-        const bw = state.borderWidth;
-        const halfBw = bw / 2;
-        const innerR = Math.max(0, cardR - halfBw);
-        const bgMarkup = state.transparentBg
-          ? ''
-          : `<rect x="0" y="0" width="${total}" height="${total}" rx="${cardR.toFixed(2)}" ry="${cardR.toFixed(2)}" fill="${state.bg}"/>`;
+        const bw = state.borderWidth, halfBw = bw / 2, innerR = Math.max(0, cardR - halfBw);
+        const bgMarkup = state.transparentBg ? '' : `<rect x="0" y="0" width="${total}" height="${total}" rx="${cardR.toFixed(2)}" ry="${cardR.toFixed(2)}" fill="${pal.bg}"/>`;
 
         let borderMarkup = '';
         if (state.borderStyle !== 'none' && bw > 0.05) {
-          const strokeCol = state.borderStyle === 'gradient' ? 'url(#qr-grad)' : state.borderColor;
+          const strokeCol = state.borderStyle === 'gradient' ? 'url(#qr-grad)' : pal.borderColor;
           if (state.borderStyle === 'double') {
-            const w1 = bw * 0.42;
-            const off2 = bw * 0.85;
+            const w1 = bw * 0.42, off2 = bw * 0.85;
             borderMarkup =
               `<rect x="${(w1/2).toFixed(2)}" y="${(w1/2).toFixed(2)}" width="${(total-w1).toFixed(2)}" height="${(total-w1).toFixed(2)}" rx="${Math.max(0,cardR-w1/2).toFixed(2)}" fill="none" stroke="${strokeCol}" stroke-width="${w1.toFixed(2)}"/>` +
               `<rect x="${(off2+w1/2).toFixed(2)}" y="${(off2+w1/2).toFixed(2)}" width="${(total-2*off2-w1).toFixed(2)}" height="${(total-2*off2-w1).toFixed(2)}" rx="${Math.max(0,cardR-off2-w1/2).toFixed(2)}" fill="none" stroke="${strokeCol}" stroke-width="${w1.toFixed(2)}"/>`;
@@ -1596,47 +2308,34 @@
           }
         }
 
-        const svgStr = `
-          <svg id="qr-export-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${total} ${total}" shape-rendering="geometricPrecision">
-            <defs>
-              <linearGradient id="qr-grad" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}">
-                <stop offset="0%" stop-color="${state.fg1}"/>
-                <stop offset="100%" stop-color="${state.fg2}"/>
-              </linearGradient>
-              <clipPath id="qr-card-clip">
-                <rect x="0" y="0" width="${total}" height="${total}" rx="${cardR.toFixed(2)}" ry="${cardR.toFixed(2)}"/>
-              </clipPath>
-              <path id="m3-dot" d="${dotPathD}"/>
-              <path id="m3-eye" d="${innerEyeD}"/>
-            </defs>
-            <g clip-path="url(#qr-card-clip)">
-              ${bgMarkup}
-              <g fill="${dotFill}">${dotsMarkup}</g>
-              ${cornersMarkup}
-              ${iconMarkup}
-              ${borderMarkup}
-            </g>
-          </svg>`;
-
-        host.innerHTML = svgStr;
-        stage.classList.toggle('is-transparent', state.transparentBg);
+        return `<svg id="qr-export-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${total} ${total}" shape-rendering="geometricPrecision">` +
+          `<defs>` +
+            `<linearGradient id="qr-grad" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}">` +
+              `<stop offset="0%" stop-color="${pal.fg1}"/><stop offset="100%" stop-color="${pal.fg2}"/>` +
+            `</linearGradient>` +
+            `<clipPath id="qr-card-clip"><rect x="0" y="0" width="${total}" height="${total}" rx="${cardR.toFixed(2)}" ry="${cardR.toFixed(2)}"/></clipPath>` +
+            `<path id="m3-dot" d="${dotPathD}"/><path id="m3-eye" d="${innerEyeD}"/>` +
+          `</defs>` +
+          `<g clip-path="url(#qr-card-clip)">${bgMarkup}<g fill="${dotFill}">${dotsMarkup}</g>${cornersMarkup}${iconMarkup}${borderMarkup}</g>` +
+        `</svg>`;
       }
+
+      function renderQR() {
+        const host = document.getElementById('qr-svg-host');
+        const svgStr = buildQrSvgString();
+        if (svgStr) host.innerHTML = svgStr;
+        document.getElementById('qr-stage').classList.toggle('is-transparent', state.transparentBg);
+      }
+
+      window.__onQrLibReady = () => renderQR();
 
       /* =====================================================================
-         8. UI GRIDS & BINDINGS
+         11. POPULATE GRIDS & BIND ALL INTERACTIONS
          ===================================================================== */
-      function showToast(msg) {
-        const t = document.getElementById('toast');
-        t.textContent = msg;
-        t.classList.add('show');
-        clearTimeout(t._tm);
-        t._tm = setTimeout(() => t.classList.remove('show'), 2100);
-      }
-
       // 35 Dot Shapes
       const dotGrid = document.getElementById('dot-shapes-grid');
       dotGrid.innerHTML = M3_SHAPES.map(s => `
-        <button class="shape-item spring-btn ${s.id === state.dotShape ? 'is-active' : ''}" data-dot="${s.id}" type="button" title="${s.name}">
+        <button class="shape-item ${s.id === state.dotShape ? 'is-active' : ''}" data-dot="${s.id}" type="button">
           <svg viewBox="-1.08 -1.08 2.16 2.16"><path d="${s.d}"/></svg>
           <span>${s.name}</span>
         </button>`).join('');
@@ -1646,13 +2345,13 @@
         state.dotShape = btn.dataset.dot;
         dotGrid.querySelectorAll('.shape-item').forEach(b => b.classList.toggle('is-active', b === btn));
         document.getElementById('dot-shape-label').textContent = SHAPE_MAP[state.dotShape].name;
-        renderQR();
+        vibe(6); renderQR();
       });
 
-      // Corner Outer Frame Grid
+      // Corner Outer Frames
       const cOuterGrid = document.getElementById('corner-outer-grid');
       cOuterGrid.innerHTML = CORNER_FRAMES.map(f => `
-        <button class="shape-item spring-btn ${f.id === state.cornerOuter ? 'is-active' : ''}" data-couter="${f.id}" type="button">
+        <button class="shape-item ${f.id === state.cornerOuter ? 'is-active' : ''}" data-couter="${f.id}" type="button">
           <svg viewBox="-0.5 -0.5 8 8"><path fill-rule="evenodd" d="${buildCornerOuterPath(0, 0, f.id, 55)}"/></svg>
           <span>${f.name}</span>
         </button>`).join('');
@@ -1661,13 +2360,13 @@
         if (!btn) return;
         state.cornerOuter = btn.dataset.couter;
         cOuterGrid.querySelectorAll('.shape-item').forEach(b => b.classList.toggle('is-active', b === btn));
-        renderQR();
+        vibe(6); renderQR();
       });
 
-      // Corner Inner Eye Grid (35 Shapes)
+      // Corner Inner Eyes (35 Shapes)
       const cInnerGrid = document.getElementById('corner-inner-grid');
       cInnerGrid.innerHTML = M3_SHAPES.map(s => `
-        <button class="shape-item spring-btn ${s.id === state.cornerInner ? 'is-active' : ''}" data-cinner="${s.id}" type="button">
+        <button class="shape-item ${s.id === state.cornerInner ? 'is-active' : ''}" data-cinner="${s.id}" type="button">
           <svg viewBox="-1.08 -1.08 2.16 2.16"><path d="${s.d}"/></svg>
           <span>${s.name}</span>
         </button>`).join('');
@@ -1676,7 +2375,23 @@
         if (!btn) return;
         state.cornerInner = btn.dataset.cinner;
         cInnerGrid.querySelectorAll('.shape-item').forEach(b => b.classList.toggle('is-active', b === btn));
-        renderQR();
+        vibe(6); renderQR();
+      });
+
+      // 35 Funky Shapes for Center Logo / Photo Mask
+      const badgeGrid = document.getElementById('badge-shapes-grid');
+      badgeGrid.innerHTML = M3_SHAPES.map(s => `
+        <button class="shape-item ${s.id === state.badgeShape ? 'is-active' : ''}" data-bshape="${s.id}" type="button">
+          <svg viewBox="-1.08 -1.08 2.16 2.16"><path d="${s.d}"/></svg>
+          <span>${s.name}</span>
+        </button>`).join('');
+      badgeGrid.addEventListener('click', e => {
+        const btn = e.target.closest('[data-bshape]');
+        if (!btn) return;
+        state.badgeShape = btn.dataset.bshape;
+        badgeGrid.querySelectorAll('.shape-item').forEach(b => b.classList.toggle('is-active', b === btn));
+        document.getElementById('badge-shape-label').textContent = SHAPE_MAP[state.badgeShape].name;
+        vibe(6); renderQR();
       });
 
       // Outer Border Styles
@@ -1686,44 +2401,73 @@
         state.borderStyle = btn.dataset.bstyle;
         document.querySelectorAll('#border-styles .sub-pill').forEach(b => b.classList.toggle('is-active', b === btn));
         document.getElementById('border-style-badge').textContent = btn.textContent;
-        renderQR();
+        vibe(6); renderQR();
       });
 
-      // Seed Presets
+      // Light / Dark QR Switcher
+      const setQrMode = (mode) => {
+        state.qrMode = mode;
+        document.getElementById('qr-mode-light').setAttribute('aria-pressed', String(mode === 'light'));
+        document.getElementById('qr-mode-dark').setAttribute('aria-pressed', String(mode === 'dark'));
+        syncColorChips();
+        vibe(8);
+        renderQR();
+      };
+      document.getElementById('qr-mode-light').addEventListener('click', () => setQrMode('light'));
+      document.getElementById('qr-mode-dark').addEventListener('click', () => setQrMode('dark'));
+
+      // Tabs
+      document.querySelectorAll('.tab-pill').forEach(tab => {
+        tab.addEventListener('click', () => {
+          document.querySelectorAll('.tab-pill').forEach(t => t.setAttribute('aria-selected', String(t === tab)));
+          document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('is-active', p.id === 'panel-' + tab.dataset.tab));
+          vibe(6);
+        });
+      });
+
+      // Link Input + Paste + Clear
+      const qrInput = document.getElementById('qr-input');
+      qrInput.addEventListener('input', () => { state.text = qrInput.value; renderQR(); });
+      qrInput.addEventListener('paste', () => setTimeout(() => { state.text = qrInput.value; renderQR(); }, 10));
+      document.getElementById('btn-clear').addEventListener('click', () => { qrInput.value = ''; state.text = ''; qrInput.focus(); renderQR(); });
+      document.getElementById('btn-paste').addEventListener('click', async () => {
+        try {
+          const clip = await navigator.clipboard.readText();
+          if (clip) { qrInput.value = clip; state.text = clip; renderQR(); showToast('Link pasted!'); }
+        } catch { showToast('Allow clipboard permission to paste'); }
+      });
+
+      // Seed Presets & Color Wheel Triggers
       const SEED_PRESETS = ['#78527c', '#3f5c96', '#2f6a43', '#8c455c', '#904d2c', '#126b65', '#b58900', '#5e35b1'];
-      const seedPresetBox = document.getElementById('m3-seed-presets');
-      seedPresetBox.innerHTML = SEED_PRESETS.map(hex => `
-        <button class="swatch" data-seed="${hex}" style="background:${hex}" type="button" aria-label="Seed ${hex}"></button>`).join('');
-      seedPresetBox.addEventListener('click', e => {
+      const seedBox = document.getElementById('m3-seed-presets');
+      seedBox.innerHTML = SEED_PRESETS.map(hex => `<button class="swatch" data-seed="${hex}" style="background:${hex}" type="button" aria-label="${hex}"></button>`).join('');
+      seedBox.addEventListener('click', e => {
         const btn = e.target.closest('[data-seed]');
         if (!btn) return;
-        const hex = btn.dataset.seed;
-        positionWheelThumbFromHex(hex);
-        applyMaterialYouTheme(hex, true);
-        showToast('Material You প্যালেট অ্যাপ্লাই হয়েছে!');
+        vibe(8);
+        applyMaterialYouTheme(btn.dataset.seed, true);
+        showToast('Material You palette applied!');
       });
-
-      document.getElementById('seed-hex-input').addEventListener('change', e => {
-        let val = e.target.value.trim();
-        if (!val.startsWith('#')) val = '#' + val;
-        if (/^#[0-9a-fA-F]{6}$/.test(val)) {
-          positionWheelThumbFromHex(val);
-          applyMaterialYouTheme(val, false);
-        }
-      });
-
+      document.getElementById('open-seed-wheel').addEventListener('click', () => openColorWheelModal('seed', 'Material You Seed Color'));
+      document.getElementById('seed-wheel-trigger').addEventListener('click', () => openColorWheelModal('seed', 'Material You Seed Color'));
       document.getElementById('apply-m3-to-qr').addEventListener('click', () => {
+        vibe(9);
         applyMaterialYouTheme(state.seedColor, true);
-        showToast('থিমের রং কিউআর কোডে যুক্ত হয়েছে!');
+        showToast('Synced Light & Dark QR to theme!');
+      });
+      document.getElementById('element-color-grid').addEventListener('click', e => {
+        const chip = e.target.closest('[data-color-key]');
+        if (!chip) return;
+        openColorWheelModal(chip.dataset.colorKey, chip.dataset.colorTitle);
       });
 
-      // Icon Picker
+      // Icons & Uploaded Photo/Logo
       let currentIconCat = 'social';
       const iconGrid = document.getElementById('icon-grid');
       const iconifyUrl = id => { const [p, n] = id.split(':'); return `https://api.iconify.design/${p}/${n}.svg`; };
       function renderIconList(list) {
         iconGrid.innerHTML = list.map(ic => `
-          <button class="icon-card spring-btn ${state.iconId === ic.id ? 'is-active' : ''}" data-icon-id="${ic.id}" data-icon-name="${ic.name}" type="button">
+          <button class="icon-card ${state.iconId === ic.id ? 'is-active' : ''}" data-icon-id="${ic.id}" data-icon-name="${ic.name}" type="button">
             <span class="ic-box"><img class="tint-mono" loading="lazy" src="${iconifyUrl(ic.id)}" alt="${ic.name}"></span>
             <span>${ic.name}</span>
           </button>`).join('');
@@ -1739,22 +2483,17 @@
           if (!cached) {
             const res = await fetch(iconifyUrl(id));
             if (!res.ok) throw new Error();
-            const raw = await res.text();
-            const svg = new DOMParser().parseFromString(raw, 'image/svg+xml').querySelector('svg');
-            cached = {
-              vb: svg.getAttribute('viewBox') || '0 0 24 24',
-              inner: svg.innerHTML.replace(/fill="(?!none)[^"]*"/g, 'fill="currentColor"')
-            };
+            const svg = new DOMParser().parseFromString(await res.text(), 'image/svg+xml').querySelector('svg');
+            cached = { vb: svg.getAttribute('viewBox') || '0 0 24 24', inner: svg.innerHTML.replace(/fill="(?!none)[^"]*"/g, 'fill="currentColor"') };
             svgCache.set(id, cached);
           }
-          state.iconType = 'iconify';
-          state.iconId = id;
-          state.iconViewBox = cached.vb;
-          state.iconSvgInner = cached.inner;
+          state.iconType = 'iconify'; state.iconId = id;
+          state.iconViewBox = cached.vb; state.iconSvgInner = cached.inner;
+          document.getElementById('upload-mode-row').style.display = 'none';
           document.getElementById('active-icon-badge').textContent = label;
           iconGrid.querySelectorAll('.icon-card').forEach(b => b.classList.toggle('is-active', b.dataset.iconId === id));
-          renderQR();
-        } catch { showToast('আইকন লোড করতে ইন্টারনেট প্রয়োজন'); }
+          vibe(7); renderQR();
+        } catch { showToast('Internet required to load icon'); }
       });
 
       document.getElementById('icon-cats').addEventListener('click', e => {
@@ -1768,9 +2507,10 @@
 
       document.getElementById('btn-remove-icon').addEventListener('click', () => {
         state.iconType = 'none'; state.iconId = ''; state.iconSvgInner = ''; state.iconDataUrl = '';
-        document.getElementById('active-icon-badge').textContent = 'কোনোটি নয়';
+        document.getElementById('upload-mode-row').style.display = 'none';
+        document.getElementById('active-icon-badge').textContent = 'None';
         iconGrid.querySelectorAll('.icon-card').forEach(b => b.classList.remove('is-active'));
-        renderQR();
+        vibe(6); renderQR();
       });
 
       let searchTimer = 0;
@@ -1798,54 +2538,30 @@
         const reader = new FileReader();
         reader.onload = () => {
           state.iconType = 'upload'; state.iconId = ''; state.iconDataUrl = reader.result;
+          document.getElementById('upload-mode-row').style.display = 'flex';
           document.getElementById('active-icon-badge').textContent = file.name.slice(0, 14);
+          iconGrid.querySelectorAll('.icon-card').forEach(b => b.classList.remove('is-active'));
           renderQR();
-          showToast('লোগো যুক্ত হয়েছে!');
+          showToast('Image added to center!');
         };
         reader.readAsDataURL(file);
       });
 
-      const badgeBox = document.getElementById('badge-shapes');
-      badgeBox.innerHTML = BADGE_SHAPES.map(b => `
-        <button class="sub-pill spring-btn ${b === state.badgeShape ? 'is-active' : ''}" data-badge="${b}" type="button">${b}</button>`).join('');
-      badgeBox.addEventListener('click', e => {
-        const btn = e.target.closest('[data-badge]');
+      document.getElementById('upload-mode-row').addEventListener('click', e => {
+        const btn = e.target.closest('[data-upmode]');
         if (!btn) return;
-        state.badgeShape = btn.dataset.badge;
-        badgeBox.querySelectorAll('.sub-pill').forEach(b => b.classList.toggle('is-active', b === btn));
-        renderQR();
+        state.uploadMode = btn.dataset.upmode;
+        document.querySelectorAll('#upload-mode-row [data-upmode]').forEach(b => b.classList.toggle('is-active', b === btn));
+        vibe(6); renderQR();
       });
 
-      // Tabs
-      const switchTab = tabName => {
-        document.querySelectorAll('.tab-pill').forEach(t => t.setAttribute('aria-selected', t.dataset.tab === tabName ? 'true' : 'false'));
-        document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('is-active', p.id === 'panel-' + tabName));
-      };
-      document.querySelectorAll('.tab-pill').forEach(tab => tab.addEventListener('click', () => switchTab(tab.dataset.tab)));
-      document.getElementById('jump-wheel-btn').addEventListener('click', () => {
-        switchTab('colors');
-        document.getElementById('panel-colors').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      });
-
-      // Input / Paste / Clear
-      const qrInput = document.getElementById('qr-input');
-      qrInput.addEventListener('input', () => { state.text = qrInput.value; renderQR(); });
-      document.getElementById('btn-clear').addEventListener('click', () => { qrInput.value = ''; state.text = ''; qrInput.focus(); renderQR(); });
-      document.getElementById('btn-paste').addEventListener('click', async () => {
-        try {
-          const clip = await navigator.clipboard.readText();
-          if (clip) { qrInput.value = clip; state.text = clip; renderQR(); showToast('লিংক পেস্ট হয়েছে'); }
-        } catch { showToast('ক্লিপবোর্ড অ্যাক্সেস অনুমতি দিন'); }
-      });
-
-      // Sliders (Including Corner Radius Sliders!)
+      // Sliders Binding
       const bindRange = (id, labelId, fmt, fn) => {
         const el = document.getElementById(id);
         el.addEventListener('input', () => {
           const v = Number(el.value);
           document.getElementById(labelId).textContent = fmt(v);
-          fn(v);
-          renderQR();
+          fn(v); renderQR();
         });
       };
       bindRange('rng-dot-radius', 'val-dot-radius', v => v + '%', v => {
@@ -1856,6 +2572,7 @@
           document.getElementById('dot-shape-label').textContent = 'Rounded';
         }
       });
+      bindRange('rng-dot-rot', 'val-dot-rot', v => v + '°', v => state.dotRot = v);
       bindRange('rng-dot-scale', 'val-dot-scale', v => v + '%', v => state.dotScale = v / 100);
       bindRange('rng-border-radius', 'val-border-radius', v => v + '%', v => state.borderRadiusPct = v);
       bindRange('rng-border-width', 'val-border-width', v => (v / 10).toFixed(1), v => state.borderWidth = v / 10);
@@ -1873,31 +2590,23 @@
           cInnerGrid.querySelectorAll('.shape-item').forEach(b => b.classList.toggle('is-active', b.dataset.cinner === 'rounded'));
         }
       });
+      bindRange('rng-cinner-rot', 'val-cinner-rot', v => v + '°', v => state.cornerInnerRot = v);
       bindRange('rng-logo-size', 'val-logo-size', v => v + '%', v => state.logoSize = v / 100);
+      bindRange('rng-logo-pad', 'val-logo-pad', v => (v / 10).toFixed(1), v => state.logoPad = v / 10);
+      bindRange('rng-badge-rot', 'val-badge-rot', v => v + '°', v => state.badgeRot = v);
       bindRange('rng-grad-angle', 'val-grad-angle', v => v + '°', v => state.gradAngle = v);
       bindRange('rng-margin', 'val-margin', v => String(v), v => state.margin = v);
 
-      // Individual Element Color Pickers
-      const bindColor = (id, key) => document.getElementById(id).addEventListener('input', e => { state[key] = e.target.value; renderQR(); });
-      bindColor('col-fg1', 'fg1');
-      bindColor('col-fg2', 'fg2');
-      bindColor('col-bg', 'bg');
-      bindColor('col-corner-outer', 'cornerOuterColor');
-      bindColor('col-corner-inner', 'cornerInnerColor');
-      bindColor('col-border', 'borderColor');
-      bindColor('col-icon-fg', 'iconFg');
-      bindColor('col-icon-bg', 'iconBg');
-
       // Switches
-      const bindSwitch = (id, onChange) => {
+      const bindSwitch = (id, fn) => {
         const sw = document.getElementById(id);
         sw.addEventListener('click', () => {
           const next = sw.getAttribute('aria-checked') !== 'true';
           sw.setAttribute('aria-checked', String(next));
-          onChange(next);
-          renderQR();
+          vibe(7); fn(next); renderQR();
         });
       };
+      bindSwitch('sw-badge-bg', v => state.showBadgeBg = v);
       bindSwitch('sw-corner-color', v => state.useCornerColor = v);
       bindSwitch('sw-gradient', v => {
         state.useGradient = v;
@@ -1920,7 +2629,7 @@
         document.querySelectorAll('#res-pills .sub-pill').forEach(b => b.classList.toggle('is-active', b === btn));
       });
 
-      // Random Funky Style
+      // Randomize & Reset
       document.getElementById('btn-random').addEventListener('click', () => {
         const seed = hslToHex(Math.floor(Math.random() * 360), 58, 46);
         state.dotShape = M3_SHAPES[Math.floor(Math.random() * M3_SHAPES.length)].id;
@@ -1930,106 +2639,86 @@
         cOuterGrid.querySelectorAll('.shape-item').forEach(b => b.classList.toggle('is-active', b.dataset.couter === state.cornerOuter));
         cInnerGrid.querySelectorAll('.shape-item').forEach(b => b.classList.toggle('is-active', b.dataset.cinner === state.cornerInner));
         document.getElementById('dot-shape-label').textContent = SHAPE_MAP[state.dotShape].name;
-        positionWheelThumbFromHex(seed);
+        vibe([10, 20, 10]);
         applyMaterialYouTheme(seed, true);
-        showToast('নতুন ডায়নামিক স্টাইল তৈরি হয়েছে!');
+        showToast('Randomized expressive style!');
       });
 
-      // Downloads (SVG & HD PNG)
-      document.getElementById('dl-svg').addEventListener('click', () => {
-        const svgEl = document.getElementById('qr-export-svg');
-        if (!svgEl) return;
-        const blob = new Blob([svgEl.outerHTML], { type: 'image/svg+xml;charset=utf-8' });
-        const a = document.createElement('a');
-        a.href = URL.createObjectURL(blob);
-        a.download = `m3-qr-${Date.now()}.svg`;
-        a.click();
-        setTimeout(() => URL.revokeObjectURL(a.href), 1500);
-        showToast('SVG ডাউনলোড শুরু হয়েছে');
+      document.getElementById('btn-reset').addEventListener('click', () => {
+        vibe([12, 24, 16]);
+        localStorage.removeItem('m3-qr-studio-v3');
+        location.reload();
       });
 
-      document.getElementById('dl-png').addEventListener('click', () => {
-        const svgEl = document.getElementById('qr-export-svg');
-        if (!svgEl) return;
-        const size = state.exportRes;
-        const clone = svgEl.cloneNode(true);
-        clone.setAttribute('width', size);
-        clone.setAttribute('height', size);
-        const blob = new Blob([new XMLSerializer().serializeToString(clone)], { type: 'image/svg+xml;charset=utf-8' });
-        const url = URL.createObjectURL(blob);
-        const img = new Image();
-        img.onload = () => {
-          const canvas = document.createElement('canvas');
-          canvas.width = size; canvas.height = size;
-          canvas.getContext('2d').drawImage(img, 0, 0, size, size);
-          URL.revokeObjectURL(url);
-          canvas.toBlob(pngBlob => {
-            const a = document.createElement('a');
-            a.href = URL.createObjectURL(pngBlob);
-            a.download = `m3-qr-${size}px-${Date.now()}.png`;
-            a.click();
-            setTimeout(() => URL.revokeObjectURL(a.href), 1500);
-            showToast(`${size}px PNG সেভ হয়েছে!`);
-          }, 'image/png');
-        };
-        img.src = url;
-      });
-
-      // Dark / Light Toggle with Radial Transition
-      const MOON_D = '<path d="M11.6 3.2c.9-.1 1.5.9 1 1.7a6.4 6.4 0 0 0 6.5 9.5c.9-.2 1.7.6 1.4 1.5A9 9 0 1 1 11.6 3.2Z"/>';
-      const SUN_D  = '<path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10ZM2 13h2a1 1 0 0 0 0-2H2a1 1 0 0 0 0 2Zm18 0h2a1 1 0 0 0 0-2h-2a1 1 0 0 0 0 2ZM11 2v2a1 1 0 0 0 2 0V2a1 1 0 0 0-2 0Zm0 18v2a1 1 0 0 0 2 0v-2a1 1 0 0 0-2 0ZM5.99 4.58a1 1 0 0 0-1.41 1.41l1.06 1.06a1 1 0 1 0 1.41-1.41L5.99 4.58Zm12.37 12.37a1 1 0 0 0-1.41 1.41l1.06 1.06a1 1 0 1 0 1.41-1.41l-1.06-1.06Zm1.06-10.96a1 1 0 0 0-1.41-1.41l-1.06 1.06a1 1 0 1 0 1.41 1.41l1.06-1.06ZM7.05 18.36a1 1 0 0 0-1.41-1.41l-1.06 1.06a1 1 0 1 0 1.41 1.41l1.06-1.06Z"/>';
-
-      function updateThemeIcon() {
-        root.setAttribute('data-theme', state.theme);
-        document.getElementById('theme-ic').innerHTML = state.theme === 'dark' ? SUN_D : MOON_D;
-        applyMaterialYouTheme(state.seedColor, false);
+      // Export Helpers (PNG, SVG, Dual Light+Dark, Mobile Share)
+      function svgToPngBlob(svgStr, size) {
+        return new Promise((resolve, reject) => {
+          const sized = svgStr.replace('<svg ', `<svg width="${size}" height="${size}" `);
+          const blob = new Blob([sized], { type: 'image/svg+xml;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement('canvas');
+            canvas.width = size; canvas.height = size;
+            canvas.getContext('2d').drawImage(img, 0, 0, size, size);
+            URL.revokeObjectURL(url);
+            canvas.toBlob(b => b ? resolve(b) : reject(), 'image/png');
+          };
+          img.onerror = () => { URL.revokeObjectURL(url); reject(); };
+          img.src = url;
+        });
       }
 
-      document.getElementById('theme-toggle').addEventListener('click', e => {
-        const next = state.theme === 'dark' ? 'light' : 'dark';
-        if (typeof document.startViewTransition !== 'function') { state.theme = next; updateThemeIcon(); return; }
-        const x = e.clientX || innerWidth - 36, y = e.clientY || 36;
-        const endR = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)) + 180;
-        root.style.setProperty('--vt-x', x + 'px');
-        root.style.setProperty('--vt-y', y + 'px');
-        root.style.setProperty('--vt-r', '0px');
-        root.setAttribute('data-vt-theme', '1');
-        const vt = document.startViewTransition(() => { state.theme = next; updateThemeIcon(); });
-        vt.ready.then(() => {
-          const t0 = performance.now();
-          const step = now => {
-            const p = Math.min(1, (now - t0) / 620);
-            root.style.setProperty('--vt-r', ((1 - Math.pow(1 - p, 2.5)) * endR).toFixed(1) + 'px');
-            if (p < 1) requestAnimationFrame(step);
-          };
-          requestAnimationFrame(step);
-        }).catch(() => {});
-        vt.finished.finally(() => root.removeAttribute('data-vt-theme'));
+      function triggerDownload(blob, filename) {
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = filename;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+      }
+
+      document.getElementById('dl-svg').addEventListener('click', () => {
+        const svgStr = buildQrSvgString(state.qrMode);
+        if (!svgStr) return;
+        triggerDownload(new Blob([svgStr], { type: 'image/svg+xml;charset=utf-8' }), `m3-qr-${state.qrMode}-${Date.now()}.svg`);
+        showToast(`Saved ${state.qrMode} SVG!`);
       });
 
-      // Ambient blobs & spring press feedback
+      document.getElementById('dl-png').addEventListener('click', async () => {
+        try {
+          const blob = await svgToPngBlob(buildQrSvgString(state.qrMode), state.exportRes);
+          triggerDownload(blob, `m3-qr-${state.qrMode}-${state.exportRes}px.png`);
+          showToast(`Saved ${state.qrMode} PNG (${state.exportRes}px)!`);
+        } catch { showToast('Export failed'); }
+      });
+
+      document.getElementById('dl-both').addEventListener('click', async () => {
+        try {
+          const bLight = await svgToPngBlob(buildQrSvgString('light'), state.exportRes);
+          const bDark  = await svgToPngBlob(buildQrSvgString('dark'), state.exportRes);
+          triggerDownload(bLight, `m3-qr-light-${state.exportRes}px.png`);
+          setTimeout(() => triggerDownload(bDark, `m3-qr-dark-${state.exportRes}px.png`), 380);
+          showToast('Downloading Light & Dark QR PNGs!');
+        } catch { showToast('Export failed'); }
+      });
+
+      document.getElementById('btn-share').addEventListener('click', async () => {
+        try {
+          const blob = await svgToPngBlob(buildQrSvgString(state.qrMode), state.exportRes);
+          const file = new File([blob], `m3-qr-${state.qrMode}.png`, { type: 'image/png' });
+          if (navigator.canShare && navigator.canShare({ files: [file] })) {
+            await navigator.share({ title: 'M3 QR Code', files: [file] });
+          } else {
+            triggerDownload(blob, `m3-qr-${state.qrMode}.png`);
+            showToast('Share not supported — downloaded PNG');
+          }
+        } catch {}
+      });
+
+      // Ambient Blob Paths & Initial Boot
       document.getElementById('amb-p1').setAttribute('d', SHAPE_MAP.petal9.d);
       document.getElementById('amb-p2').setAttribute('d', SHAPE_MAP.blossom6.d);
-      document.addEventListener('pointerdown', e => {
-        const el = e.target.closest('.spring-btn');
-        if (!el) return;
-        el.style.transform = 'scale(0.94)';
-        el.style.transition = 'transform 0.14s cubic-bezier(0.2, 0.9, 0.25, 1)';
-        const up = () => {
-          el.style.transform = '';
-          el.style.transition = 'transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1)';
-          window.removeEventListener('pointerup', up);
-          window.removeEventListener('pointercancel', up);
-        };
-        window.addEventListener('pointerup', up, { passive: true });
-        window.addEventListener('pointercancel', up, { passive: true });
-      }, { passive: true });
-
-      // Boot
-      positionWheelThumbFromHex(state.seedColor);
-      updateThemeIcon();
-      syncColorInputs();
-      renderQR();
+      applyMaterialYouTheme(state.seedColor, true);
     })();
   </script>
 </body>
