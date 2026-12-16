@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 293 52" width="293" height="52" role="img" aria-label="Launch M3 QR Studio">
+  <rect width="293" height="52" rx="26" fill="#e6b4f0"/>
+  <g transform="translate(24, 15)" fill="#431a4d"><path d="M10 3a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v8a1 1 0 1 1-2 0V5.41l-7.29 7.3a1 1 0 0 1-1.42-1.42L16.59 4H11a1 1 0 0 1-1-1ZM4 6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4a1 1 0 1 0-2 0v4H4V8h4a1 1 0 1 0 0-2H4Z"/></g>
+  <text x="159.5" y="32" text-anchor="middle" font-family="'Google Sans', 'Segoe UI', system-ui, -apple-system, Roboto, 'DejaVu Sans', sans-serif" font-size="17" font-weight="800" fill="#431a4d">Launch M3 QR Studio</text>
+</svg>

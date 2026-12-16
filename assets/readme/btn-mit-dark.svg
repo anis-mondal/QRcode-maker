@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 52" width="220" height="52" role="img" aria-label="MIT License">
+  <rect width="220" height="52" rx="26" fill="#264070"/>
+  <g transform="translate(24, 15)" fill="#e0ecff"><path d="M5 2h8l5 5v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm7 1.5V8h4.5L12 3.5Z"/></g>
+  <text x="123.0" y="32" text-anchor="middle" font-family="'Google Sans', 'Segoe UI', system-ui, -apple-system, Roboto, 'DejaVu Sans', sans-serif" font-size="17" font-weight="800" fill="#e0ecff">MIT License</text>
+</svg>
