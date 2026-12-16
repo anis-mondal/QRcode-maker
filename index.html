@@ -1099,6 +1099,37 @@
       .comm-box { grid-template-columns: 1fr 1fr; }
     }
 
+  /* Instant Scan Readiness & 1-Tap Optimize Pill */
+.scan-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: -2px auto 0;
+  padding: 5px 13px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-variation-settings: "wght" 660, "ROND" 100;
+  border: 0;
+  background: var(--surf-high);
+  color: var(--ink-muted);
+  cursor: default;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+.scan-pill .sp-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #2e8b57;
+  flex: none;
+}
+.scan-pill.is-ok { background: var(--sec-c); color: var(--on-sec-c); }
+.scan-pill.is-warn { background: var(--ter-c); color: var(--on-ter-c); cursor: pointer; }
+.scan-pill.is-warn .sp-dot { background: #d97706; }
+.scan-pill.is-warn:active { transform: scale(0.95); }
+
   </style>
 </head>
 <body>
@@ -1184,9 +1215,14 @@
             </button>
           </div>
 
-          <div class="qr-square-stage" id="qr-stage">
+                    <div class="qr-square-stage" id="qr-stage">
             <div id="qr-svg-host"></div>
           </div>
+
+          <button class="scan-pill is-ok" id="scan-status-pill" type="button" title="QR Scannability Status">
+            <span class="sp-dot"></span>
+            <span id="scan-status-text">Instant Scan Ready</span>
+          </button>
 
           <div class="qr-actions">
             <button class="btn btn-fill" id="dl-png" type="button">
@@ -1298,19 +1334,19 @@
             <div class="corner-subpanel is-active" id="csub-outer">
               <div class="sec-title">
                 <span>Big Corner Outline (3 Corners)</span>
-                <span class="badge" id="couter-label">4-sided cookie</span>
+                <span class="badge" id="couter-label">Squircle (30%)</span>
               </div>
               <div class="sub-pills" id="couter-mode-pills">
-                <button class="sub-pill" data-comode="slider" type="button">Custom Rounded Box</button>
-                <button class="sub-pill is-active" data-comode="shape" type="button">35 Expressive Outlines</button>
+                <button class="sub-pill is-active" data-comode="slider" type="button">Custom Rounded Box</button>
+                <button class="sub-pill" data-comode="shape" type="button">35 Expressive Outlines</button>
               </div>
-              <div class="ctl-row" id="couter-radius-row" style="display:none">
-                <div class="ctl-label"><span>Outer Box Corner Radius (Square → Circle)</span><b id="val-couter-radius">55%</b></div>
+              <div class="ctl-row" id="couter-radius-row" style="display:flex">
+                <div class="ctl-label"><span>Outer Box Corner Radius (Square → Circle)</span><b id="val-couter-radius">30%</b></div>
                 <div class="m3-slider"><div class="m3-track-active"></div><div class="m3-track-inactive"></div><div class="m3-thumb"></div>
-                  <input id="rng-couter-radius" type="range" min="0" max="100" value="55">
+                  <input id="rng-couter-radius" type="range" min="0" max="100" value="30">
                 </div>
               </div>
-              <div id="couter-shapes-wrap" style="display:flex;flex-direction:column;gap:12px">
+              <div id="couter-shapes-wrap" style="display:none;flex-direction:column;gap:12px">
                 <div class="shape-grid" id="corner-outer-grid"></div>
                 <div class="ctl-row">
                   <div class="ctl-label"><span>Outer Box Rotation Angle</span><b id="val-couter-rot">0°</b></div>
@@ -1329,9 +1365,9 @@
               </div>
               <div class="shape-grid" id="corner-inner-grid"></div>
               <div class="ctl-row">
-                <div class="ctl-label"><span>Inner Eye Roundness (When Square Selected)</span><b id="val-cinner-radius">60%</b></div>
+                <div class="ctl-label"><span>Inner Eye Roundness (When Square Selected)</span><b id="val-cinner-radius">40%</b></div>
                 <div class="m3-slider"><div class="m3-track-active"></div><div class="m3-track-inactive"></div><div class="m3-thumb"></div>
-                  <input id="rng-cinner-radius" type="range" min="0" max="100" value="60">
+                  <input id="rng-cinner-radius" type="range" min="0" max="100" value="40">
                 </div>
               </div>
               <div class="ctl-row">
@@ -1568,16 +1604,17 @@
           <div class="tab-panel" id="panel-more">
             <div class="sec-title"><span>Error Correction Level</span></div>
             <div class="sub-pills" id="ec-pills">
+              <button class="sub-pill is-active" data-ec="auto" type="button">Auto (Fast Scan)</button>
               <button class="sub-pill" data-ec="L" type="button">L (7%)</button>
               <button class="sub-pill" data-ec="M" type="button">M (15%)</button>
               <button class="sub-pill" data-ec="Q" type="button">Q (25%)</button>
-              <button class="sub-pill is-active" data-ec="H" type="button">H (30% Best)</button>
+              <button class="sub-pill" data-ec="H" type="button">H (30% Best)</button>
             </div>
 
             <div class="ctl-row">
-              <div class="ctl-label"><span>Quiet Zone Margin</span><b id="val-margin">3</b></div>
+              <div class="ctl-label"><span>Quiet Zone Margin</span><b id="val-margin">4</b></div>
               <div class="m3-slider"><div class="m3-track-active"></div><div class="m3-track-inactive"></div><div class="m3-thumb"></div>
-                <input id="rng-margin" type="range" min="1" max="6" value="3">
+                <input id="rng-margin" type="range" min="1" max="6" value="4">
               </div>
             </div>
 
@@ -2111,8 +2148,47 @@
         { id: 'warm-neutral', name: 'Warm Stone',    sub: 'Soft Clay Neutral',  gradient: false }
       ];
 
+      function hexLuminance(hex) {
+  const clean = (hex || '#000000').replace('#', '');
+  if (clean.length !== 6) return 0;
+  const c = [0, 2, 4].map(i => {
+    const v = parseInt(clean.slice(i, i + 2), 16) / 255;
+    return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+  });
+  return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+}
+function contrastRatio(hexA, hexB) {
+  const la = hexLuminance(hexA), lb = hexLuminance(hexB);
+  return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05);
+}
+function ensureQrContrast(fgHex, bgHex, isDark, minRatio = 7.2) {
+  if (contrastRatio(fgHex, bgHex) >= minRatio) return fgHex;
+  let [h, s, l] = hexToHsl(fgHex);
+  for (let step = 0; step < 34; step++) {
+    l = isDark ? Math.min(96, l + 2.5) : Math.max(8, l - 2.5);
+    const cand = hslToHex(h, s, l);
+    if (contrastRatio(cand, bgHex) >= minRatio) return cand;
+  }
+  return isDark ? '#f5f0f7' : '#1b151e';
+}
+function enforcePaletteContrast(p, isDark) {
+  const bg = p.bg || (isDark ? '#141016' : '#ffffff');
+  const minR = isDark ? 7.5 : 7.0;
+  return {
+    ...p,
+    fg1: ensureQrContrast(p.fg1, bg, isDark, minR),
+    fg2: ensureQrContrast(p.fg2, bg, isDark, minR),
+    cornerOuterColor: ensureQrContrast(p.cornerOuterColor, bg, isDark, minR),
+    cornerInnerColor: ensureQrContrast(p.cornerInnerColor, bg, isDark, minR),
+    borderColor: ensureQrContrast(p.borderColor, bg, isDark, 4.8)
+  };
+}
+
       function buildQrPalette(seedHex, mode, styleId = 'blend') {
         const isDark = mode === 'dark';
+        const raw = (() => {
+
+        
         const [h, rawS] = hexToHsl(seedHex);
         const s = Math.max(24, Math.min(76, rawS));
         const t = generateMaterialYouTokens(seedHex, isDark);
@@ -2166,6 +2242,8 @@
         return isDark
           ? { fg1: t.pri, fg2: t.qrAccent2, cornerOuterColor: t.pri, cornerInnerColor: t.onPriC, borderColor: t.pri, bg: t.bg, iconFg: t.onPriC, iconBg: t.priC }
           : { fg1: t.pri, fg2: t.qrAccent2, cornerOuterColor: t.pri, cornerInnerColor: t.onPriC, borderColor: t.pri, bg: '#ffffff', iconFg: t.onPriC, iconBg: t.priC };
+        })();
+        return enforcePaletteContrast(raw, isDark);
       }
 
       const savedPrefs = (() => { try { return JSON.parse(localStorage.getItem('m3-qr-studio-v4') || '{}'); } catch { return {}; } })();
@@ -2184,26 +2262,26 @@
         text: '',
 
         // Dot Layout & Shapes
-        dotLayout: 'shapes', // shapes | connected | fluid | bars-h | bars-v | classy | rails | mosaic | beads | capsules
+        dotLayout: 'connected', // shapes | connected | fluid | bars-h | bars-v | classy | rails | mosaic | beads | capsules
         dotShape: 'square',
         dotRadiusPct: 36,    // 0..50
         dotRot: 0,
         dotScale: 0.92,
 
         // Corners (Outer Box + Inner Eye) & Alignment Center Dot
-        cornerOuterMode: 'shape', // Default: 35 Expressive Outlines!
+        cornerOuterMode: 'slider', // Default: 35 Expressive Outlines!
         cornerOuterShape: 'cookie-4',
-        cornerOuterRadiusPct: 55,
+        cornerOuterRadiusPct: 30,
         cornerOuterRot: 0,
         cornerInner: 'square',
-        cornerInnerRadiusPct: 60,
+        cornerInnerRadiusPct: 40,
         cornerInnerRot: 0,
         useCornerColor: true,
 
         // Small Alignment Center Dot ONLY (outer 5x5 pattern stays native to the QR layout!)
         alignCustom: true,
         alignDotShape: 'cookie-4',
-        alignScale: 1.12,
+        alignScale: 1.0,
         alignRot: 0,
 
         // Outer Card Border
@@ -2231,8 +2309,8 @@
         logoPad: 1.2,
 
         // Extra
-        ecLevel: 'H',
-        margin: 3,
+        ecLevel: 'auto',
+        margin: 4,
         exportRes: 1024
       };
 
@@ -2616,7 +2694,9 @@
         }
 
         let qr;
-        try { qr = window.qrcode(0, state.ecLevel); qr.addData(content); qr.make(); }
+        const _hasIc = state.iconType !== 'none' && (state.iconSvgInner || state.iconDataUrl);
+        const effEc = state.ecLevel === 'auto' ? (_hasIc ? 'H' : 'M') : state.ecLevel;
+        try { qr = window.qrcode(0, effEc); qr.addData(content); qr.make(); }
         catch { qr = window.qrcode(0, 'M'); qr.addData(content.slice(0, 420)); qr.make(); }
 
         const n = qr.getModuleCount();
@@ -2976,12 +3056,35 @@
         `</svg>`;
       }
 
-      function renderQR() {
-        const host = document.getElementById('qr-svg-host');
-        const svgStr = buildQrSvgString();
-        if (svgStr) host.innerHTML = svgStr;
-        document.getElementById('qr-stage').classList.toggle('is-transparent', state.transparentBg);
-      }
+      const SCAN_SAFE_OUTERS = new Set(['square', 'circle', 'cookie-4', 'cookie-6', 'cookie-7', 'cookie-9', 'cookie-12', 'clover-8', 'gem', 'pentagon']);
+function evaluateScannability() {
+  const pal = curPal();
+  const issues = [];
+  const bgCol = state.transparentBg ? (state.qrMode === 'dark' ? '#141016' : '#ffffff') : pal.bg;
+  if (contrastRatio(pal.fg1, bgCol) < 4.5 || (state.useGradient && contrastRatio(pal.fg2, bgCol) < 4.2)) issues.push('Low contrast');
+  if (state.cornerOuterMode === 'shape' && !SCAN_SAFE_OUTERS.has(state.cornerOuterShape)) issues.push('Complex corners');
+  if (state.cornerOuterMode === 'slider' && state.cornerOuterRadiusPct > 42) issues.push('Over-rounded corners');
+  if (state.dotScale < 0.76 && state.dotLayout === 'shapes') issues.push('Tiny dots');
+  if (state.margin < 3) issues.push('Tight margin');
+  return issues;
+}
+function updateScanPill() {
+  const pill = document.getElementById('scan-status-pill');
+  const txt = document.getElementById('scan-status-text');
+  if (!pill || !txt) return;
+  const issues = evaluateScannability();
+  pill.classList.toggle('is-ok', !issues.length);
+  pill.classList.toggle('is-warn', issues.length > 0);
+  txt.textContent = !issues.length ? 'Instant Scan Ready' : `${issues[0]} · Tap to Fix`;
+}
+function renderQR() {
+  const host = document.getElementById('qr-svg-host');
+  const svgStr = buildQrSvgString();
+  if (svgStr) host.innerHTML = svgStr;
+  document.getElementById('qr-stage').classList.toggle('is-transparent', state.transparentBg);
+  updateScanPill();
+}
+
       window.__onQrLibReady = () => renderQR();
 
       /* =====================================================================
@@ -3400,14 +3503,55 @@
       });
 
       // Randomize & Reset
-      document.getElementById('btn-random').addEventListener('click', () => {
-        const seed = hslToHex(Math.floor(Math.random() * 360), 58, 46);
-        state.dotLayout = DOT_LAYOUTS[Math.floor(Math.random() * DOT_LAYOUTS.length)].id;
-        state.dotShape = M3_SHAPES[Math.floor(Math.random() * M3_SHAPES.length)].id;
-        state.cornerOuterMode = Math.random() > 0.4 ? 'shape' : 'slider';
-        state.cornerOuterShape = M3_SHAPES[Math.floor(Math.random() * M3_SHAPES.length)].id;
-        state.cornerInner = M3_SHAPES[Math.floor(Math.random() * M3_SHAPES.length)].id;
-        state.alignDotShape = M3_SHAPES[Math.floor(Math.random() * M3_SHAPES.length)].id;
+      document.getElementById('scan-status-pill').addEventListener('click', () => {
+  const issues = evaluateScannability();
+  if (!issues.length) { showToast('QR is already optimized for instant scanning!'); return; }
+  state.cornerOuterMode = 'slider';
+  state.cornerOuterRadiusPct = 30;
+  state.cornerInner = 'square';
+  state.cornerInnerRadiusPct = 40;
+  if (state.dotScale < 0.88) state.dotScale = 0.92;
+  if (state.margin < 4) state.margin = 4;
+  state.palettes.light = enforcePaletteContrast(state.palettes.light, false);
+  state.palettes.dark  = enforcePaletteContrast(state.palettes.dark, true);
+  document.querySelectorAll('#couter-mode-pills .sub-pill').forEach(b => b.classList.toggle('is-active', b.dataset.comode === 'slider'));
+  document.getElementById('couter-radius-row').style.display = 'flex';
+  document.getElementById('couter-shapes-wrap').style.display = 'none';
+  document.getElementById('rng-couter-radius').value = 30;
+  document.getElementById('val-couter-radius').textContent = '30%';
+  document.getElementById('couter-label').textContent = 'Squircle (30%)';
+  document.getElementById('rng-cinner-radius').value = 40;
+  document.getElementById('val-cinner-radius').textContent = '40%';
+  document.getElementById('rng-margin').value = state.margin;
+  document.getElementById('val-margin').textContent = String(state.margin);
+  document.getElementById('rng-scale').value = Math.round(state.dotScale * 100);
+  document.getElementById('val-scale').textContent = Math.round(state.dotScale * 100) + '%';
+  cInnerGrid.querySelectorAll('.shape-item').forEach(b => b.classList.toggle('is-active', b.dataset.cinner === 'square'));
+  document.getElementById('cinner-label').textContent = 'Square';
+  refreshAllSliders();
+  syncColorChips();
+  vibe(10); bounceQrStage(); renderQR();
+  showToast('Optimized for instant mobile scanning!');
+});
+const RAND_SAFE_DOTS = ['square', 'circle', 'cookie-4', 'cookie-6', 'cookie-9', 'clover-4', 'gem', 'diamond', 'pill'];
+const RAND_SAFE_EYES = ['square', 'circle', 'cookie-4', 'cookie-6', 'cookie-9', 'clover-4', 'gem'];
+const RAND_SAFE_OUTERS = ['square', 'cookie-4', 'cookie-6', 'cookie-9', 'gem'];
+document.getElementById('btn-random').addEventListener('click', () => {
+  const seed = hslToHex(Math.floor(Math.random() * 360), 58, 44);
+  state.dotLayout = DOT_LAYOUTS[Math.floor(Math.random() * DOT_LAYOUTS.length)].id;
+  state.dotShape = RAND_SAFE_DOTS[Math.floor(Math.random() * RAND_SAFE_DOTS.length)];
+  state.dotScale = 0.92;
+  state.cornerOuterMode = Math.random() > 0.3 ? 'slider' : 'shape';
+  state.cornerOuterRadiusPct = [20, 26, 30, 34][Math.floor(Math.random() * 4)];
+  state.cornerOuterShape = RAND_SAFE_OUTERS[Math.floor(Math.random() * RAND_SAFE_OUTERS.length)];
+  state.cornerInner = RAND_SAFE_EYES[Math.floor(Math.random() * RAND_SAFE_EYES.length)];
+  state.alignDotShape = RAND_SAFE_EYES[Math.floor(Math.random() * RAND_SAFE_EYES.length)];
+  document.getElementById('rng-couter-radius').value = state.cornerOuterRadiusPct;
+  document.getElementById('val-couter-radius').textContent = state.cornerOuterRadiusPct + '%';
+  document.getElementById('rng-scale').value = 92;
+  document.getElementById('val-scale').textContent = '92%';
+  refreshAllSliders();
+
         alignDotGrid.querySelectorAll('.shape-item').forEach(b => b.classList.toggle('is-active', b.dataset.adot === state.alignDotShape));
         document.getElementById('align-dot-label').textContent = SHAPE_MAP[state.alignDotShape].name;
 
@@ -3579,8 +3723,10 @@
       document.getElementById('sw-gradient').setAttribute('aria-checked', String(initCs.gradient));
       document.getElementById('wrap-fg2').style.display = initCs.gradient ? 'flex' : 'none';
       document.getElementById('wrap-grad-angle').style.display = initCs.gradient ? 'flex' : 'none';
+      layoutGrid.querySelectorAll('.layout-card').forEach(b => b.classList.toggle('is-active', b.dataset.layout === state.dotLayout));
       syncLayoutUI();
       syncActiveLogoUI();
+      refreshAllSliders();
       applyMaterialYouTheme(state.seedColor, true);
     })();
   </script>
